@@ -1,0 +1,508 @@
+# Canonical source for PatonOS-Network-Rules v1.
+# Personal overlays and upstream URLs are declared here. scripts/refresh.py
+# downloads public upstream files and writes per-client examples plus dist/.
+# Do not put node names, credentials, DNS resolver IPs, or certificates here.
+
+snapshot_date: "2026-12-05"
+stale_after_days: 180
+raw_base: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main
+interval: 172800
+mihomo_version: v1.19.34
+
+fake_ip_filter:
+  from_personal: grok_bot
+  clients: [stash]
+  note: >
+    Cursor domains from the private Stash fake-ip-filter. Only domain suffixes
+    are published. Resolver IPs are not in the sanitized source and are not written.
+
+proxy_groups:
+  stash:
+    - name: "节点选择"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Static.png
+    - name: "最低延迟"
+      type: url-test
+      url: http://cp.cloudflare.com/generate_204
+      interval: 14400
+      tolerance: 30
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
+    - name: Speedtest
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png
+    - name: "苹果服务"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
+    - name: OpenAI
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    - name: "Grok Bot"
+      type: select
+      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/SpaceXAI/xAI/Grok/Grok.png
+    - name: Google
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+    - name: "Disney+"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/DisneyPlus.png
+    - name: "F1 TV"
+      type: select
+      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
+    - name: Netflix
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
+    - name: YouTube
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+    - name: Spotify
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png
+    - name: Telegram
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+    - name: HBO
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/HBO.png
+    - name: Hulu
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Hulu.png
+    - name: "全球加速"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+    - name: "黑白名单"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
+  flclash:
+    - name: "代理"
+      type: select
+    - name: "节点选择"
+      type: select
+    - name: "最低延迟"
+      type: url-test
+    - name: Speedtest
+      type: select
+    - name: "苹果服务"
+      type: select
+    - name: OpenAI
+      type: select
+    - name: Google
+      type: select
+    - name: "Disney+"
+      type: select
+    - name: "F1 TV"
+      type: select
+    - name: Netflix
+      type: select
+    - name: YouTube
+      type: select
+    - name: Spotify
+      type: select
+    - name: Telegram
+      type: select
+    - name: HBO
+      type: select
+    - name: Hulu
+      type: select
+    - name: "全球加速"
+      type: select
+    - name: "黑白名单"
+      type: select
+
+# Contiguous slices of the 2026-11-22 personal rules. Each slice has one policy
+# so a RULE-SET can sit in the same position as the original lines.
+personal:
+  - id: grok_bot
+    behavior: domain
+    policy: "Grok Bot"
+    clients: [stash]
+    rules:
+      - DOMAIN-SUFFIX,cursor.sh
+      - DOMAIN-SUFFIX,cursor-cdn.com
+      - DOMAIN-SUFFIX,cursorapi.com
+      - DOMAIN-SUFFIX,cursorvm.com
+      - DOMAIN-SUFFIX,cursor.com
+  - id: f1_tv
+    behavior: domain
+    policy: "F1 TV"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,formula1.com
+      - DOMAIN-SUFFIX,f1.com
+  - id: pt_hdsky
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,hdsky
+  - id: global_browser
+    behavior: domain
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,diabrowser.com
+      - DOMAIN-SUFFIX,arc.net
+  - id: direct_teslamate
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,teslamate
+  - id: global_themoviedb
+    behavior: classical
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,themoviedb
+  - id: pt_other
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,hddolby
+      - DOMAIN-KEYWORD,chdbits
+  - id: speedtest
+    behavior: domain
+    policy: Speedtest
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,speedtest.net
+  - id: global_playstation
+    behavior: domain
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,playstation.com
+  - id: direct_local
+    behavior: domain
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,local
+  - id: lan
+    behavior: ipcidr
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - IP-CIDR,127.0.0.0/8
+      - IP-CIDR,100.64.0.0/10
+      - IP-CIDR,224.0.0.0/4
+      - IP-CIDR6,fe80::/10
+  - id: lan_no_resolve
+    behavior: ipcidr
+    policy: DIRECT
+    no_resolve: true
+    clients: [stash, flclash]
+    rules:
+      - IP-CIDR,10.0.0.0/8
+      - IP-CIDR,172.16.0.0/12
+      - IP-CIDR,192.168.0.0/16
+      - IP-CIDR,169.254.0.0/16
+      - IP-CIDR6,::1/128
+      - IP-CIDR6,fc00::/7
+
+upstream:
+  - id: openai
+    provider_name: openai
+    file: openai.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/openai.yaml
+    policy: OpenAI
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+  - id: bardai
+    provider_name: bardai
+    file: bardai.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/bardai.yaml
+    policy: OpenAI
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BardAI/BardAI.yaml
+  - id: claude
+    provider_name: claude
+    file: claude.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/claude.yaml
+    policy: OpenAI
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+  - id: google
+    provider_name: google
+    file: google.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/google.yaml
+    policy: Google
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+  - id: telegram
+    provider_name: telegram
+    file: telegram.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/telegram.yaml
+    policy: Telegram
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+  - id: apple
+    provider_name: apple
+    file: apple.list
+    behavior: classical
+    format: text
+    path: ./rule-providers/apple.list
+    kind: surge-list
+    policy: "苹果服务"
+    clients: [stash, flclash]
+    project: ConnersHua/RuleGo
+    license: UNLICENSED
+    upstream_commit: 5e8d1fbf86845a63cb600531d782e8f9b89083dc
+    upstream_commit_date: "2023-11-11"
+    url: https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Apple/Apple.list
+    note: >
+      Surge list, copied byte for byte. Clash classical yaml and text forms
+      are generated beside it. The example keeps format text so a URL swap
+      matches today's provider.
+  - id: spotify
+    provider_name: spotify
+    file: spotify.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/spotify.yaml
+    policy: Spotify
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml
+  - id: youtube
+    provider_name: youtube
+    file: youtube.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/youtube.yaml
+    policy: YouTube
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+  - id: netflix_classical
+    provider_name: netflix
+    file: netflix_classical.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/netflix_classical.yaml
+    policy: Netflix
+    clients: [stash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix_Classical.yaml
+    note: Stash uses the full classical file.
+  - id: netflix
+    provider_name: netflix
+    file: netflix.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/netflix.yaml
+    policy: Netflix
+    clients: [flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml
+    note: >
+      Find N6 uses Netflix.yaml, not Netflix_Classical.yaml. The upstream header
+      TOTAL counts rules that are not in this payload. v1 does not rewrite it.
+  - id: hulu
+    provider_name: hulu
+    file: hulu.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/hulu.yaml
+    policy: Hulu
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.yaml
+  - id: hbo
+    provider_name: hbo
+    file: hbo.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/hbo.yaml
+    policy: HBO
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml
+  - id: disney
+    provider_name: disney
+    file: disney.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/disney.yaml
+    policy: "Disney+"
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+  - id: china_classical
+    provider_name: china
+    file: china_classical.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/china_classical.yaml
+    policy: DIRECT
+    clients: [stash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml
+    note: Stash uses the full classical file.
+  - id: china
+    provider_name: china
+    file: china.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/china.yaml
+    policy: DIRECT
+    clients: [flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml
+    note: >
+      Find N6 uses China.yaml, not China_Classical.yaml. Header TOTAL does not
+      match the payload. v1 does not rewrite it.
+  - id: china_ips
+    provider_name: china_ips
+    file: china_ips.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/china_ips.yaml
+    policy: DIRECT
+    no_resolve: true
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml
+  - id: bytedance
+    provider_name: bytedance
+    file: bytedance.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/bytedance.yaml
+    policy: DIRECT
+    clients: [stash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml
+    note: Stash only. Find N6 has no ByteDance provider today.
+  - id: wechat
+    provider_name: wechat
+    file: wechat.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/wechat.yaml
+    policy: DIRECT
+    clients: [stash, flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml
+  - id: global_classical
+    provider_name: global
+    file: global_classical.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/global_classical.yaml
+    policy: "全球加速"
+    clients: [stash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml
+    note: Stash uses the full classical file.
+  - id: global
+    provider_name: global
+    file: global.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/global.yaml
+    policy: "全球加速"
+    clients: [flclash]
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml
+    note: >
+      Find N6 uses Global.yaml, not Global_Classical.yaml. Header TOTAL does not
+      match the payload. v1 does not rewrite it.
+
+rule_order:
+  stash:
+    - personal: grok_bot
+    - personal: f1_tv
+    - personal: pt_hdsky
+    - personal: global_browser
+    - personal: direct_teslamate
+    - personal: global_themoviedb
+    - personal: pt_other
+    - personal: speedtest
+    - personal: global_playstation
+    - personal: direct_local
+    - personal: lan
+    - personal: lan_no_resolve
+    - upstream: openai
+    - upstream: bardai
+    - upstream: claude
+    - upstream: google
+    - upstream: telegram
+    - upstream: apple
+    - upstream: spotify
+    - upstream: youtube
+    - upstream: netflix_classical
+    - upstream: hulu
+    - upstream: hbo
+    - upstream: disney
+    - upstream: bytedance
+    - upstream: china_classical
+    - upstream: china_ips
+    - upstream: wechat
+    - literal: GEOIP,CN,DIRECT
+    - upstream: global_classical
+    - literal: "MATCH,黑白名单"
+  flclash:
+    - personal: f1_tv
+    - personal: pt_hdsky
+    - personal: global_browser
+    - personal: direct_teslamate
+    - personal: global_themoviedb
+    - personal: pt_other
+    - personal: speedtest
+    - personal: global_playstation
+    - personal: direct_local
+    - personal: lan
+    - personal: lan_no_resolve
+    - upstream: openai
+    - upstream: bardai
+    - upstream: claude
+    - upstream: google
+    - upstream: telegram
+    - upstream: apple
+    - upstream: spotify
+    - upstream: youtube
+    - upstream: netflix
+    - upstream: hulu
+    - upstream: hbo
+    - upstream: disney
+    - upstream: china
+    - upstream: china_ips
+    - upstream: wechat
+    - literal: GEOIP,CN,DIRECT
+    - upstream: global
+    - literal: "MATCH,黑白名单"
