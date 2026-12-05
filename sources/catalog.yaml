@@ -1,0 +1,391 @@
+# Canonical source for PatonOS-Network-Rules.
+# One shared Clash ruleset for Stash and FlClash. Personal overlays stay in
+# this file and are not mixed into upstream snapshots.
+# Do not put node names, credentials, DNS resolver IPs, or certificates here.
+
+snapshot_date: "2026-12-05"
+stale_after_days: 180
+raw_base: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main
+interval: 172800
+mihomo_version: v1.19.34
+
+fake_ip_filter:
+  from_personal: grok_bot
+  clients: [stash]
+  note: >
+    Optional Stash DNS add-on, not a second client config. Cursor domain
+    suffixes only. Resolver IPs are not published.
+
+proxy_groups:
+    - name: "节点选择"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Static.png
+    - name: "最低延迟"
+      type: url-test
+      url: http://cp.cloudflare.com/generate_204
+      interval: 14400
+      tolerance: 30
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
+    - name: Speedtest
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png
+    - name: "苹果服务"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
+    - name: OpenAI
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    - name: "Grok Bot"
+      type: select
+      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/SpaceXAI/xAI/Grok/Grok.png
+    - name: Google
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+    - name: "Disney+"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/DisneyPlus.png
+    - name: "F1 TV"
+      type: select
+      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
+    - name: Netflix
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
+    - name: YouTube
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+    - name: Spotify
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png
+    - name: Telegram
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+    - name: "全球加速"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+    - name: "黑白名单"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
+# Contiguous slices of the 2026-11-22 personal rules. Each slice has one policy
+# so a RULE-SET can sit in the same position as the original lines.
+personal:
+  - id: grok_bot
+    behavior: domain
+    policy: "Grok Bot"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,cursor.sh
+      - DOMAIN-SUFFIX,cursor-cdn.com
+      - DOMAIN-SUFFIX,cursorapi.com
+      - DOMAIN-SUFFIX,cursorvm.com
+      - DOMAIN-SUFFIX,cursor.com
+  - id: f1_tv
+    behavior: domain
+    policy: "F1 TV"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,formula1.com
+      - DOMAIN-SUFFIX,f1.com
+  - id: pt_hdsky
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,hdsky
+  - id: global_browser
+    behavior: domain
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,diabrowser.com
+      - DOMAIN-SUFFIX,arc.net
+  - id: direct_teslamate
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,teslamate
+  - id: global_themoviedb
+    behavior: classical
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,themoviedb
+  - id: pt_other
+    behavior: classical
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-KEYWORD,hddolby
+      - DOMAIN-KEYWORD,chdbits
+  - id: speedtest
+    behavior: domain
+    policy: Speedtest
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,speedtest.net
+  - id: global_playstation
+    behavior: domain
+    policy: "全球加速"
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,playstation.com
+  - id: direct_local
+    behavior: domain
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - DOMAIN-SUFFIX,local
+  - id: lan
+    behavior: ipcidr
+    policy: DIRECT
+    clients: [stash, flclash]
+    rules:
+      - IP-CIDR,127.0.0.0/8
+      - IP-CIDR,100.64.0.0/10
+      - IP-CIDR,224.0.0.0/4
+      - IP-CIDR6,fe80::/10
+  - id: lan_no_resolve
+    behavior: ipcidr
+    policy: DIRECT
+    no_resolve: true
+    clients: [stash, flclash]
+    rules:
+      - IP-CIDR,10.0.0.0/8
+      - IP-CIDR,172.16.0.0/12
+      - IP-CIDR,192.168.0.0/16
+      - IP-CIDR,169.254.0.0/16
+      - IP-CIDR6,::1/128
+      - IP-CIDR6,fc00::/7
+
+upstream:
+  - id: openai
+    provider_name: openai
+    file: openai.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/openai.yaml
+    policy: OpenAI
+    acquire: official-openai
+    replaced: true
+    verified: "2026-12-05"
+    url: https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+    project: OpenAI Help Center
+    license: GPL-2.0
+  - id: bardai
+    provider_name: bardai
+    file: bardai.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/bardai.yaml
+    policy: OpenAI
+    acquire: v2fly-gemini
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini
+    project: v2fly/domain-list-community
+    license: MIT
+  - id: claude
+    provider_name: claude
+    file: claude.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/claude.yaml
+    policy: OpenAI
+    acquire: official-claude
+    replaced: true
+    url: https://code.claude.com/docs/en/network-config.md
+    project: Anthropic Claude Code docs and v2fly/domain-list-community
+    license: MIT
+  - id: google
+    provider_name: google
+    file: google.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/google.yaml
+    policy: Google
+    acquire: v2fly
+    v2fly_category: google
+    v2fly_omit_includes: [youtube]
+    v2fly_subtract: youtube
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/google
+    project: v2fly/domain-list-community
+    license: MIT
+  - id: telegram
+    provider_name: telegram
+    file: telegram.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/telegram.yaml
+    policy: Telegram
+    acquire: telegram
+    replaced: true
+    url: https://core.telegram.org/resources/cidr.txt
+    project: Telegram and v2fly/domain-list-community
+    license: MIT
+  - id: apple
+    provider_name: apple
+    file: apple.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/apple.yaml
+    policy: "苹果服务"
+    acquire: official-apple
+    replaced: true
+    url: https://support.apple.com/en-us/101555
+    project: Apple Support 101555
+    license: GPL-2.0
+  - id: spotify
+    provider_name: spotify
+    file: spotify.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/spotify.yaml
+    policy: Spotify
+    acquire: v2fly
+    v2fly_category: spotify
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/spotify
+    project: v2fly/domain-list-community
+    license: MIT
+  - id: youtube
+    provider_name: youtube
+    file: youtube.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/youtube.yaml
+    policy: YouTube
+    acquire: v2fly
+    v2fly_category: youtube
+    ipverse_asns: [43515, 36040]
+    ipverse_label: youtube
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/youtube
+    project: v2fly/domain-list-community and ipverse/as-ip-blocks
+    license: MIT AND CC0-1.0
+    note: >
+      Domains remain v2fly data/youtube because that category's last commit is
+      still 2026-02-10 and no newer GPL-2.0-compatible domain list was found.
+      IP prefixes are aggregated announcements of YouTube AS43515 and AS36040.
+  - id: netflix
+    provider_name: netflix
+    file: netflix.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/netflix.yaml
+    policy: Netflix
+    acquire: v2fly
+    v2fly_category: netflix
+    ipverse_asns: [2906, 40027, 55095]
+    ipverse_label: netflix
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/netflix
+    project: v2fly/domain-list-community and ipverse/as-ip-blocks
+    license: MIT AND CC0-1.0
+    note: Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095.
+  - id: disney
+    provider_name: disney
+    file: disney.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/disney.yaml
+    policy: "Disney+"
+    acquire: v2fly
+    v2fly_category: disney
+    replaced: true
+    note: Includes the v2fly hulu category. There is no separate Hulu provider; Hulu names fall through to Disney+.
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/disney
+    project: v2fly/domain-list-community
+    license: MIT
+  - id: bytedance
+    provider_name: bytedance
+    file: bytedance.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/bytedance.yaml
+    policy: DIRECT
+    acquire: clash-yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    note: Still current on 2026-12-05. Stash and FlClash both send it to DIRECT.
+  - id: china
+    provider_name: china
+    file: china.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/china.yaml
+    policy: DIRECT
+    acquire: clash-yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    note: Full China_Classical list. The short China.yaml twin is not published.
+  - id: china_ips
+    provider_name: china_ips
+    file: china_ips.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/china_ips.yaml
+    policy: DIRECT
+    no_resolve: true
+    acquire: clash-yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+  - id: wechat
+    provider_name: wechat
+    file: wechat.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/wechat.yaml
+    policy: DIRECT
+    acquire: v2fly
+    v2fly_category: tencent
+    replaced: true
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/tencent
+    project: v2fly/domain-list-community
+    license: MIT
+    note: v2fly ships WeChat inside the tencent category. This file is that full category.
+  - id: global
+    provider_name: global
+    file: global.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/global.yaml
+    policy: "全球加速"
+    acquire: clash-yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml
+    project: blackmatrix7/ios_rule_script
+    license: GPL-2.0
+    note: Full Global_Classical list. The short Global.yaml twin is not published. HBO and Max names already in this file use 全球加速; there is no separate HBO provider.
+
+rule_order:
+  - personal: grok_bot
+  - personal: f1_tv
+  - personal: pt_hdsky
+  - personal: global_browser
+  - personal: direct_teslamate
+  - personal: global_themoviedb
+  - personal: pt_other
+  - personal: speedtest
+  - personal: global_playstation
+  - personal: direct_local
+  - personal: lan
+  - personal: lan_no_resolve
+  - upstream: openai
+  - upstream: bardai
+  - upstream: claude
+  - upstream: google
+  - upstream: telegram
+  - upstream: apple
+  - upstream: spotify
+  - upstream: youtube
+  - upstream: netflix
+  - upstream: disney
+  - upstream: bytedance
+  - upstream: china
+  - upstream: china_ips
+  - upstream: wechat
+  - literal: GEOIP,CN,DIRECT
+  - upstream: global
+  - literal: "MATCH,黑白名单"
