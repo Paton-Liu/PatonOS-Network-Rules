@@ -149,6 +149,28 @@ def header_value(text: str, name: str) -> str | None:
     return matched.group(1) if matched else None
 
 
+def merge_notes(catalog_note: str, header_note: str) -> str:
+    """Join a catalog note and a file header without repeating the catalog text.
+
+    Regenerated headers already include the catalog note. Check mode reads
+    older headers that do not, and the catalog sentence is still recorded.
+    """
+    catalog_note = " ".join(catalog_note.split())
+    header_note = " ".join(header_note.split())
+    if not catalog_note:
+        return header_note
+    if not header_note or catalog_note in header_note:
+        return header_note or catalog_note
+    return f"{catalog_note} {header_note}"
+
+
+def published_rules(data: bytes) -> list[str]:
+    text = data.decode("utf-8", errors="replace")
+    if re.search(r"(?m)^payload:\s*$", text):
+        return payload_items(text)
+    return surge_rules(data)
+
+
 def parse_date(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -653,13 +675,9 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
                 payload_kinds=info["payload_kinds"],
                 header_total=info["header_total"],
                 header_total_matches_payload=info["header_total_matches_payload"],
-                note=" ".join(
-                    part
-                    for part in (
-                        str(item.get("note") or "").strip(),
-                        str(info.get("note") or "").strip(),
-                    )
-                    if part
+                note=merge_notes(
+                    str(item.get("note") or ""),
+                    str(info.get("note") or ""),
                 ),
             )
         )
@@ -721,6 +739,74 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
 
     validate(files, rows, catalog, personal, upstream, warnings)
     return files, rows
+
+
+# Exact rules removed from service groups. Catalog omit_rules must keep this
+# list, and a refresh must not route the host again under another rule type.
+SERVICE_OMIT_RULES = {
+    "apple": [
+        "DOMAIN-SUFFIX,vertexsmb.com",
+        "DOMAIN,crl3.digicert.com",
+        "DOMAIN,crl4.digicert.com",
+        "DOMAIN,ocsp.digicert.com",
+        "DOMAIN,ocsp.digicert.cn",
+        "DOMAIN,apple-relay.cloudflare.com",
+        "DOMAIN,cp4.cloudflare.com",
+        "DOMAIN,apple-relay.fastly-edge.com",
+        "DOMAIN,appldnld.apple.com.edgesuite.net",
+    ],
+    "spotify": [
+        "DOMAIN,cdn-spotify-experiments.conductrics.com",
+    ],
+    "disney": [
+        "DOMAIN,disney.my.sentry.io",
+        "DOMAIN-SUFFIX,disney-portal.my.onetrust.com",
+        "DOMAIN,espn.hb.omtrdc.net",
+        "DOMAIN,espndotcom.tt.omtrdc.net",
+        "DOMAIN,disneyplus.com.ssl.sc.omtrdc.net",
+    ],
+}
+# Dedicated first-party CDN names that must keep matching Spotify or Disney+.
+# Apple keeps the vendor host when only the shared CDN alias is removed.
+SERVICE_KEEP_RULES = {
+    "apple": [
+        "DOMAIN,appldnld.apple.com",
+        "DOMAIN,apple-relay.apple.com",
+    ],
+    "spotify": [
+        "DOMAIN,audio-ak-spotify-com.akamaized.net",
+        "DOMAIN,audio4-ak-spotify-com.akamaized.net",
+        "DOMAIN,heads-ak-spotify-com.akamaized.net",
+        "DOMAIN,heads4-ak-spotify-com.akamaized.net",
+        "DOMAIN,spotify.map.fastly.net",
+        "DOMAIN,spotify.map.fastlylb.net",
+        "DOMAIN-SUFFIX,spotify.com.edgesuite.net",
+    ],
+    "disney": [
+        "DOMAIN-SUFFIX,hsprepack.akamaized.net",
+        *[f"DOMAIN,hses{suffix}.akamaized.net" for suffix in ["", *range(1, 8)]],
+        "DOMAIN-SUFFIX,disneyplus.bn5x.net",
+    ],
+}
+
+
+def assert_service_exclusions(files: dict[str, bytes], catalog: dict) -> None:
+    by_id = {item["id"]: item for item in catalog["upstream"]}
+    for ident, required in SERVICE_OMIT_RULES.items():
+        listed = [str(rule).strip() for rule in (by_id[ident].get("omit_rules") or [])]
+        if listed != required:
+            fail(f"{ident} omit_rules no longer matches the service-exclusion guard")
+        hosts = [rule.split(",", 1)[1] for rule in required]
+        for suffix in ("yaml", "txt"):
+            path = f"dist/rules/{ident}.{suffix}"
+            items = published_rules(files[path])
+            for host in hosts:
+                for rule in items:
+                    if acquire.covers_omitted_host(rule, host):
+                        fail(f"{path} still routes omitted host {host} via {rule}")
+            for kept in SERVICE_KEEP_RULES[ident]:
+                if kept not in items:
+                    fail(f"{path} lost dedicated host rule {kept}")
 
 
 def validate(
@@ -853,6 +939,7 @@ def validate(
     ):
         if banned_hbo in files:
             fail(f"standalone Hulu/HBO artifact still published: {banned_hbo}")
+    assert_service_exclusions(files, catalog)
     for relative, data in files.items():
         if relative.startswith("dist/rules/") and b"DOMAIN-REGEX" in data:
             fail(f"{relative} still contains DOMAIN-REGEX")
@@ -935,6 +1022,7 @@ def render_inventory(catalog: dict, rows: list[dict]) -> str:
             "Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.",
             "There is no short Netflix, China, or Global file.",
             "Hulu is included in the Disney list. HBO and Max names in the Global list use 全球加速.",
+            "Apple, Spotify, and Disney omit shared third-party hosts listed in `sources/catalog.yaml` `omit_rules`. Dedicated Spotify and Disney+ CDN hostnames stay in those groups.",
             "",
         ]
     )
@@ -1000,6 +1088,8 @@ Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`,
 
 PlayStation is v2fly `data/playstation` only. That file is the bare `playstation` suffix plus `playstation.com`, `playstation.net`, `playstationnetwork.com`, and `sonyentertainmentnetwork.com`. The broader `data/sony` category is not included, so Sony Pictures, Sony ISP, and regional `sony.com` names stay out of the PlayStation group.
 
+Spotify and Disney lists keep dedicated CDN hostnames so streaming still matches those groups: `audio-ak-spotify-com.akamaized.net`, `audio4-ak-spotify-com.akamaized.net`, `heads-ak-spotify-com.akamaized.net`, `heads4-ak-spotify-com.akamaized.net`, `spotify.map.fastly.net`, `spotify.map.fastlylb.net`, `spotify.com.edgesuite.net`, `hsprepack.akamaized.net`, `hses.akamaized.net`, `hses1.akamaized.net` through `hses7.akamaized.net`, and `disneyplus.bn5x.net`. They leave out third-party experiment, consent, analytics, and error-reporting hosts: `cdn-spotify-experiments.conductrics.com`, `disney.my.sentry.io`, `disney-portal.my.onetrust.com`, `espn.hb.omtrdc.net`, `espndotcom.tt.omtrdc.net`, and `disneyplus.com.ssl.sc.omtrdc.net`. Those omissions are `omit_rules` in `sources/catalog.yaml`, so a later refresh does not put the hosts back.
+
 YouTube domains are still v2fly `data/youtube` (last commit 2026-02-10). No newer compatible domain list replaced it. The IP prefixes added beside those domains are YouTube AS43515 and AS36040 from ipverse/as-ip-blocks (CC0-1.0; file commits 2026-12-01 and 2026-12-02). Checked and not used: blackmatrix7 `YouTube.yaml` (UPDATED 2025-06-06), teslaproduuction/ClashDomainsList `youtube.txt` (MIT, commit 2026-03-05, 190 lines, still before the cutoff), and nihestver/ru-geo-lists (MIT wrapper, data taken from runetfreedom/russia-v2ray-rules-dat, GPL-3.0).
 
 Telegram stays on v2fly `data/telegram` (commit 2026-06-02) plus https://core.telegram.org/resources/cidr.txt. Re-checked on 2026-12-05: that CIDR file's Last-Modified is still Fri, 01 Oct 2021 16:51:55 GMT, and the v2fly category has no commit after 2026-06-02. blackmatrix7 `Telegram.yaml` is older (UPDATED 2025-09-10; git commit 2025-12-21). teslaproduuction `telegram.txt` / `telegramIP.txt` are MIT but dated 2026-03-22 and 2026-04-08. ipverse has Telegram ASN files, but a per-file commit newer than 2026-06-08 could not be verified (AS211157's last commit is 2025-08-03). Those were not used to relabel this list.
@@ -1007,6 +1097,8 @@ Telegram stays on v2fly `data/telegram` (commit 2026-06-02) plus https://core.te
 ## Official documents
 
 These files are compilations of hostnames or prefixes taken from the cited page. The pages do not grant a software license. The compilation in this repository is covered by GPL-2.0-only. Third-party hosts that an official page names only as shared infrastructure (payment, chat widgets, error reporting, package registries, source hosts) are left out so a service rule does not capture unrelated traffic.
+
+Apple Support 101555 is handled the same way. `dist/rules/apple.yaml` leaves out `vertexsmb.com`, `crl3.digicert.com`, `crl4.digicert.com`, `ocsp.digicert.com`, `ocsp.digicert.cn`, `apple-relay.cloudflare.com`, `cp4.cloudflare.com`, `apple-relay.fastly-edge.com`, and `appldnld.apple.com.edgesuite.net`. Apple-owned names from that page stay, including `appldnld.apple.com` and `apple-relay.apple.com`. The omitted names are `omit_rules` on the apple entry in `sources/catalog.yaml`.
 
 {official}
 
