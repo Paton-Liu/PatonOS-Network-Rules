@@ -31,7 +31,6 @@ DOMAIN-SUFFIX,mzstatic.com
 DOMAIN,api.ent.apple.com
 DOMAIN,api.edu.apple.com
 DOMAIN,statici.icloud.com
-DOMAIN-SUFFIX,vertexsmb.com
 DOMAIN,www.apple.com
 DOMAIN,upload.appleschoolcontent.com
 DOMAIN,api-business.apple.com
@@ -81,7 +80,6 @@ DOMAIN,playground-assets-cdn.apple.com
 DOMAIN,playground-cdn.apple.com
 DOMAIN,sylvan.apple.com
 DOMAIN,gateway.icloud.com
-DOMAIN,appldnld.apple.com.edgesuite.net
 DOMAIN,itunes.com
 DOMAIN,lcdn-registration.apple.com
 DOMAIN,suconfig.apple.com
@@ -95,11 +93,7 @@ DOMAIN,diagassets.apple.com
 DOMAIN,doh.dns.apple.com
 DOMAIN,certs.apple.com
 DOMAIN,crl.apple.com
-DOMAIN,crl3.digicert.com
-DOMAIN,crl4.digicert.com
 DOMAIN,ocsp.apple.com
-DOMAIN,ocsp.digicert.cn
-DOMAIN,ocsp.digicert.com
 DOMAIN,ocsp2.apple.com
 DOMAIN,valid.apple.com
 DOMAIN,account.apple.com
@@ -124,9 +118,6 @@ DOMAIN,apple-native-relay.apple.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN,guzzoni.apple.com
 DOMAIN-SUFFIX,smoot.apple.com
-DOMAIN,apple-relay.cloudflare.com
-DOMAIN,apple-relay.fastly-edge.com
-DOMAIN,cp4.cloudflare.com
 DOMAIN,apple-relay.apple.com
 DOMAIN,app-site-association.cdn-apple.com
 DOMAIN,app-site-association.networking.apple

@@ -90,11 +90,11 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | Claude | Claude Code 官方网络页里的 Anthropic 域名，加上 v2fly `anthropic`（MIT，2026-11-07） | 30 | 3 |
 | Google | v2fly `google`（MIT，2026-12-03），不含 YouTube | 948 | 701 |
 | Telegram | v2fly `telegram` 域名（2026-06-02）加 Telegram 官方 `cidr.txt` | 35 | 46 |
-| Apple | Apple Support 101555（页面发布日 2026-08-07） | 138 | 20 |
-| Spotify | v2fly `spotify`（2026-10-26） | 28 | 30 |
+| Apple | Apple Support 101555（页面发布日 2026-08-07），去掉共享证书、中继和 CDN 主机 | 129 | 20 |
+| Spotify | v2fly `spotify`（2026-10-26），去掉第三方实验主机，保留专用 CDN | 27 | 30 |
 | YouTube | v2fly `youtube` 域名（MIT，分类提交仍是 2026-02-10）加上 ipverse 上 YouTube AS43515 / AS36040 的聚合前缀（CC0，文件提交 2026-12-01 和 2026-12-02） | 域名加 IP，见清单 | 183。没有找到更新的兼容域名名单 |
 | Netflix | v2fly `netflix` 域名（MIT，2026-10-26）加上 ipverse 上 Netflix AS2906 / AS40027 / AS55095 的聚合前缀（CC0，按日更新） | 域名加 IP，见清单 | 1157（其中大部分是 IP）；中间曾短暂只剩 28 条域名 |
-| Disney+ | v2fly `disney`（2026-10-26），包含 `data/hulu` | 见清单 | 174。Hulu 不再单独发布 |
+| Disney+ | v2fly `disney`（2026-10-26），包含 `data/hulu`，去掉第三方统计和同意主机，保留专用 CDN | 见清单 | 174。Hulu 不再单独发布 |
 | PlayStation | v2fly `playstation`（MIT，2026-10-15）。只有 `playstation`、`playstation.com`、`playstation.net`、`playstationnetwork.com`、`sonyentertainmentnetwork.com` | 5 | 个人短名单只有 `playstation.com`，策略是全球加速。不使用 v2fly `sony` |
 | Hulu / HBO | 不单独发布 | — | Hulu 留在 Disney 名单里；HBO / Max 留在 Global 名单里 |
 | WeChat | v2fly `tencent` 全量（2026-12-04），没有单独的 wechat 文件 | 706 | 31 |
@@ -127,11 +127,11 @@ python3 scripts/refresh.py check
 
 1. 先合并到 `main`，raw 地址才会更新。
 2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`PlayStation`、`PT 站`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。`PT 站` 的预期默认是 `DIRECT`；公开片段仍只用 `DIRECT` 和 `REJECT` 占位。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
-3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。
+3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。Apple、Spotify、Disney+ 同样去掉高误伤的第三方主机，写在 `sources/catalog.yaml` 的 `omit_rules` 里，刷新不会把它们加回来。Spotify 与 Disney+ 的专用 CDN 主机仍留在对应组。The same exclusion covers Apple, Spotify, and Disney+: high-collateral third-party hosts stay in `omit_rules`, and dedicated streaming CDN hostnames stay in the Spotify and Disney+ groups.
 4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。
-6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。文档里还有 `vertexsmb.com`、以及 Private Cloud Compute 用到的个别 Cloudflare / Fastly 主机。
+6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。已从苹果名单去掉的共享主机：`vertexsmb.com`、`crl3.digicert.com`、`crl4.digicert.com`、`ocsp.digicert.com`、`ocsp.digicert.cn`、`apple-relay.cloudflare.com`、`cp4.cloudflare.com`、`apple-relay.fastly-edge.com`、`appldnld.apple.com.edgesuite.net`。`appldnld.apple.com` 和 `apple-relay.apple.com` 仍在。Apple keeps the support-document hosts and those IP ranges. The shared certificate, relay, and CDN names above are omitted; the two Apple-owned hosts stay.
 7. YouTube 域名分类的最后提交仍是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
-8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。
+8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。Spotify 去掉 `cdn-spotify-experiments.conductrics.com`，仍保留 `audio-ak-spotify-com.akamaized.net`、`spotify.map.fastly.net`、`spotify.map.fastlylb.net` 和 `spotify.com.edgesuite.net`。Disney+ 去掉 `disney.my.sentry.io`、`disney-portal.my.onetrust.com`、`espn.hb.omtrdc.net`、`espndotcom.tt.omtrdc.net` 和 `disneyplus.com.ssl.sc.omtrdc.net`，仍保留 `hsprepack.akamaized.net` 和 `disneyplus.bn5x.net`。
 9. PlayStation 是 v2fly `data/playstation`，会自动刷新。名单是裸后缀 `playstation`，加上 `playstation.com`、`playstation.net`、`playstationnetwork.com`、`sonyentertainmentnetwork.com`。不包含 v2fly `sony`（Sony Pictures、ISP、各地区 `sony.com`）。原先的个人名单 `global_playstation` 不再发布。这条规则在中国名单和全球加速之前，因此 PlayStation 流量走 PlayStation 组。
 10. F1 TV 个人名单在 `formula1.com` 和 `f1.com` 之外增加 `f1tv.com`。不加非第一方域名。`hdsky`、`hddolby`、`chdbits` 仍是原来的两条个人 RULE-SET，策略改为 `PT 站`。

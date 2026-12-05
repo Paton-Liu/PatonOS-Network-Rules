@@ -72,3 +72,4 @@ MRS files are an optional Mihomo add-on and are not referenced by `examples/clas
 Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.
 There is no short Netflix, China, or Global file.
 Hulu is included in the Disney list. HBO and Max names in the Global list use 全球加速.
+Apple, Spotify, and Disney omit shared third-party hosts listed in `sources/catalog.yaml` `omit_rules`. Dedicated Spotify and Disney+ CDN hostnames stay in those groups.

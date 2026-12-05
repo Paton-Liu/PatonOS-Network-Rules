@@ -3,6 +3,8 @@
 Passthrough files are kept byte for byte. Official pages contribute only the
 vendor-owned hosts a routing rule can safely carry. v2fly/domain-list-community
 lists are MIT and are converted, not relicensed away from that notice.
+Catalog omit_rules drops shared third-party hosts from a service list on every
+refresh, including a later copy of the same host under another rule type.
 """
 
 from __future__ import annotations
@@ -444,8 +446,73 @@ def render_classical(comments: list[str], rules: list[str]) -> bytes:
     return ("\n".join(lines)).encode("utf-8")
 
 
+_DOMAIN_KINDS = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
+
+
+def domain_rule(rule: str) -> tuple[str, str] | None:
+    """Return (kind, host) for a classical domain rule, without extra fields."""
+    kind, sep, rest = rule.strip().partition(",")
+    if sep != "," or kind not in _DOMAIN_KINDS:
+        return None
+    value = rest.split(",", 1)[0].strip().lower().rstrip(".")
+    if not value or any(char in value for char in " \t/\\"):
+        return None
+    return kind, value
+
+
+def covers_omitted_host(rule: str, host: str) -> bool:
+    """True when a rule would send this host to the service group.
+
+    Exact names and names under an omitted host are dropped. A DOMAIN-SUFFIX
+    that is a parent of the omitted host is dropped too, so a later wildcard
+    cannot put that host back. Single-label suffixes such as `com` are not
+    treated as parents.
+    """
+    parsed = domain_rule(rule)
+    if parsed is None:
+        return False
+    kind, value = parsed
+    host = host.lower().rstrip(".")
+    if value == host or value.endswith("." + host):
+        return True
+    if kind == "DOMAIN-SUFFIX" and "." in value and (host == value or host.endswith("." + value)):
+        return True
+    if kind == "DOMAIN-KEYWORD" and value == host:
+        return True
+    return False
+
+
+def without_omitted_rules(rules: list[str], omit_rules: list) -> list[str]:
+    if not omit_rules:
+        return list(rules)
+    hosts: list[str] = []
+    for raw in omit_rules:
+        parsed = domain_rule(str(raw))
+        if parsed is None:
+            raise RuntimeError(f"omit_rules entry must be DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD: {raw}")
+        hosts.append(parsed[1])
+    kept = [
+        rule
+        for rule in rules
+        if not any(covers_omitted_host(rule, host) for host in hosts)
+    ]
+    for host in hosts:
+        leftover = [rule for rule in kept if covers_omitted_host(rule, host)]
+        if leftover:
+            raise RuntimeError(f"omit_rules failed to drop {host}: {leftover[0]}")
+    return kept
+
+
 def build_rules(item: dict) -> tuple[list[str] | None, dict]:
     """Return classical rules, or None when the upstream file is stored as-is."""
+    rules, meta = _build_rules_unfiltered(item)
+    if rules is None:
+        return None, meta
+    omit_rules = list(item.get("omit_rules") or [])
+    return without_omitted_rules(rules, omit_rules), meta
+
+
+def _build_rules_unfiltered(item: dict) -> tuple[list[str] | None, dict]:
     acquire = item.get("acquire", "clash-yaml")
     if acquire == "clash-yaml":
         return None, {}

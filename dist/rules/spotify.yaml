@@ -5,8 +5,8 @@
 # LICENSE: MIT
 # UPDATED: 2026-10-26 07:14:24
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
-# NOTE: Included files: spotify
-# TOTAL: 28
+# NOTE: Dedicated CDN hostnames on Akamai, Fastly, and edgesuite stay. The third-party experiment host in omit_rules is left out. Included files: spotify. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
+# TOTAL: 27
 payload:
   - "DOMAIN-SUFFIX,byspotify.com"
   - "DOMAIN-SUFFIX,lifeatspotify.com"
@@ -27,7 +27,6 @@ payload:
   - "DOMAIN-SUFFIX,tospotify.com"
   - "DOMAIN,audio-ak-spotify-com.akamaized.net"
   - "DOMAIN,audio4-ak-spotify-com.akamaized.net"
-  - "DOMAIN,cdn-spotify-experiments.conductrics.com"
   - "DOMAIN,heads-ak-spotify-com.akamaized.net"
   - "DOMAIN,heads4-ak-spotify-com.akamaized.net"
   - "DOMAIN,spotify.map.fastly.net"

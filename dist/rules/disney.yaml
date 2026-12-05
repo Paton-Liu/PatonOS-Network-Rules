@@ -5,8 +5,8 @@
 # LICENSE: MIT
 # UPDATED: 2026-10-26 10:01:51
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
-# NOTE: Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
-# TOTAL: 236
+# NOTE: Includes the v2fly hulu category. There is no separate Hulu provider; Hulu names fall through to Disney+. Analytics, consent, and error-reporting hosts in omit_rules are left out. Dedicated CDN hostnames stay. Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
+# TOTAL: 231
 payload:
   - "DOMAIN-SUFFIX,abc-studios.com"
   - "DOMAIN-SUFFIX,abc.com"
@@ -24,8 +24,6 @@ payload:
   - "DOMAIN-SUFFIX,espnqa.com"
   - "DOMAIN-SUFFIX,watchespn.com"
   - "DOMAIN,espn.api.edge.bamgrid.com"
-  - "DOMAIN,espn.hb.omtrdc.net"
-  - "DOMAIN,espndotcom.tt.omtrdc.net"
   - "DOMAIN-SUFFIX,hotstar.com"
   - "DOMAIN-SUFFIX,hotstar-cdn.net"
   - "DOMAIN-SUFFIX,hotstar-labs.com"
@@ -170,7 +168,6 @@ payload:
   - "DOMAIN-SUFFIX,disney-asia.com"
   - "DOMAIN-SUFFIX,disney-discount.com"
   - "DOMAIN-SUFFIX,disney-plus.net"
-  - "DOMAIN-SUFFIX,disney-portal.my.onetrust.com"
   - "DOMAIN-SUFFIX,disney-studio.com"
   - "DOMAIN-SUFFIX,disney-studio.net"
   - "DOMAIN-SUFFIX,disneyaccount.com"
@@ -242,5 +239,3 @@ payload:
   - "DOMAIN-SUFFIX,thestationbymaker.com"
   - "DOMAIN-SUFFIX,thisispolaris.com"
   - "DOMAIN-SUFFIX,watchdisneyfe.com"
-  - "DOMAIN,disneyplus.com.ssl.sc.omtrdc.net"
-  - "DOMAIN,disney.my.sentry.io"

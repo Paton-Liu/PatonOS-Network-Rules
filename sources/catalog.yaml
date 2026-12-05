@@ -236,6 +236,22 @@ upstream:
     url: https://support.apple.com/en-us/101555
     project: Apple Support 101555
     license: GPL-2.0
+    # High-collateral certificate, relay, and shared-CDN names from Apple
+    # Support 101555. Apple-owned hosts on that page stay, including
+    # appldnld.apple.com and apple-relay.apple.com.
+    omit_rules:
+      - DOMAIN-SUFFIX,vertexsmb.com
+      - DOMAIN,crl3.digicert.com
+      - DOMAIN,crl4.digicert.com
+      - DOMAIN,ocsp.digicert.com
+      - DOMAIN,ocsp.digicert.cn
+      - DOMAIN,apple-relay.cloudflare.com
+      - DOMAIN,cp4.cloudflare.com
+      - DOMAIN,apple-relay.fastly-edge.com
+      - DOMAIN,appldnld.apple.com.edgesuite.net
+    note: >
+      Shared certificate, relay, and CDN hostnames in omit_rules are left out.
+      Apple-owned hosts from the same page stay.
   - id: spotify
     provider_name: spotify
     file: spotify.yaml
@@ -249,6 +265,13 @@ upstream:
     url: https://github.com/v2fly/domain-list-community/blob/master/data/spotify
     project: v2fly/domain-list-community
     license: MIT
+    # Third-party experiment host. Dedicated Akamai, Fastly, and edgesuite
+    # Spotify CDN names are not listed here and must stay.
+    omit_rules:
+      - DOMAIN,cdn-spotify-experiments.conductrics.com
+    note: >
+      Dedicated CDN hostnames on Akamai, Fastly, and edgesuite stay.
+      The third-party experiment host in omit_rules is left out.
   - id: youtube
     provider_name: youtube
     file: youtube.yaml
@@ -294,7 +317,19 @@ upstream:
     acquire: v2fly
     v2fly_category: disney
     replaced: true
-    note: Includes the v2fly hulu category. There is no separate Hulu provider; Hulu names fall through to Disney+.
+    note: >
+      Includes the v2fly hulu category. There is no separate Hulu provider;
+      Hulu names fall through to Disney+. Analytics, consent, and
+      error-reporting hosts in omit_rules are left out. Dedicated CDN
+      hostnames stay.
+    # Third-party analytics, consent, and error-reporting names. Dedicated
+    # Disney+/Hotstar CDN hosts (akamaized.net, bn5x.net) are not listed here.
+    omit_rules:
+      - DOMAIN,disney.my.sentry.io
+      - DOMAIN-SUFFIX,disney-portal.my.onetrust.com
+      - DOMAIN,espn.hb.omtrdc.net
+      - DOMAIN,espndotcom.tt.omtrdc.net
+      - DOMAIN,disneyplus.com.ssl.sc.omtrdc.net
     url: https://github.com/v2fly/domain-list-community/blob/master/data/disney
     project: v2fly/domain-list-community
     license: MIT
