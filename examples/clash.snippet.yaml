@@ -157,20 +157,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/netflix.yaml"
     path: "./rule-providers/netflix.yaml"
     interval: 172800
-  hulu:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hulu.yaml"
-    path: "./rule-providers/hulu.yaml"
-    interval: 172800
-  hbo:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hbo.yaml"
-    path: "./rule-providers/hbo.yaml"
-    interval: 172800
   disney:
     type: http
     behavior: classical
@@ -235,8 +221,6 @@ rules:
   - "RULE-SET,spotify,Spotify"
   - "RULE-SET,youtube,YouTube"
   - "RULE-SET,netflix,Netflix"
-  - "RULE-SET,hulu,Hulu"
-  - "RULE-SET,hbo,HBO"
   - "RULE-SET,disney,Disney+"
   - "RULE-SET,bytedance,DIRECT"
   - "RULE-SET,china,DIRECT"
@@ -329,18 +313,6 @@ proxy-groups:
   - name: "Telegram"
     type: select
     icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png"
-    proxies:
-      - DIRECT
-      - REJECT
-  - name: "HBO"
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/HBO.png"
-    proxies:
-      - DIRECT
-      - REJECT
-  - name: "Hulu"
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Hulu.png"
     proxies:
       - DIRECT
       - REJECT

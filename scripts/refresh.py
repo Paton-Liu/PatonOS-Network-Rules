@@ -478,7 +478,7 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
     shared_lines = expand_shared(catalog, personal, upstream)
     if shared_lines != fixture:
         fail("shared rule expansion does not match sources/fixtures/shared-rules.txt")
-    if len(shared_lines) != 46:
+    if len(shared_lines) != 44:
         fail(f"unexpected shared rule count {len(shared_lines)}")
     if not any(line.endswith(",Grok Bot") for line in shared_lines):
         fail("shared rules lost Cursor / Grok Bot")
@@ -738,8 +738,6 @@ def validate(
         "spotify",
         "youtube",
         "netflix",
-        "hulu",
-        "hbo",
         "disney",
         "bytedance",
         "china",
@@ -759,8 +757,10 @@ def validate(
             fail(f"shared example missing group {name}")
     if "Grok Bot" not in text or "grok_bot:" not in text or "bytedance:" not in text:
         fail("shared example lost Grok Bot or ByteDance")
-    if text.count("\n    path: ") != 29:
-        fail("shared example path count is not 29")
+    if text.count("\n    path: ") != 27:
+        fail("shared example path count is not 27")
+    if any(token in text for token in ("hulu:", "hbo:", "RULE-SET,hulu", "RULE-SET,hbo", '"Hulu"', '"HBO"')):
+        fail("shared example still references a Hulu or HBO provider or group")
     if "type: http" not in text or "interval: 172800" not in text:
         fail("shared example lost http interval")
     if "format: mrs" in text:
@@ -792,6 +792,21 @@ def validate(
     netflix_blob = files["dist/rules/netflix.yaml"].decode("utf-8")
     if "IP-CIDR," not in netflix_blob or "DOMAIN-SUFFIX,netflix.com" not in netflix_blob:
         fail("netflix snapshot is missing domains or IP prefixes")
+    disney_blob = files["dist/rules/disney.yaml"].decode("utf-8")
+    global_blob = files["dist/rules/global.yaml"].decode("utf-8")
+    if "DOMAIN-SUFFIX,hulu.com" not in disney_blob and "hulu.com" not in disney_blob:
+        fail("disney list no longer contains hulu.com")
+    for host in ("hbo.com", "hbomax.com", "max.com"):
+        if host not in global_blob:
+            fail(f"global list no longer contains {host}")
+    for banned_hbo in (
+        "dist/rules/hulu.yaml",
+        "dist/rules/hulu.txt",
+        "dist/rules/hbo.yaml",
+        "dist/rules/hbo.txt",
+    ):
+        if banned_hbo in files:
+            fail(f"standalone Hulu/HBO artifact still published: {banned_hbo}")
     for relative, data in files.items():
         if relative.startswith("dist/rules/") and b"DOMAIN-REGEX" in data:
             fail(f"{relative} still contains DOMAIN-REGEX")
@@ -873,6 +888,7 @@ def render_inventory(catalog: dict, rows: list[dict]) -> str:
             "MRS files are an optional Mihomo add-on and are not referenced by `examples/clash.snippet.yaml`.",
             "Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.",
             "There is no short Netflix, China, or Global file.",
+            "Hulu is included in the Disney list. HBO and Max names in the Global list use 全球加速.",
             "",
         ]
     )
@@ -933,6 +949,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 {v2fly}
 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
+
+Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`, so `hulu.com` and the other Hulu names in `dist/rules/disney.yaml` use the Disney+ group. HBO and Max are not a separate provider either. `hbo.com`, `hbomax.com`, `max.com`, and the `hbogo*` names already present in `dist/rules/global.yaml` use 全球加速. They are not sent to `MATCH` / 黑白名单.
 
 ## Official documents
 

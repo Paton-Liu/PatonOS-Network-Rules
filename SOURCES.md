@@ -34,8 +34,6 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/claude.yaml` — Anthropic Claude Code docs and v2fly/domain-list-community (MIT), updated 2026-11-07 05:36:11
 - `dist/rules/disney.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 10:01:51
 - `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-03 06:51:55
-- `dist/rules/hbo.yaml` — v2fly/domain-list-community (MIT), updated 2026-08-26 06:32:35
-- `dist/rules/hulu.yaml` — v2fly/domain-list-community (MIT), updated 2022-10-05 01:53:45
 - `dist/rules/netflix.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-11-11 02:26:07
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
 - `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-06-02 13:47:48
@@ -43,6 +41,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/youtube.yaml` — v2fly/domain-list-community (MIT), updated 2026-02-10 13:03:18
 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
+
+Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`, so `hulu.com` and the other Hulu names in `dist/rules/disney.yaml` use the Disney+ group. HBO and Max are not a separate provider either. `hbo.com`, `hbomax.com`, `max.com`, and the `hbogo*` names already present in `dist/rules/global.yaml` use 全球加速. They are not sent to `MATCH` / 黑白名单.
 
 ## Official documents
 

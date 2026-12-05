@@ -59,12 +59,6 @@ proxy_groups:
     - name: Telegram
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
-    - name: HBO
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/HBO.png
-    - name: Hulu
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Hulu.png
     - name: "全球加速"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
@@ -281,32 +275,6 @@ upstream:
     project: v2fly/domain-list-community and ipverse/as-ip-blocks
     license: MIT AND CC0-1.0
     note: Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095.
-  - id: hulu
-    provider_name: hulu
-    file: hulu.yaml
-    behavior: classical
-    format: yaml
-    path: ./rule-providers/hulu.yaml
-    policy: Hulu
-    acquire: v2fly
-    v2fly_category: hulu
-    replaced: true
-    url: https://github.com/v2fly/domain-list-community/blob/master/data/hulu
-    project: v2fly/domain-list-community
-    license: MIT
-  - id: hbo
-    provider_name: hbo
-    file: hbo.yaml
-    behavior: classical
-    format: yaml
-    path: ./rule-providers/hbo.yaml
-    policy: HBO
-    acquire: v2fly
-    v2fly_category: hbo
-    replaced: true
-    url: https://github.com/v2fly/domain-list-community/blob/master/data/hbo
-    project: v2fly/domain-list-community
-    license: MIT
   - id: disney
     provider_name: disney
     file: disney.yaml
@@ -317,6 +285,7 @@ upstream:
     acquire: v2fly
     v2fly_category: disney
     replaced: true
+    note: Includes the v2fly hulu category. There is no separate Hulu provider; Hulu names fall through to Disney+.
     url: https://github.com/v2fly/domain-list-community/blob/master/data/disney
     project: v2fly/domain-list-community
     license: MIT
@@ -381,7 +350,7 @@ upstream:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml
     project: blackmatrix7/ios_rule_script
     license: GPL-2.0
-    note: Full Global_Classical list. The short Global.yaml twin is not published.
+    note: Full Global_Classical list. The short Global.yaml twin is not published. HBO and Max names already in this file use 全球加速; there is no separate HBO provider.
 
 rule_order:
   - personal: grok_bot
@@ -405,8 +374,6 @@ rule_order:
   - upstream: spotify
   - upstream: youtube
   - upstream: netflix
-  - upstream: hulu
-  - upstream: hbo
   - upstream: disney
   - upstream: bytedance
   - upstream: china

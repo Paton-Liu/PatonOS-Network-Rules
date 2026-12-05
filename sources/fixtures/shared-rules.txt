@@ -34,8 +34,6 @@ RULE-SET,apple,苹果服务
 RULE-SET,spotify,Spotify
 RULE-SET,youtube,YouTube
 RULE-SET,netflix,Netflix
-RULE-SET,hulu,Hulu
-RULE-SET,hbo,HBO
 RULE-SET,disney,Disney+
 RULE-SET,bytedance,DIRECT
 RULE-SET,china,DIRECT

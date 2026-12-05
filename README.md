@@ -73,7 +73,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | `SOURCES.md` | 许可证和出处 |
 | `scripts/refresh.py` | 拉取、转换、生成、核对 |
 
-规则顺序：Cursor → Grok Bot，F1，个人直连和全球加速，局域网，然后 OpenAI / Bard / Claude / Google / Telegram / Apple / Spotify / YouTube / Netflix / Hulu / HBO / Disney+，ByteDance → DIRECT，中国名单和中国 IP → DIRECT，微信 → DIRECT，`GEOIP,CN,DIRECT`，全球加速，最后 `MATCH,黑白名单`。
+规则顺序：Cursor → Grok Bot，F1，个人直连和全球加速，局域网，然后 OpenAI / Bard / Claude / Google / Telegram / Apple / Spotify / YouTube / Netflix / Disney+，ByteDance → DIRECT，中国名单和中国 IP → DIRECT，微信 → DIRECT，`GEOIP,CN,DIRECT`，全球加速，最后 `MATCH,黑白名单`。没有单独的 Hulu 或 HBO 规则。Hulu 域名留在 Disney 名单里，因此走到 Disney+。HBO / Max 域名已经在 Global 名单里，因此走到全球加速，而不是黑白名单。
 
 ## 哪些名单换了源 / What changed upstream
 
@@ -92,12 +92,11 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | Spotify | v2fly `spotify`（2026-10-26） | 28 | 30 |
 | YouTube | v2fly `youtube`（2026-02-10） | 178 | 183 |
 | Netflix | v2fly `netflix` 域名（MIT，2026-10-26）加上 ipverse 上 Netflix AS2906 / AS40027 / AS55095 的聚合前缀（CC0，按日更新） | 域名加 IP，见清单 | 1157（其中大部分是 IP）；中间曾短暂只剩 28 条域名 |
-| Hulu | v2fly `hulu`（文件最后提交 2022-10-05） | 48 | 59 |
-| HBO | v2fly `hbo`（2026-08-26） | 65 | 48 |
-| Disney+ | v2fly `disney`（2026-10-26） | 229 | 174 |
+| Disney+ | v2fly `disney`（2026-10-26），包含 `data/hulu` | 见清单 | 174。Hulu 不再单独发布 |
+| Hulu / HBO | 不单独发布 | — | Hulu 留在 Disney 名单里；HBO / Max 留在 Global 名单里 |
 | WeChat | v2fly `tencent` 全量（2026-12-04），没有单独的 wechat 文件 | 706 | 31 |
 
-YouTube、Telegram 域名和 Hulu 的上游日期仍早于 180 天阈值（2026-06-08），刷新时会警告，但已经不是原来的 blackmatrix7 2025-06-06 文件。Hulu 这份尤其旧，需要确认。
+YouTube 和 Telegram 域名的上游日期仍早于 180 天阈值（2026-06-08），刷新时会警告。Hulu 和 HBO 不再作为独立名单发布。
 
 GPL-3.0 的 Loyalsoldier / MetaCubeX 和 AGPL-3.0 的 SukkaW 没有采用，避免和本仓库的 GPL-2.0 冲突。v2fly 是 MIT，通知保留在文件头里。
 
@@ -124,10 +123,10 @@ python3 scripts/refresh.py check
 ## 切换前需要确认 / Confirm before use
 
 1. 先合并到 `main`，raw 地址才会更新。
-2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Hulu、HBO、Disney+。Bard 和 Claude 仍指向名为 OpenAI 的组，这是原来的策略。
+2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
 3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。
 4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。
 6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。文档里还有 `vertexsmb.com`、以及 Private Cloud Compute 用到的个别 Cloudflare / Fastly 主机。
-7. Hulu 的 v2fly 文件最后一次提交是 2022-10-05。YouTube 是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
+7. YouTube 是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
 8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。

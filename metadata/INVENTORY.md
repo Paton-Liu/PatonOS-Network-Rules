@@ -59,10 +59,6 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-02-10 13:03:18 | yes — 2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
 | `dist/rules/netflix.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-11-11 02:26:07 | no |
 | `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-11-11 02:26:07 | no |
-| `dist/rules/hulu.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/hulu | 2022-10-05 01:53:45 | yes — 2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/hulu.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/hulu | 2022-10-05 01:53:45 | yes — 2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/hbo.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/hbo | 2026-08-26 06:32:35 | no |
-| `dist/rules/hbo.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/hbo | 2026-08-26 06:32:35 | no |
 | `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
 | `dist/rules/disney.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
 | `dist/rules/bytedance.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml | 2026-10-04 04:29:43 | no |
@@ -76,3 +72,4 @@ Subscribe to files with Example = yes. Text twins are the same full rules in cla
 MRS files are an optional Mihomo add-on and are not referenced by `examples/clash.snippet.yaml`.
 Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.
 There is no short Netflix, China, or Global file.
+Hulu is included in the Disney list. HBO and Max names in the Global list use 全球加速.

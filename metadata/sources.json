@@ -1528,134 +1528,6 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 2374,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "example_wired": true,
-      "format": "yaml",
-      "header_total": 48,
-      "header_total_matches_payload": true,
-      "id": "hulu",
-      "intended_client": "Stash and FlClash",
-      "license": "MIT",
-      "no_resolve": false,
-      "note": "Included files: hulu",
-      "payload_count": 48,
-      "payload_kinds": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 47
-      },
-      "policy": "Hulu",
-      "project": "v2fly/domain-list-community",
-      "provider_name": "hulu",
-      "published_path": "dist/rules/hulu.yaml",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hulu.yaml",
-      "role": "upstream-snapshot",
-      "sha256": "48d8273e5046686f5febd48fd31eae63510eb07548b07a5e5365127b63ec87b6",
-      "stale": true,
-      "stale_reason": "2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2022-10-05 01:53:45",
-      "upstream_commit": null,
-      "upstream_commit_date": null,
-      "upstream_name": "hulu",
-      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/hulu"
-    },
-    {
-      "behavior": "classical",
-      "bytes": 1478,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "derived_from": "dist/rules/hulu.yaml",
-      "example_wired": false,
-      "format": "text",
-      "id": "hulu",
-      "intended_client": "Stash and FlClash text alternate",
-      "license": "MIT",
-      "payload_count": 48,
-      "payload_kinds": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 47
-      },
-      "project": "v2fly/domain-list-community",
-      "published_path": "dist/rules/hulu.txt",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hulu.txt",
-      "role": "classical-text",
-      "sha256": "b7e4be2c09c4b1c590c91cc043d28843c3ac78c947a4e51193615b2a907e6f54",
-      "stale": true,
-      "stale_reason": "2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2022-10-05 01:53:45",
-      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/hulu"
-    },
-    {
-      "author": "v2fly/domain-list-community",
-      "behavior": "classical",
-      "bytes": 2900,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "example_wired": true,
-      "format": "yaml",
-      "header_total": 65,
-      "header_total_matches_payload": true,
-      "id": "hbo",
-      "intended_client": "Stash and FlClash",
-      "license": "MIT",
-      "no_resolve": false,
-      "note": "Included files: hbo",
-      "payload_count": 65,
-      "payload_kinds": {
-        "DOMAIN-SUFFIX": 65
-      },
-      "policy": "HBO",
-      "project": "v2fly/domain-list-community",
-      "provider_name": "hbo",
-      "published_path": "dist/rules/hbo.yaml",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hbo.yaml",
-      "role": "upstream-snapshot",
-      "sha256": "92b9445d20afd6207e9f5f3f80bf39474a95d61a92fc09a0c176df10c96be5a8",
-      "stale": false,
-      "stale_reason": "",
-      "updated": "2026-08-26 06:32:35",
-      "upstream_commit": null,
-      "upstream_commit_date": null,
-      "upstream_name": "hbo",
-      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/hbo"
-    },
-    {
-      "behavior": "classical",
-      "bytes": 1903,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "derived_from": "dist/rules/hbo.yaml",
-      "example_wired": false,
-      "format": "text",
-      "id": "hbo",
-      "intended_client": "Stash and FlClash text alternate",
-      "license": "MIT",
-      "payload_count": 65,
-      "payload_kinds": {
-        "DOMAIN-SUFFIX": 65
-      },
-      "project": "v2fly/domain-list-community",
-      "published_path": "dist/rules/hbo.txt",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/hbo.txt",
-      "role": "classical-text",
-      "sha256": "79c0d464bd8c3bcf87288fe799ec802af0d5b2cf07abfe8aa955bc695a6cf311",
-      "stale": false,
-      "stale_reason": "",
-      "updated": "2026-08-26 06:32:35",
-      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/hbo"
-    },
-    {
-      "author": "v2fly/domain-list-community",
-      "behavior": "classical",
       "bytes": 9517,
       "clients": [
         "stash",
@@ -1669,7 +1541,7 @@
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
-      "note": "Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
+      "note": "Includes the v2fly hulu category. There is no separate Hulu provider; Hulu names fall through to Disney+. Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
       "payload_count": 236,
       "payload_kinds": {
         "DOMAIN": 14,
@@ -1914,7 +1786,7 @@
       "intended_client": "Stash and FlClash",
       "license": "GPL-2.0",
       "no_resolve": false,
-      "note": "Full Global_Classical list. The short Global.yaml twin is not published.",
+      "note": "Full Global_Classical list. The short Global.yaml twin is not published. HBO and Max names already in this file use 全球加速; there is no separate HBO provider.",
       "payload_count": 35278,
       "payload_kinds": {
         "DOMAIN": 129,
