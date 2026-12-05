@@ -190,8 +190,8 @@ rules:
   - "RULE-SET,lan,DIRECT"
   - "RULE-SET,lan_no_resolve,DIRECT,no-resolve"
   - "RULE-SET,direct_teslamate,DIRECT"
-  - "RULE-SET,pt_hdsky,PT 站"
-  - "RULE-SET,pt_other,PT 站"
+  - "RULE-SET,pt_hdsky,PT Sites"
+  - "RULE-SET,pt_other,PT Sites"
   - "RULE-SET,grok_bot,Grok Bot"
   - "RULE-SET,openai,OpenAI"
   - "RULE-SET,bardai,OpenAI"
@@ -199,7 +199,7 @@ rules:
   - "RULE-SET,f1_tv,F1 TV"
   - "RULE-SET,speedtest,Speedtest"
   - "RULE-SET,telegram,Telegram"
-  - "RULE-SET,apple,苹果服务"
+  - "RULE-SET,apple,Apple Services"
   - "RULE-SET,youtube,YouTube"
   - "RULE-SET,netflix,Netflix"
   - "RULE-SET,disney,Disney+"
@@ -240,15 +240,9 @@ proxy-groups:
     proxies:
       - DIRECT
       - REJECT
-  - name: "苹果服务"
+  - name: "Apple Services"
     type: select
     icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png"
-    proxies:
-      - DIRECT
-      - REJECT
-  - name: "OpenAI"
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png"
     proxies:
       - DIRECT
       - REJECT
@@ -258,9 +252,21 @@ proxy-groups:
     proxies:
       - DIRECT
       - REJECT
+  - name: "OpenAI"
+    type: select
+    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png"
+    proxies:
+      - DIRECT
+      - REJECT
   - name: "Google"
     type: select
     icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png"
+    proxies:
+      - DIRECT
+      - REJECT
+  - name: "Netflix"
+    type: select
+    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png"
     proxies:
       - DIRECT
       - REJECT
@@ -276,28 +282,16 @@ proxy-groups:
     proxies:
       - DIRECT
       - REJECT
-  - name: "PlayStation"
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png"
-    proxies:
-      - DIRECT
-      - REJECT
-  - name: "PT 站"
-    # Intended default is DIRECT. Placeholder members stay DIRECT and REJECT.
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png"
-    proxies:
-      - DIRECT
-      - REJECT
-  - name: "Netflix"
-    type: select
-    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png"
-    proxies:
-      - DIRECT
-      - REJECT
   - name: "YouTube"
     type: select
     icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png"
+    proxies:
+      - DIRECT
+      - REJECT
+  - name: "PT Sites"
+    # Intended default is DIRECT. Placeholder members stay DIRECT and REJECT.
+    type: select
+    icon: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/pt-sites.png"
     proxies:
       - DIRECT
       - REJECT
@@ -310,6 +304,12 @@ proxy-groups:
   - name: "Telegram"
     type: select
     icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png"
+    proxies:
+      - DIRECT
+      - REJECT
+  - name: "PlayStation"
+    type: select
+    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png"
     proxies:
       - DIRECT
       - REJECT

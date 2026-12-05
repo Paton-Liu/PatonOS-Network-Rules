@@ -10,9 +10,9 @@ IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
 IP-CIDR6,::1/128,DIRECT,no-resolve
 IP-CIDR6,fc00::/7,DIRECT,no-resolve
 DOMAIN-KEYWORD,teslamate,DIRECT
-DOMAIN-KEYWORD,hdsky,PT 站
-DOMAIN-KEYWORD,hddolby,PT 站
-DOMAIN-KEYWORD,chdbits,PT 站
+DOMAIN-KEYWORD,hdsky,PT Sites
+DOMAIN-KEYWORD,hddolby,PT Sites
+DOMAIN-KEYWORD,chdbits,PT Sites
 DOMAIN-SUFFIX,cursor.sh,Grok Bot
 DOMAIN-SUFFIX,cursor-cdn.com,Grok Bot
 DOMAIN-SUFFIX,cursorapi.com,Grok Bot
@@ -26,7 +26,7 @@ DOMAIN-SUFFIX,f1.com,F1 TV
 DOMAIN-SUFFIX,f1tv.com,F1 TV
 DOMAIN-SUFFIX,speedtest.net,Speedtest
 RULE-SET,telegram,Telegram
-RULE-SET,apple,苹果服务
+RULE-SET,apple,Apple Services
 RULE-SET,youtube,YouTube
 RULE-SET,netflix,Netflix
 RULE-SET,disney,Disney+

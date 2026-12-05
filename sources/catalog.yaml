@@ -29,43 +29,43 @@ proxy_groups:
     - name: Speedtest
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png
-    - name: "苹果服务"
+    - name: "Apple Services"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
-    - name: OpenAI
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
     - name: "Grok Bot"
       type: select
       icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/SpaceXAI/xAI/Grok/Grok.png
+    - name: OpenAI
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
     - name: Google
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+    - name: Netflix
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
     - name: "Disney+"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/DisneyPlus.png
     - name: "F1 TV"
       type: select
       icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
-    - name: PlayStation
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
-    - name: "PT 站"
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
-      comment: "Intended default is DIRECT. Placeholder members stay DIRECT and REJECT."
-    - name: Netflix
-      type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
     - name: YouTube
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+    - name: "PT Sites"
+      type: select
+      icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/pt-sites.png
+      comment: "Intended default is DIRECT. Placeholder members stay DIRECT and REJECT."
     - name: Spotify
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png
     - name: Telegram
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+    - name: PlayStation
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
     - name: "全球加速"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
@@ -95,7 +95,7 @@ personal:
       - DOMAIN-SUFFIX,f1tv.com
   - id: pt_hdsky
     behavior: classical
-    policy: "PT 站"
+    policy: "PT Sites"
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,hdsky
@@ -107,7 +107,7 @@ personal:
       - DOMAIN-KEYWORD,teslamate
   - id: pt_other
     behavior: classical
-    policy: "PT 站"
+    policy: "PT Sites"
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,hddolby
@@ -217,7 +217,7 @@ upstream:
     behavior: classical
     format: yaml
     path: ./rule-providers/apple.yaml
-    policy: "苹果服务"
+    policy: "Apple Services"
     acquire: official-apple
     replaced: true
     url: https://support.apple.com/en-us/101555
