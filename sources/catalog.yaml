@@ -82,7 +82,7 @@ proxy_groups:
         - *proxy_provider
     - name: "F1 TV"
       type: select
-      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
+      icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/f1-tv.png
       proxies: *select_proxies
       use:
         - *proxy_provider
