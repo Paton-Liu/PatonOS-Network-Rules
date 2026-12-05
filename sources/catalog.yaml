@@ -52,7 +52,7 @@ proxy_groups:
         - *proxy_provider
     - name: "Grok Bot"
       type: select
-      icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/SpaceXAI/xAI/Grok/Grok.png
+      icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/grok-bot.png
       proxies: *select_proxies
       use:
         - *proxy_provider
@@ -113,7 +113,7 @@ proxy_groups:
         - *proxy_provider
     - name: PlayStation
       type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
+      icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/playstation.png
       proxies: *select_proxies
       use:
         - *proxy_provider
