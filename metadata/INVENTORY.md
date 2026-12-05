@@ -3,23 +3,23 @@
 # Rule inventory
 
 Snapshot date `2026-12-05`。过期阈值是该日期往前 180 天（早于 `2026-06-08` 记为 stale）。
-Stale lists are still published unchanged so today's routing behavior stays the same.
+Stash and FlClash share this inventory. A stale warning means the chosen source's own date is old; the retired 2025-06-06 files are not republished.
 
 | File | Format | Behavior | Client | Example | Upstream | Updated | Stale |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `dist/rules/personal/fake-ip-filter.txt` | text | domain | Stash DNS filter (confirm on FlClash) | no | — | — | no |
-| `dist/rules/personal/fake-ip-filter.yaml` | yaml | domain | Stash DNS filter (confirm on FlClash) | no | — | — | no |
-| `dist/rules/personal/grok_bot.yaml` | yaml | domain | stash | yes | — | — | no |
-| `dist/rules/personal/grok_bot.txt` | text | domain | stash | no | — | — | no |
-| `dist/rules/mrs/personal/grok_bot.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/personal/fake-ip-filter.txt` | text | domain | Optional Stash DNS add-on | no | — | — | no |
+| `dist/rules/personal/fake-ip-filter.yaml` | yaml | domain | Optional Stash DNS add-on | no | — | — | no |
+| `dist/rules/personal/grok_bot.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
+| `dist/rules/personal/grok_bot.txt` | text | domain | stash, flclash | no | — | — | no |
+| `dist/rules/mrs/personal/grok_bot.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/f1_tv.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/f1_tv.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/f1_tv.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/f1_tv.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/pt_hdsky.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/pt_hdsky.txt` | text | classical | stash, flclash | no | — | — | no |
 | `dist/rules/personal/global_browser.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/global_browser.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/global_browser.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/global_browser.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/direct_teslamate.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/direct_teslamate.txt` | text | classical | stash, flclash | no | — | — | no |
 | `dist/rules/personal/global_themoviedb.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
@@ -28,44 +28,51 @@ Stale lists are still published unchanged so today's routing behavior stays the 
 | `dist/rules/personal/pt_other.txt` | text | classical | stash, flclash | no | — | — | no |
 | `dist/rules/personal/speedtest.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/speedtest.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/speedtest.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/speedtest.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/global_playstation.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/global_playstation.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/global_playstation.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/global_playstation.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/direct_local.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/direct_local.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/direct_local.mrs` | mrs | domain | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/direct_local.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/lan.yaml` | yaml | ipcidr | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/lan.txt` | text | ipcidr | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/lan.mrs` | mrs | ipcidr | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
+| `dist/rules/mrs/personal/lan.mrs` | mrs | ipcidr | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/lan_no_resolve.yaml` | yaml | ipcidr | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/lan_no_resolve.txt` | text | ipcidr | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/lan_no_resolve.mrs` | mrs | ipcidr | FlClash/Mihomo optional; not wired in v1 examples | no | — | — | no |
-| `dist/rules/openai.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml | 2025-06-06 09:20:00 | yes — 2025-06-06 09:20:00 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/bardai.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BardAI/BardAI.yaml | 2025-06-06 09:20:02 | yes — 2025-06-06 09:20:02 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/claude.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml | 2025-06-06 09:20:01 | yes — 2025-06-06 09:20:01 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/google.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml | 2026-05-12 02:38:11 | yes — 2026-05-12 02:38:11 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/telegram.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml | 2025-09-10 02:08:26 | yes — 2025-09-10 02:08:26 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/apple.list` | text | classical | stash, flclash | yes | https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Apple/Apple.list | 2023-11-11 | yes — 2023-11-11 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/apple.yaml` | yaml | classical | Stash and FlClash (alternate to apple.list) | no | https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Apple/Apple.list | 2023-11-11 | yes — 2023-11-11 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/apple.txt` | text | classical | Stash and FlClash (alternate to apple.list) | no | https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Apple/Apple.list | 2023-11-11 | yes — 2023-11-11 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/spotify.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml | 2025-06-06 09:16:55 | yes — 2025-06-06 09:16:55 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/youtube.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml | 2025-06-06 09:15:09 | yes — 2025-06-06 09:15:09 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/netflix_classical.yaml` | yaml | classical | stash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix_Classical.yaml | 2025-06-06 09:16:54 | yes — 2025-06-06 09:16:54 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/netflix.yaml` | yaml | classical | flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml | 2025-06-06 09:16:54 | yes — 2025-06-06 09:16:54 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/hulu.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.yaml | 2025-06-06 09:16:58 | yes — 2025-06-06 09:16:58 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/hbo.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml | 2025-06-06 09:16:58 | yes — 2025-06-06 09:16:58 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/disney.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml | 2025-07-30 02:08:18 | yes — 2025-07-30 02:08:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/china_classical.yaml` | yaml | classical | stash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml | 2026-06-22 02:36:19 | no |
-| `dist/rules/china.yaml` | yaml | classical | flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml | 2026-06-22 02:36:19 | no |
-| `dist/rules/china_ips.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml | 2026-10-28 05:42:38 | no |
-| `dist/rules/bytedance.yaml` | yaml | classical | stash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml | 2026-10-04 04:29:43 | no |
-| `dist/rules/wechat.yaml` | yaml | classical | stash, flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml | 2025-06-06 09:18:25 | yes — 2025-06-06 09:18:25 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); v1 keeps this 2025-06-06 list instead of replacing it; published as-is |
-| `dist/rules/global_classical.yaml` | yaml | classical | stash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml | 2026-10-28 05:42:04 | no |
-| `dist/rules/global.yaml` | yaml | classical | flclash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml | 2026-10-28 05:42:04 | no |
+| `dist/rules/mrs/personal/lan_no_resolve.mrs` | mrs | ipcidr | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
+| `dist/rules/openai.yaml` | yaml | classical | Stash and FlClash | yes | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
+| `dist/rules/openai.txt` | text | classical | Stash and FlClash text alternate | no | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
+| `dist/rules/bardai.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-11-23 14:41:52 | no |
+| `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-11-23 14:41:52 | no |
+| `dist/rules/claude.yaml` | yaml | classical | Stash and FlClash | yes | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
+| `dist/rules/claude.txt` | text | classical | Stash and FlClash text alternate | no | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
+| `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-03 06:51:55 | no |
+| `dist/rules/google.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-03 06:51:55 | no |
+| `dist/rules/telegram.yaml` | yaml | classical | Stash and FlClash | yes | https://core.telegram.org/resources/cidr.txt | 2026-06-02 13:47:48 | yes — 2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/telegram.txt` | text | classical | Stash and FlClash text alternate | no | https://core.telegram.org/resources/cidr.txt | 2026-06-02 13:47:48 | yes — 2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/apple.yaml` | yaml | classical | Stash and FlClash | yes | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
+| `dist/rules/apple.txt` | text | classical | Stash and FlClash text alternate | no | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
+| `dist/rules/spotify.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
+| `dist/rules/spotify.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
+| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-02-10 13:03:18 | yes — 2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-02-10 13:03:18 | yes — 2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/netflix.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-10-26 07:14:24 | no |
+| `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-10-26 07:14:24 | no |
+| `dist/rules/hulu.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/hulu | 2022-10-05 01:53:45 | yes — 2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/hulu.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/hulu | 2022-10-05 01:53:45 | yes — 2022-10-05 01:53:45 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/hbo.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/hbo | 2026-08-26 06:32:35 | no |
+| `dist/rules/hbo.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/hbo | 2026-08-26 06:32:35 | no |
+| `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
+| `dist/rules/disney.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
+| `dist/rules/bytedance.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml | 2026-10-04 04:29:43 | no |
+| `dist/rules/china.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml | 2026-06-22 02:36:19 | no |
+| `dist/rules/china_ips.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml | 2026-10-28 05:42:38 | no |
+| `dist/rules/wechat.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-04 13:22:19 | no |
+| `dist/rules/wechat.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-04 13:22:19 | no |
+| `dist/rules/global.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml | 2026-10-28 05:42:04 | no |
 
-Header TOTAL on some blackmatrix7 files counts rules that are not in that file's payload.
-v1 does not rewrite those files. See `header_total_matches_payload` in `metadata/sources.json`.
-
-Subscribe to files with Example = yes. Text twins and MRS files are alternates.
-Apple's wired file is `dist/rules/apple.list` (`format: text`). `apple.yaml` and `apple.txt` carry the same classical rules.
+Subscribe to files with Example = yes. Text twins are the same full rules in classical text.
+MRS files are an optional Mihomo add-on and are not referenced by `examples/clash.snippet.yaml`.
+Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.
+There is no short Netflix, China, or Global file.

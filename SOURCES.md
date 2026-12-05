@@ -4,51 +4,52 @@
 
 ## This repository
 
-Scripts, workflow, examples, and the personal overlay files are part of PatonOS-Network-Rules and are released under GPL-2.0-only. The license text is `LICENSE`, copied from the GPL-2.0 text shipped by blackmatrix7/ios_rule_script (the license GitHub reports for that project).
+Scripts, the shared example, and the personal overlay are released under GPL-2.0-only. See `LICENSE`. Personal rules are generated from `sources/catalog.yaml` and are not written into upstream snapshots.
 
-Personal overlay domains and the standard private / CGNAT ranges are published here as their own files. They are not written back into upstream snapshots.
+Stash and FlClash subscribe to the same Clash classical files. `examples/clash.snippet.yaml` is that shared snippet. MRS under `dist/rules/mrs/personal/` is an optional Mihomo add-on for personal domain and ipcidr sets. It is not required.
 
 ## blackmatrix7/ios_rule_script
 
 - Project: <https://github.com/blackmatrix7/ios_rule_script>
-- License file: GPL-2.0 (`LICENSE` in that repository)
-- What we publish: byte-for-byte copies of the Clash YAML files listed below. Original `# AUTHOR` / `# UPDATED` headers stay intact.
-- We do not relicense those snapshots. The GPL-2.0 text in this repository covers the combined tree.
+- License: GPL-2.0
+- These snapshots are byte-for-byte copies of the full classical files. Their own `# UPDATED` headers were still current against the 2026-12-05 / 180-day window, except where a file below was replaced.
 
-- `dist/rules/bardai.yaml`
-- `dist/rules/bytedance.yaml`
-- `dist/rules/china.yaml`
-- `dist/rules/china_classical.yaml`
-- `dist/rules/china_ips.yaml`
-- `dist/rules/claude.yaml`
-- `dist/rules/disney.yaml`
-- `dist/rules/global.yaml`
-- `dist/rules/global_classical.yaml`
-- `dist/rules/google.yaml`
-- `dist/rules/hbo.yaml`
-- `dist/rules/hulu.yaml`
-- `dist/rules/netflix.yaml`
-- `dist/rules/netflix_classical.yaml`
-- `dist/rules/openai.yaml`
-- `dist/rules/spotify.yaml`
-- `dist/rules/telegram.yaml`
-- `dist/rules/wechat.yaml`
-- `dist/rules/youtube.yaml`
+- `dist/rules/bytedance.yaml` — blackmatrix7/ios_rule_script (GPL-2.0), updated 2026-10-04 04:29:43
+- `dist/rules/china.yaml` — blackmatrix7/ios_rule_script (GPL-2.0), updated 2026-06-22 02:36:19
+- `dist/rules/china_ips.yaml` — blackmatrix7/ios_rule_script (GPL-2.0), updated 2026-10-28 05:42:38
+- `dist/rules/global.yaml` — blackmatrix7/ios_rule_script (GPL-2.0), updated 2026-10-28 05:42:04
 
-The upstream README also contains a 特别声明 that is separate from the LICENSE file. It includes a request not to republish the project on media accounts and a request that users delete the material within 24 hours. That statement is not the SPDX license GitHub reports. Read it before relying on a long-lived public mirror:
+The upstream README also has a 特别声明 that is not the SPDX license. It asks media accounts not to republish the project and asks users to delete the material within 24 hours. Read it before relying on a long-lived mirror: <https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md>
 
-<https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md>
+Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 2023 RuleGo Apple file are no longer copied from this project.
 
-## ConnersHua/RuleGo
+## v2fly/domain-list-community
 
-- Project: <https://github.com/ConnersHua/RuleGo>
-- File: `Surge/Ruleset/Extra/Apple/Apple.list`
-- Commit recorded for v1: `5e8d1fbf86845a63cb600531d782e8f9b89083dc` (2023-11-11)
-- License: no LICENSE file was present in the repository on 2026-12-05. Recorded here as `UNLICENSED`.
-- `dist/rules/apple.list` is a byte copy. `dist/rules/apple.yaml` and `dist/rules/apple.txt` are mechanical Clash classical conversions of those same rule lines, with attribution comments added. No policy names were added.
+- Project: <https://github.com/v2fly/domain-list-community>
+- License: MIT. Copyright (c) 2018-2019 V2Ray. The MIT permission notice is repeated in each converted file header.
+- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`, `regexp` to `DOMAIN-REGEX`). Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
 
-Confirm redistribution of the Apple list before a client depends on this mirror.
+- `dist/rules/bardai.yaml` — v2fly/domain-list-community (MIT), updated 2026-11-23 14:41:52
+- `dist/rules/claude.yaml` — Anthropic Claude Code docs and v2fly/domain-list-community (MIT), updated 2026-11-07 05:36:11
+- `dist/rules/disney.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 10:01:51
+- `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-03 06:51:55
+- `dist/rules/hbo.yaml` — v2fly/domain-list-community (MIT), updated 2026-08-26 06:32:35
+- `dist/rules/hulu.yaml` — v2fly/domain-list-community (MIT), updated 2022-10-05 01:53:45
+- `dist/rules/netflix.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
+- `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
+- `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-06-02 13:47:48
+- `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-04 13:22:19
+- `dist/rules/youtube.yaml` — v2fly/domain-list-community (MIT), updated 2026-02-10 13:03:18
+
+MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
+
+## Official documents
+
+These files are compilations of hostnames or prefixes taken from the cited page. The pages do not grant a software license. The compilation in this repository is covered by GPL-2.0-only. Third-party hosts that an official page names only as shared infrastructure (payment, chat widgets, error reporting, package registries, source hosts) are left out so a service rule does not capture unrelated traffic.
+
+- `dist/rules/apple.yaml` — Apple Support 101555 (GPL-2.0), updated 2026-08-07
+- `dist/rules/openai.yaml` — OpenAI Help Center (GPL-2.0), updated 2026-12-05
 
 ## Not in this repository
 
-Quantumult X output, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.
+Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.

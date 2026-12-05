@@ -25,9 +25,11 @@ from pathlib import Path
 
 import yaml
 
+import acquire
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "sources" / "catalog.yaml"
-FIXTURE_PATH = ROOT / "sources" / "fixtures" / "stash-rules-20261122.txt"
+FIXTURE_PATH = ROOT / "sources" / "fixtures" / "shared-rules.txt"
 UA = "PatonOS-Network-Rules/1.0 (+https://github.com/Paton-Liu/PatonOS-Network-Rules)"
 MANAGED_ROOTS = ("dist", "examples", "metadata")
 GENERATED_BANNER = (
@@ -91,6 +93,19 @@ def download(url: str) -> bytes:
     return b""
 
 
+def _unescape_double_quoted(value: str) -> str:
+    chars: list[str] = []
+    index = 0
+    while index < len(value):
+        if value[index] == "\\" and index + 1 < len(value):
+            chars.append(value[index + 1])
+            index += 2
+            continue
+        chars.append(value[index])
+        index += 1
+    return "".join(chars)
+
+
 def payload_items(text: str) -> list[str]:
     items: list[str] = []
     in_payload = False
@@ -108,6 +123,8 @@ def payload_items(text: str) -> list[str]:
                 raw = raw[1:-1]
                 if quote == "'":
                     raw = raw.replace("''", "'")
+                else:
+                    raw = _unescape_double_quoted(raw)
             items.append(raw)
             continue
         if line.startswith("#") or not line.strip():
@@ -181,13 +198,11 @@ def rule_provider_line(name: str, policy: str, no_resolve: bool) -> str:
     return line
 
 
-def expand_client(client: str, catalog: dict, personal: dict[str, dict], upstream: dict[str, dict]) -> list[str]:
+def expand_shared(catalog: dict, personal: dict[str, dict], upstream: dict[str, dict]) -> list[str]:
     lines: list[str] = []
-    for step in catalog["rule_order"][client]:
+    for step in catalog["rule_order"]:
         if "personal" in step:
             item = personal[step["personal"]]
-            if client not in item["clients"]:
-                fail(f"{client} rule order uses {item['id']} but that set does not include the client")
             for rule in item["rules"]:
                 line = f"{rule},{item['policy']}"
                 if item.get("no_resolve"):
@@ -195,8 +210,6 @@ def expand_client(client: str, catalog: dict, personal: dict[str, dict], upstrea
                 lines.append(line)
         elif "upstream" in step:
             item = upstream[step["upstream"]]
-            if client not in item["clients"]:
-                fail(f"{client} rule order uses {item['id']} but that provider does not include the client")
             lines.append(
                 rule_provider_line(item["provider_name"], item["policy"], bool(item.get("no_resolve")))
             )
@@ -207,9 +220,9 @@ def expand_client(client: str, catalog: dict, personal: dict[str, dict], upstrea
     return lines
 
 
-def example_rule_lines(client: str, catalog: dict, personal: dict[str, dict], upstream: dict[str, dict]) -> list[str]:
+def example_rule_lines(catalog: dict, personal: dict[str, dict], upstream: dict[str, dict]) -> list[str]:
     lines: list[str] = []
-    for step in catalog["rule_order"][client]:
+    for step in catalog["rule_order"]:
         if "personal" in step:
             item = personal[step["personal"]]
             lines.append(rule_provider_line(item["id"], item["policy"], bool(item.get("no_resolve"))))
@@ -330,29 +343,27 @@ def provider_yaml(name: str, behavior: str, fmt: str, url: str, path: str, inter
 
 
 def render_snippet(
-    client: str,
     catalog: dict,
     personal: dict[str, dict],
     upstream: dict[str, dict],
     fake_domains: list[str],
 ) -> bytes:
-    title = "Stash (Home / Office Mac)" if client == "stash" else "FlClash / Mihomo (Find N6)"
     lines = [
         f"# {GENERATED_BANNER}",
-        f"# {title} example snippet. Not a complete config and not shared with the other client.",
-        "# Do not replace a private config with this file. Copy rule-providers and rules,",
-        "# or replace only the remote rule URLs. Proxy members below are placeholders.",
+        "# Shared Clash snippet for Stash (Mac) and FlClash/Mihomo (Find N6).",
+        "# Not a complete private config. Copy rule-providers and rules, or replace",
+        "# remote rule URLs. Proxy members below are placeholders.",
         "# No nodes, credentials, DNS resolver IPs, or certificates belong in this repo.",
         "#",
-        "# Apple is wired as format: text (apple.list), the same form as today's provider.",
-        "# dist/rules/apple.yaml and dist/rules/apple.txt are Clash classical equivalents.",
-        "# dist/rules/mrs/personal/*.mrs is optional Mihomo output for domain/ipcidr only.",
-        "# MRS is not referenced here and is not produced for classical sets.",
+        "# Every rule-provider below is the full list. There is no short twin.",
+        "# Apple is Clash classical YAML. dist/rules/apple.txt is the same rules as text.",
+        "# dist/rules/mrs/personal/*.mrs is an optional Mihomo add-on for personal",
+        "# domain/ipcidr sets only. This snippet does not reference MRS.",
         "# URLs use the main branch and start serving after this snapshot is merged.",
         "rule-providers:",
     ]
     interval = int(catalog["interval"])
-    for step in catalog["rule_order"][client]:
+    for step in catalog["rule_order"]:
         if "personal" in step:
             item = personal[step["personal"]]
             relative = f"dist/rules/personal/{item['id']}.yaml"
@@ -380,18 +391,19 @@ def render_snippet(
                 )
             )
     lines.append("rules:")
-    for rule in example_rule_lines(client, catalog, personal, upstream):
+    for rule in example_rule_lines(catalog, personal, upstream):
         lines.append(f"  - {dq(rule)}")
     lines.extend(
         [
             "",
-            "# Placeholder groups use the live names and types.",
+            "# Placeholder groups use the live names and types, including Grok Bot.",
             "# DIRECT and REJECT stand in for private node members. Do not copy this",
-            "# block over a working config.",
+            "# block over a working config. The Find N6 group 代理 is not part of",
+            "# this shared snippet; rules do not reference it.",
             "proxy-groups:",
         ]
     )
-    for group in catalog["proxy_groups"][client]:
+    for group in catalog["proxy_groups"]:
         lines.append(f"  - name: {dq(str(group['name']))}")
         lines.append(f"    type: {group['type']}")
         if "url" in group:
@@ -406,18 +418,13 @@ def render_snippet(
         lines.append("      - DIRECT")
         lines.append("      - REJECT")
     lines.append("")
-    if client == "stash":
-        lines.append("# Merge these domains into the private dns.fake-ip-filter list.")
-        lines.append("# Do not add resolver IPs from this public file.")
-        lines.append("# dns:")
-        lines.append("#   fake-ip-filter:")
-        for domain in fake_domains:
-            lines.append(f"#     - {dq(domain)}")
-    else:
-        lines.append("# Find N6 does not reference the Stash Cursor overlay or ByteDance provider.")
-        lines.append("# Those files are published for Stash. Confirm before adding them here.")
-        lines.append("# fake-ip-filter domains, if you later want them, are in")
-        lines.append("# dist/rules/personal/fake-ip-filter.txt. No resolver IPs are published.")
+    lines.append("# Optional Stash DNS add-on. Not required by the shared rules.")
+    lines.append("# Merge these domains into the private dns.fake-ip-filter list.")
+    lines.append("# Do not add resolver IPs from this public file.")
+    lines.append("# dns:")
+    lines.append("#   fake-ip-filter:")
+    for domain in fake_domains:
+        lines.append(f"#     - {dq(domain)}")
     lines.append("")
     return ("\n".join(lines)).encode("utf-8")
 
@@ -436,6 +443,7 @@ def describe_rules(data: bytes, fmt: str, kind: str | None) -> dict:
         "updated": updated,
         "author": header_value(text, "AUTHOR"),
         "upstream_name": header_value(text, "NAME"),
+        "note": header_value(text, "NOTE") or "",
         "header_total": total,
         "header_total_matches_payload": None if total is None else total == len(items),
         "payload_kinds": kind_counts(items),
@@ -467,22 +475,17 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
     warnings: list[str] = []
 
     fixture = FIXTURE_PATH.read_text(encoding="utf-8").splitlines()
-    stash_lines = expand_client("stash", catalog, personal, upstream)
-    flclash_expected = [
-        line
-        for line in fixture
-        if not line.endswith(",Grok Bot") and line != "RULE-SET,bytedance,DIRECT"
-    ]
-    flclash_lines = expand_client("flclash", catalog, personal, upstream)
-    if stash_lines != fixture:
-        fail("stash rule expansion does not match sources/fixtures/stash-rules-20261122.txt")
-    if flclash_lines != flclash_expected:
-        fail("flclash rule expansion does not match the Stash excerpt minus Cursor and ByteDance")
-    if len(stash_lines) != 46 or len(flclash_lines) != 40:
-        fail(f"unexpected rule counts stash={len(stash_lines)} flclash={len(flclash_lines)}")
+    shared_lines = expand_shared(catalog, personal, upstream)
+    if shared_lines != fixture:
+        fail("shared rule expansion does not match sources/fixtures/shared-rules.txt")
+    if len(shared_lines) != 46:
+        fail(f"unexpected shared rule count {len(shared_lines)}")
+    if not any(line.endswith(",Grok Bot") for line in shared_lines):
+        fail("shared rules lost Cursor / Grok Bot")
+    if "RULE-SET,bytedance,DIRECT" not in shared_lines:
+        fail("shared rules lost ByteDance DIRECT")
 
-    files["examples/inline-stash.rules.txt"] = ("\n".join(stash_lines) + "\n").encode("utf-8")
-    files["examples/inline-flclash.rules.txt"] = ("\n".join(flclash_lines) + "\n").encode("utf-8")
+    files["examples/inline-rules.txt"] = ("\n".join(shared_lines) + "\n").encode("utf-8")
 
     fake_source = personal[catalog["fake_ip_filter"]["from_personal"]]
     fake_domains = [domain_token(rule) for rule in fake_source["rules"]]
@@ -512,7 +515,7 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
                 behavior="domain",
                 format=fmt,
                 clients=list(catalog["fake_ip_filter"]["clients"]),
-                intended_client="Stash DNS filter (confirm on FlClash)",
+                intended_client="Optional Stash DNS add-on",
                 example_wired=False,
                 upstream_url=None,
                 project="PatonOS-Network-Rules",
@@ -582,8 +585,8 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
                     role="personal-mrs",
                     behavior=item["behavior"],
                     format="mrs",
-                    clients=["flclash"] if "flclash" in item["clients"] else [],
-                    intended_client="FlClash/Mihomo optional; not wired in v1 examples",
+                    clients=["stash", "flclash"],
+                    intended_client="Optional Mihomo add-on; the shared example does not use MRS",
                     example_wired=False,
                     upstream_url=None,
                     project="PatonOS-Network-Rules",
@@ -626,8 +629,8 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
                 role="upstream-snapshot",
                 behavior=item["behavior"],
                 format=item["format"],
-                clients=list(item["clients"]),
-                intended_client=", ".join(item["clients"]),
+                clients=list(item.get("clients") or ["stash", "flclash"]),
+                intended_client="Stash and FlClash",
                 example_wired=True,
                 provider_name=item["provider_name"],
                 policy=item["policy"],
@@ -646,62 +649,56 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
                 payload_kinds=info["payload_kinds"],
                 header_total=info["header_total"],
                 header_total_matches_payload=info["header_total_matches_payload"],
-                note=(str(item["note"]).strip() if item.get("note") else ""),
-            )
-        )
-        if item.get("kind") == "surge-list":
-            rules = info["items"]
-            comments = comment_block(
-                [
-                    GENERATED_BANNER,
-                    "Clash classical conversion of dist/rules/apple.list.",
-                    f"Source: {item['url']}",
-                    f"Source commit: {item.get('upstream_commit')} ({item.get('upstream_commit_date')})",
-                    "Rule lines match the Surge list. No policy was added.",
-                    "License: upstream repository has no LICENSE file (UNLICENSED).",
-                ]
-            )
-            yaml_bytes = payload_document(comments, rules, as_text=False)
-            text_bytes = payload_document(comments, rules, as_text=True)
-            for suffix, data, fmt, role in (
-                ("apple.yaml", yaml_bytes, "yaml", "apple-clash-yaml"),
-                ("apple.txt", text_bytes, "text", "apple-clash-text"),
-            ):
-                path = f"dist/rules/{suffix}"
-                rows.append(
-                    record(
-                        files,
-                        path,
-                        data,
-                        published_url=raw_url(catalog, path),
-                        id="apple",
-                        role=role,
-                        behavior="classical",
-                        format=fmt,
-                        clients=["stash", "flclash"],
-                        intended_client="Stash and FlClash (alternate to apple.list)",
-                        example_wired=False,
-                        upstream_url=item["url"],
-                        project=item["project"],
-                        license="UNLICENSED",
-                        updated=None,
-                        upstream_commit=item.get("upstream_commit"),
-                        upstream_commit_date=item.get("upstream_commit_date"),
-                        stale=stale,
-                        stale_reason=reason,
-                        payload_count=len(rules),
-                        payload_kinds=kind_counts(rules),
-                        derived_from="dist/rules/apple.list",
+                note=" ".join(
+                    part
+                    for part in (
+                        str(item.get("note") or "").strip(),
+                        str(info.get("note") or "").strip(),
                     )
-                )
-            converted = payload_items(yaml_bytes.decode("utf-8"))
-            if converted != rules or surge_rules(text_bytes) != rules:
-                fail("apple clash conversion changed the rule lines")
-
-    for client in ("stash", "flclash"):
-        files[f"examples/{client}.snippet.yaml"] = render_snippet(
-            client, catalog, personal, upstream, fake_domains
+                    if part
+                ),
+            )
         )
+        if item.get("acquire", "clash-yaml") != "clash-yaml":
+            text_rules = [rule for rule in info["items"]]
+            text_body = payload_document(
+                comment_block(
+                    [
+                        GENERATED_BANNER,
+                        f"Clash classical text for {item['id']}. Same rules as {item['file']}.",
+                        "Full list, not a shortened twin.",
+                    ]
+                ),
+                text_rules,
+                as_text=True,
+            )
+            text_path = f"dist/rules/{Path(item['file']).stem}.txt"
+            rows.append(
+                record(
+                    files,
+                    text_path,
+                    text_body,
+                    published_url=raw_url(catalog, text_path),
+                    id=item["id"],
+                    role="classical-text",
+                    behavior="classical",
+                    format="text",
+                    clients=["stash", "flclash"],
+                    intended_client="Stash and FlClash text alternate",
+                    example_wired=False,
+                    upstream_url=item["url"],
+                    project=item["project"],
+                    license=item["license"],
+                    updated=info["updated"],
+                    stale=stale,
+                    stale_reason=reason,
+                    payload_count=len(text_rules),
+                    payload_kinds=kind_counts(text_rules),
+                    derived_from=f"dist/rules/{item['file']}",
+                )
+            )
+
+    files["examples/clash.snippet.yaml"] = render_snippet(catalog, personal, upstream, fake_domains)
 
     metadata = {
         "snapshot_date": str(catalog["snapshot_date"]),
@@ -730,59 +727,76 @@ def validate(
     upstream: dict[str, dict],
     warnings: list[str],
 ) -> None:
-    stash_ids = [step["upstream"] for step in catalog["rule_order"]["stash"] if "upstream" in step]
-    flclash_ids = [step["upstream"] for step in catalog["rule_order"]["flclash"] if "upstream" in step]
-    if len(stash_ids) != 17 or len(flclash_ids) != 16:
-        fail(f"provider counts stash={len(stash_ids)} flclash={len(flclash_ids)}")
-    if "bytedance" not in stash_ids or "bytedance" in flclash_ids:
-        fail("ByteDance must stay Stash-only")
-    if "netflix_classical" not in stash_ids or "netflix" in stash_ids:
-        fail("Stash Netflix must be the classical file")
-    if "netflix" not in flclash_ids or "netflix_classical" in flclash_ids:
-        fail("FlClash Netflix must be Netflix.yaml")
-
-    for client in ("stash", "flclash"):
-        text = files[f"examples/{client}.snippet.yaml"].decode("utf-8")
-        for group in catalog["proxy_groups"][client]:
-            name = str(group["name"])
-            if "(" in name or ")" in name:
-                fail(f"parentheses in group name {name}")
-        expected_paths = 29 if client == "stash" else 27
-        if text.count("\n    path: ") != expected_paths:
-            fail(f"{client} example path count is not {expected_paths}")
-        if "type: http" not in text or "interval: 172800" not in text:
-            fail(f"{client} example lost http interval")
-        members = [line for line in extract_proxy_members(text).splitlines() if line]
-        if not members or any(member not in {"DIRECT", "REJECT"} for member in members):
-            fail(f"{client} example has a proxy member other than DIRECT or REJECT")
-        if re.search(r"(?i)^\s*server\s*:", text, re.M):
-            fail(f"{client} example contains a server field")
-        if client == "stash":
-            for banned in ("dist/rules/netflix.yaml", "dist/rules/china.yaml", "dist/rules/global.yaml"):
-                if banned in text:
-                    fail(f"Stash example points at a Find N6 file: {banned}")
-        if client == "flclash":
-            for banned in (
-                "dist/rules/netflix_classical.yaml",
-                "dist/rules/china_classical.yaml",
-                "dist/rules/global_classical.yaml",
-                "dist/rules/bytedance.yaml",
-                "grok_bot:",
-            ):
-                if banned in text:
-                    fail(f"FlClash example includes a Stash-only reference: {banned}")
-        rules = example_rule_lines(client, catalog, personal, upstream)
-        for rule in rules:
-            if f"  - {dq(rule)}" not in text:
-                fail(f"{client} example missing rule {rule}")
-        if client == "flclash" and any("grok_bot" in rule or "bytedance" in rule for rule in rules):
-            fail("FlClash rules include a Stash-only set")
-        if client == "stash" and not any("grok_bot" in rule for rule in rules):
-            fail("Stash rules lost grok_bot")
-        if "netflix_classical.yaml" in text and client == "flclash":
-            fail("FlClash example points at the Stash Netflix file")
-        if "netflix.yaml" in text and "netflix_classical.yaml" not in text and client == "stash":
-            fail("Stash example points at the partial Netflix file")
+    upstream_ids = [step["upstream"] for step in catalog["rule_order"] if "upstream" in step]
+    if upstream_ids != [
+        "openai",
+        "bardai",
+        "claude",
+        "google",
+        "telegram",
+        "apple",
+        "spotify",
+        "youtube",
+        "netflix",
+        "hulu",
+        "hbo",
+        "disney",
+        "bytedance",
+        "china",
+        "china_ips",
+        "wechat",
+        "global",
+    ]:
+        fail(f"shared provider order changed: {upstream_ids}")
+    if not isinstance(catalog["proxy_groups"], list):
+        fail("proxy_groups must be one shared list")
+    text = files["examples/clash.snippet.yaml"].decode("utf-8")
+    for group in catalog["proxy_groups"]:
+        name = str(group["name"])
+        if "(" in name or ")" in name:
+            fail(f"parentheses in group name {name}")
+        if name not in text:
+            fail(f"shared example missing group {name}")
+    if "Grok Bot" not in text or "grok_bot:" not in text or "bytedance:" not in text:
+        fail("shared example lost Grok Bot or ByteDance")
+    if text.count("\n    path: ") != 29:
+        fail("shared example path count is not 29")
+    if "type: http" not in text or "interval: 172800" not in text:
+        fail("shared example lost http interval")
+    if "format: mrs" in text:
+        fail("shared example must not require MRS")
+    members = [line for line in extract_proxy_members(text).splitlines() if line]
+    if not members or any(member not in {"DIRECT", "REJECT"} for member in members):
+        fail("shared example has a proxy member other than DIRECT or REJECT")
+    if re.search(r"(?i)^\s*server\s*:", text, re.M):
+        fail("shared example contains a server field")
+    rules = example_rule_lines(catalog, personal, upstream)
+    for rule in rules:
+        if f"  - {dq(rule)}" not in text:
+            fail(f"shared example missing rule {rule}")
+    for banned in (
+        "dist/rules/netflix_classical.yaml",
+        "dist/rules/china_classical.yaml",
+        "dist/rules/global_classical.yaml",
+        "dist/rules/apple.list",
+        "examples/stash.snippet.yaml",
+        "examples/flclash.snippet.yaml",
+    ):
+        if banned in files:
+            fail(f"removed path still present: {banned}")
+    counts = {row["id"]: row["payload_count"] for row in rows if row["role"] == "upstream-snapshot"}
+    if counts.get("china", 0) < 1000 or counts.get("global", 0) < 10000:
+        fail("china or global snapshot is not the full classical list")
+    if counts.get("netflix", 0) < 20:
+        fail("netflix snapshot looks empty")
+    for item in catalog["upstream"]:
+        if item.get("replaced") and any(old in item["url"] for old in ("blackmatrix7", "ConnersHua", "RuleGo")):
+            fail(f"{item['id']} still points at a retired upstream")
+    wired_names = [row["published_path"] for row in rows if row.get("example_wired")]
+    if "dist/rules/netflix.yaml" not in wired_names or "dist/rules/china.yaml" not in wired_names:
+        fail("full netflix/china files are not the wired snapshots")
+    if any(path.endswith("netflix_classical.yaml") for path in files):
+        fail("short/classical twin filename still published")
 
     mrs_paths = {path for path in files if path.endswith(".mrs")}
     expected_mrs = {
@@ -824,7 +838,7 @@ def render_inventory(catalog: dict, rows: list[dict]) -> str:
         "",
         f"Snapshot date `{catalog['snapshot_date']}`。过期阈值是该日期往前 {catalog['stale_after_days']} 天"
         f"（早于 `{snapshot_threshold(catalog).strftime('%Y-%m-%d')}` 记为 stale）。",
-        "Stale lists are still published unchanged so today's routing behavior stays the same.",
+        "Stash and FlClash share this inventory. A stale warning means the chosen source's own date is old; the retired 2025-06-06 files are not republished.",
         "",
         "| File | Format | Behavior | Client | Example | Upstream | Updated | Stale |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -849,12 +863,10 @@ def render_inventory(catalog: dict, rows: list[dict]) -> str:
     lines.extend(
         [
             "",
-            "Header TOTAL on some blackmatrix7 files counts rules that are not in that file's payload.",
-            "v1 does not rewrite those files. See `header_total_matches_payload` in `metadata/sources.json`.",
-            "",
-            "Subscribe to files with Example = yes. Text twins and MRS files are alternates.",
-            "Apple's wired file is `dist/rules/apple.list` (`format: text`). "
-            "`apple.yaml` and `apple.txt` carry the same classical rules.",
+            "Subscribe to files with Example = yes. Text twins are the same full rules in classical text.",
+            "MRS files are an optional Mihomo add-on and are not referenced by `examples/clash.snippet.yaml`.",
+            "Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.",
+            "There is no short Netflix, China, or Global file.",
             "",
         ]
     )
@@ -862,50 +874,68 @@ def render_inventory(catalog: dict, rows: list[dict]) -> str:
 
 
 def render_sources(rows: list[dict]) -> str:
-    blackmatrix = sorted(
-        {
-            row["published_path"]
-            for row in rows
-            if row.get("project") == "blackmatrix7/ios_rule_script" and row["role"] == "upstream-snapshot"
-        }
+    def lines_for(predicate) -> str:
+        paths = sorted(
+            {
+                row["published_path"]
+                for row in rows
+                if row["role"] == "upstream-snapshot" and predicate(row)
+            }
+        )
+        return "\n".join(f"- `{path}` — {row_note(rows, path)}" for path in paths)
+
+    def row_note(all_rows: list[dict], path: str) -> str:
+        row = next(item for item in all_rows if item["published_path"] == path and item["role"] == "upstream-snapshot")
+        updated = row.get("updated") or "no UPDATED header"
+        return f"{row.get('project')} ({row.get('license')}), updated {updated}"
+
+    kept = lines_for(lambda row: row.get("project") == "blackmatrix7/ios_rule_script")
+    v2fly = lines_for(lambda row: "v2fly" in str(row.get("project")))
+    official = lines_for(
+        lambda row: row.get("project") not in {None, "blackmatrix7/ios_rule_script"}
+        and "v2fly" not in str(row.get("project"))
     )
-    listed = "\n".join(f"- `{path}`" for path in blackmatrix)
     return f"""<!-- {GENERATED_BANNER} -->
 
 # Sources and attribution
 
 ## This repository
 
-Scripts, workflow, examples, and the personal overlay files are part of PatonOS-Network-Rules and are released under GPL-2.0-only. The license text is `LICENSE`, copied from the GPL-2.0 text shipped by blackmatrix7/ios_rule_script (the license GitHub reports for that project).
+Scripts, the shared example, and the personal overlay are released under GPL-2.0-only. See `LICENSE`. Personal rules are generated from `sources/catalog.yaml` and are not written into upstream snapshots.
 
-Personal overlay domains and the standard private / CGNAT ranges are published here as their own files. They are not written back into upstream snapshots.
+Stash and FlClash subscribe to the same Clash classical files. `examples/clash.snippet.yaml` is that shared snippet. MRS under `dist/rules/mrs/personal/` is an optional Mihomo add-on for personal domain and ipcidr sets. It is not required.
 
 ## blackmatrix7/ios_rule_script
 
 - Project: <https://github.com/blackmatrix7/ios_rule_script>
-- License file: GPL-2.0 (`LICENSE` in that repository)
-- What we publish: byte-for-byte copies of the Clash YAML files listed below. Original `# AUTHOR` / `# UPDATED` headers stay intact.
-- We do not relicense those snapshots. The GPL-2.0 text in this repository covers the combined tree.
+- License: GPL-2.0
+- These snapshots are byte-for-byte copies of the full classical files. Their own `# UPDATED` headers were still current against the 2026-12-05 / 180-day window, except where a file below was replaced.
 
-{listed}
+{kept}
 
-The upstream README also contains a 特别声明 that is separate from the LICENSE file. It includes a request not to republish the project on media accounts and a request that users delete the material within 24 hours. That statement is not the SPDX license GitHub reports. Read it before relying on a long-lived public mirror:
+The upstream README also has a 特别声明 that is not the SPDX license. It asks media accounts not to republish the project and asks users to delete the material within 24 hours. Read it before relying on a long-lived mirror: <https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md>
 
-<https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md>
+Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 2023 RuleGo Apple file are no longer copied from this project.
 
-## ConnersHua/RuleGo
+## v2fly/domain-list-community
 
-- Project: <https://github.com/ConnersHua/RuleGo>
-- File: `Surge/Ruleset/Extra/Apple/Apple.list`
-- Commit recorded for v1: `5e8d1fbf86845a63cb600531d782e8f9b89083dc` (2023-11-11)
-- License: no LICENSE file was present in the repository on 2026-12-05. Recorded here as `UNLICENSED`.
-- `dist/rules/apple.list` is a byte copy. `dist/rules/apple.yaml` and `dist/rules/apple.txt` are mechanical Clash classical conversions of those same rule lines, with attribution comments added. No policy names were added.
+- Project: <https://github.com/v2fly/domain-list-community>
+- License: MIT. Copyright (c) 2018-2019 V2Ray. The MIT permission notice is repeated in each converted file header.
+- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`, `regexp` to `DOMAIN-REGEX`). Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
 
-Confirm redistribution of the Apple list before a client depends on this mirror.
+{v2fly}
+
+MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
+
+## Official documents
+
+These files are compilations of hostnames or prefixes taken from the cited page. The pages do not grant a software license. The compilation in this repository is covered by GPL-2.0-only. Third-party hosts that an official page names only as shared infrastructure (payment, chat widgets, error reporting, package registries, source hosts) are left out so a service rule does not capture unrelated traffic.
+
+{official}
 
 ## Not in this repository
 
-Quantumult X output, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.
+Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.
 """
 
 
@@ -966,16 +996,56 @@ def load_committed_blobs(catalog: dict) -> dict[str, bytes]:
     return blobs
 
 
+def materialize_upstream(item: dict, reuse_existing: bool) -> bytes:
+    if item.get("acquire", "clash-yaml") == "clash-yaml":
+        return acquire.download(item["url"])
+    rules, meta = acquire.build_rules(item)
+    if not rules:
+        fail(f"{item['id']} produced no rules")
+    existing = ROOT / "dist" / "rules" / item["file"]
+    if reuse_existing and existing.exists():
+        previous = payload_items(existing.read_text(encoding="utf-8"))
+        if previous == rules:
+            return existing.read_bytes()
+    notes = [str(item.get("note") or "").strip(), str(meta.get("note") or "").strip()]
+    note = " ".join(part for part in notes if part)
+    comments = [
+        GENERATED_BANNER,
+        f"NAME: {item['provider_name']}",
+        f"AUTHOR: {meta.get('author') or item['project']}",
+        f"SOURCE: {item['url']}",
+        f"LICENSE: {item['license']}",
+        f"UPDATED: {meta['updated']}",
+    ]
+    if item.get("license") == "MIT":
+        comments.append(acquire.MIT_NOTICE)
+    if note:
+        comments.append("NOTE: " + " ".join(note.split()))
+    return acquire.render_classical(comments, rules)
+
+
 def warn_on_upstream_drift(catalog: dict, blobs: dict[str, bytes]) -> None:
     for item in catalog["upstream"]:
-        remote = download(item["url"])
-        if sha256(remote) != sha256(blobs[item["id"]]):
-            warn(
-                f"{item['id']}: upstream bytes changed; v1 snapshot was kept "
-                f"(committed {sha256(blobs[item['id']])[:12]}, remote {sha256(remote)[:12]}). "
-                "Run refresh.py update on a schedule to publish the new bytes.",
-                file=f"dist/rules/{item['file']}",
-            )
+        try:
+            if item.get("acquire", "clash-yaml") == "clash-yaml":
+                remote = acquire.download(item["url"])
+                if sha256(remote) != sha256(blobs[item["id"]]):
+                    warn(
+                        f"{item['id']}: upstream bytes changed; committed snapshot kept "
+                        f"(committed {sha256(blobs[item['id']])[:12]}, remote {sha256(remote)[:12]}).",
+                        file=f"dist/rules/{item['file']}",
+                    )
+                continue
+            rules, _meta = acquire.build_rules(item)
+            current = payload_items(blobs[item["id"]].decode("utf-8", errors="replace"))
+            if rules != current:
+                warn(
+                    f"{item['id']}: upstream conversion changed "
+                    f"(committed {len(current)} rules, fresh {len(rules)}). Snapshot kept.",
+                    file=f"dist/rules/{item['file']}",
+                )
+        except Exception as exc:  # noqa: BLE001 - drift check must not hide a hard failure
+            warn(f"{item['id']}: could not re-check upstream ({exc}). Committed snapshot kept.")
 
 
 def run_secret_scan() -> None:
@@ -993,7 +1063,7 @@ def main(argv: list[str]) -> int:
     catalog = load_catalog()
     binary = ensure_mihomo(str(catalog["mihomo_version"]))
     if mode == "update":
-        blobs = {item["id"]: download(item["url"]) for item in catalog["upstream"]}
+        blobs = {item["id"]: materialize_upstream(item, reuse_existing=True) for item in catalog["upstream"]}
         files, _rows = build(catalog, blobs, binary)
         write_tree(files)
         run_secret_scan()

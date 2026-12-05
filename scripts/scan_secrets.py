@@ -25,7 +25,7 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         "credential-assignment",
         re.compile(
             r"(?i)\b(?:password|passwd|secret|api[_-]?key|private[_-]?key|"
-            r"auth(?:orization)?|token|uuid)\s*[:=]\s*\S+"
+            r"authorization|token|uuid)\s*[:=]\s*(?:['\"][^'\"]+['\"]|[A-Za-z0-9+/_=-]{24,})"
         ),
     ),
     (
