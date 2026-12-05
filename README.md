@@ -28,7 +28,18 @@ Proxy groups reference a remote proxy provider named `自建 VPS 节点` and do 
 
 ## 如何订阅 / How to subscribe
 
-共享片段：`examples/clash.snippet.yaml`。
+共享片段：`examples/Paton-VPN.yaml`。
+
+Stash 用远程文件名给导入的配置命名，并且通常只保留第一个点之前的部分。因此用下面第一条 raw URL 导入后，配置名是 `Paton-VPN`。`examples/clash.snippet.yaml` 仍由 `scripts/refresh.py` 写成一份完全相同的副本，旧 raw URL 继续可用；从旧 URL 导入时，配置名仍是 `clash`。
+
+Shared snippet: `examples/Paton-VPN.yaml`.
+
+Stash names an imported profile from the remote filename and keeps the part before the first dot, so importing the first raw URL below names the profile `Paton-VPN`. `examples/clash.snippet.yaml` is still written by `scripts/refresh.py` as the same bytes, so the previous raw URL keeps working. An import of that older URL is still named `clash`.
+
+```text
+https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/examples/Paton-VPN.yaml
+https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/examples/clash.snippet.yaml
+```
 
 与摘录一致的内联规则（展开后的 42 条）：`examples/inline-rules.txt`。
 
@@ -70,7 +81,8 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | `dist/rules/*.txt` | 被替换名单的完整 classical 文本，不是短名单 |
 | `dist/rules/personal/` | 个人规则层 |
 | `dist/rules/mrs/personal/` | 可选 MRS，仅个人 domain / ipcidr |
-| `examples/clash.snippet.yaml` | 唯一的共享示例 |
+| `examples/Paton-VPN.yaml` | 唯一的共享示例。Stash 导入后的配置名是 Paton-VPN |
+| `examples/clash.snippet.yaml` | 与上一份字节相同的生成副本，旧 raw URL 继续可用 |
 | `metadata/INVENTORY.md` | 每个文件的来源、日期、是否过期 |
 | `SOURCES.md` | 许可证和出处 |
 | `scripts/refresh.py` | 拉取、转换、生成、核对 |
