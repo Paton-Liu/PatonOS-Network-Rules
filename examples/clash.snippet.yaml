@@ -10,62 +10,6 @@
 # domain/ipcidr sets only. This snippet does not reference MRS.
 # URLs use the main branch and start serving after this snapshot is merged.
 rule-providers:
-  grok_bot:
-    type: http
-    behavior: domain
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/grok_bot.yaml"
-    path: "./rule-providers/grok_bot.yaml"
-    interval: 172800
-  f1_tv:
-    type: http
-    behavior: domain
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/f1_tv.yaml"
-    path: "./rule-providers/f1_tv.yaml"
-    interval: 172800
-  pt_hdsky:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.yaml"
-    path: "./rule-providers/pt_hdsky.yaml"
-    interval: 172800
-  global_browser:
-    type: http
-    behavior: domain
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/global_browser.yaml"
-    path: "./rule-providers/global_browser.yaml"
-    interval: 172800
-  direct_teslamate:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/direct_teslamate.yaml"
-    path: "./rule-providers/direct_teslamate.yaml"
-    interval: 172800
-  global_themoviedb:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/global_themoviedb.yaml"
-    path: "./rule-providers/global_themoviedb.yaml"
-    interval: 172800
-  pt_other:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.yaml"
-    path: "./rule-providers/pt_other.yaml"
-    interval: 172800
-  speedtest:
-    type: http
-    behavior: domain
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/speedtest.yaml"
-    path: "./rule-providers/speedtest.yaml"
-    interval: 172800
   direct_local:
     type: http
     behavior: domain
@@ -86,6 +30,34 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/lan_no_resolve.yaml"
     path: "./rule-providers/lan_no_resolve.yaml"
+    interval: 172800
+  direct_teslamate:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/direct_teslamate.yaml"
+    path: "./rule-providers/direct_teslamate.yaml"
+    interval: 172800
+  pt_hdsky:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.yaml"
+    path: "./rule-providers/pt_hdsky.yaml"
+    interval: 172800
+  pt_other:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.yaml"
+    path: "./rule-providers/pt_other.yaml"
+    interval: 172800
+  grok_bot:
+    type: http
+    behavior: domain
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/grok_bot.yaml"
+    path: "./rule-providers/grok_bot.yaml"
     interval: 172800
   openai:
     type: http
@@ -108,12 +80,19 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/claude.yaml"
     path: "./rule-providers/claude.yaml"
     interval: 172800
-  google:
+  f1_tv:
     type: http
-    behavior: classical
+    behavior: domain
     format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml"
-    path: "./rule-providers/google.yaml"
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/f1_tv.yaml"
+    path: "./rule-providers/f1_tv.yaml"
+    interval: 172800
+  speedtest:
+    type: http
+    behavior: domain
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/speedtest.yaml"
+    path: "./rule-providers/speedtest.yaml"
     interval: 172800
   telegram:
     type: http
@@ -128,13 +107,6 @@ rule-providers:
     format: yaml
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/apple.yaml"
     path: "./rule-providers/apple.yaml"
-    interval: 172800
-  spotify:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/spotify.yaml"
-    path: "./rule-providers/spotify.yaml"
     interval: 172800
   youtube:
     type: http
@@ -157,6 +129,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/disney.yaml"
     path: "./rule-providers/disney.yaml"
     interval: 172800
+  spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/spotify.yaml"
+    path: "./rule-providers/spotify.yaml"
+    interval: 172800
   playstation:
     type: http
     behavior: classical
@@ -164,12 +143,26 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/playstation.yaml"
     path: "./rule-providers/playstation.yaml"
     interval: 172800
+  google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml"
+    path: "./rule-providers/google.yaml"
+    interval: 172800
   bytedance:
     type: http
     behavior: classical
     format: yaml
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bytedance.yaml"
     path: "./rule-providers/bytedance.yaml"
+    interval: 172800
+  wechat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.yaml"
+    path: "./rule-providers/wechat.yaml"
     interval: 172800
   china:
     type: http
@@ -185,13 +178,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/china_ips.yaml"
     path: "./rule-providers/china_ips.yaml"
     interval: 172800
-  wechat:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.yaml"
-    path: "./rule-providers/wechat.yaml"
-    interval: 172800
   global:
     type: http
     behavior: classical
@@ -200,32 +186,30 @@ rule-providers:
     path: "./rule-providers/global.yaml"
     interval: 172800
 rules:
-  - "RULE-SET,grok_bot,Grok Bot"
-  - "RULE-SET,f1_tv,F1 TV"
-  - "RULE-SET,pt_hdsky,PT 站"
-  - "RULE-SET,global_browser,全球加速"
-  - "RULE-SET,direct_teslamate,DIRECT"
-  - "RULE-SET,global_themoviedb,全球加速"
-  - "RULE-SET,pt_other,PT 站"
-  - "RULE-SET,speedtest,Speedtest"
   - "RULE-SET,direct_local,DIRECT"
   - "RULE-SET,lan,DIRECT"
   - "RULE-SET,lan_no_resolve,DIRECT,no-resolve"
+  - "RULE-SET,direct_teslamate,DIRECT"
+  - "RULE-SET,pt_hdsky,PT 站"
+  - "RULE-SET,pt_other,PT 站"
+  - "RULE-SET,grok_bot,Grok Bot"
   - "RULE-SET,openai,OpenAI"
   - "RULE-SET,bardai,OpenAI"
   - "RULE-SET,claude,OpenAI"
-  - "RULE-SET,google,Google"
+  - "RULE-SET,f1_tv,F1 TV"
+  - "RULE-SET,speedtest,Speedtest"
   - "RULE-SET,telegram,Telegram"
   - "RULE-SET,apple,苹果服务"
-  - "RULE-SET,spotify,Spotify"
   - "RULE-SET,youtube,YouTube"
   - "RULE-SET,netflix,Netflix"
   - "RULE-SET,disney,Disney+"
+  - "RULE-SET,spotify,Spotify"
   - "RULE-SET,playstation,PlayStation"
+  - "RULE-SET,google,Google"
   - "RULE-SET,bytedance,DIRECT"
+  - "RULE-SET,wechat,DIRECT"
   - "RULE-SET,china,DIRECT"
   - "RULE-SET,china_ips,DIRECT,no-resolve"
-  - "RULE-SET,wechat,DIRECT"
   - "GEOIP,CN,DIRECT"
   - "RULE-SET,global,全球加速"
   - "MATCH,黑白名单"

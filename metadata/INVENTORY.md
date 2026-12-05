@@ -17,13 +17,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/mrs/personal/f1_tv.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/pt_hdsky.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/pt_hdsky.txt` | text | classical | stash, flclash | no | — | — | no |
-| `dist/rules/personal/global_browser.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
-| `dist/rules/personal/global_browser.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/global_browser.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/direct_teslamate.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/direct_teslamate.txt` | text | classical | stash, flclash | no | — | — | no |
-| `dist/rules/personal/global_themoviedb.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
-| `dist/rules/personal/global_themoviedb.txt` | text | classical | stash, flclash | no | — | — | no |
 | `dist/rules/personal/pt_other.yaml` | yaml | classical | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/pt_other.txt` | text | classical | stash, flclash | no | — | — | no |
 | `dist/rules/personal/speedtest.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
