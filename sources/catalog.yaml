@@ -47,6 +47,13 @@ proxy_groups:
     - name: "F1 TV"
       type: select
       icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
+    - name: PlayStation
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
+    - name: "PT 站"
+      type: select
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
+      comment: "Intended default is DIRECT. Placeholder members stay DIRECT and REJECT."
     - name: Netflix
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
@@ -85,9 +92,10 @@ personal:
     rules:
       - DOMAIN-SUFFIX,formula1.com
       - DOMAIN-SUFFIX,f1.com
+      - DOMAIN-SUFFIX,f1tv.com
   - id: pt_hdsky
     behavior: classical
-    policy: DIRECT
+    policy: "PT 站"
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,hdsky
@@ -112,7 +120,7 @@ personal:
       - DOMAIN-KEYWORD,themoviedb
   - id: pt_other
     behavior: classical
-    policy: DIRECT
+    policy: "PT 站"
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,hddolby
@@ -123,12 +131,6 @@ personal:
     clients: [stash, flclash]
     rules:
       - DOMAIN-SUFFIX,speedtest.net
-  - id: global_playstation
-    behavior: domain
-    policy: "全球加速"
-    clients: [stash, flclash]
-    rules:
-      - DOMAIN-SUFFIX,playstation.com
   - id: direct_local
     behavior: domain
     policy: DIRECT
@@ -296,6 +298,20 @@ upstream:
     url: https://github.com/v2fly/domain-list-community/blob/master/data/disney
     project: v2fly/domain-list-community
     license: MIT
+  - id: playstation
+    provider_name: playstation
+    file: playstation.yaml
+    behavior: classical
+    format: yaml
+    path: ./rule-providers/playstation.yaml
+    policy: PlayStation
+    acquire: v2fly
+    v2fly_category: playstation
+    replaced: true
+    note: v2fly data/playstation only. The broader sony category is not included.
+    url: https://github.com/v2fly/domain-list-community/blob/master/data/playstation
+    project: v2fly/domain-list-community
+    license: MIT
   - id: bytedance
     provider_name: bytedance
     file: bytedance.yaml
@@ -368,7 +384,6 @@ rule_order:
   - personal: global_themoviedb
   - personal: pt_other
   - personal: speedtest
-  - personal: global_playstation
   - personal: direct_local
   - personal: lan
   - personal: lan_no_resolve
@@ -382,6 +397,7 @@ rule_order:
   - upstream: youtube
   - upstream: netflix
   - upstream: disney
+  - upstream: playstation
   - upstream: bytedance
   - upstream: china
   - upstream: china_ips

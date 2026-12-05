@@ -66,13 +66,6 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/speedtest.yaml"
     path: "./rule-providers/speedtest.yaml"
     interval: 172800
-  global_playstation:
-    type: http
-    behavior: domain
-    format: yaml
-    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/global_playstation.yaml"
-    path: "./rule-providers/global_playstation.yaml"
-    interval: 172800
   direct_local:
     type: http
     behavior: domain
@@ -164,6 +157,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/disney.yaml"
     path: "./rule-providers/disney.yaml"
     interval: 172800
+  playstation:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/playstation.yaml"
+    path: "./rule-providers/playstation.yaml"
+    interval: 172800
   bytedance:
     type: http
     behavior: classical
@@ -202,13 +202,12 @@ rule-providers:
 rules:
   - "RULE-SET,grok_bot,Grok Bot"
   - "RULE-SET,f1_tv,F1 TV"
-  - "RULE-SET,pt_hdsky,DIRECT"
+  - "RULE-SET,pt_hdsky,PT 站"
   - "RULE-SET,global_browser,全球加速"
   - "RULE-SET,direct_teslamate,DIRECT"
   - "RULE-SET,global_themoviedb,全球加速"
-  - "RULE-SET,pt_other,DIRECT"
+  - "RULE-SET,pt_other,PT 站"
   - "RULE-SET,speedtest,Speedtest"
-  - "RULE-SET,global_playstation,全球加速"
   - "RULE-SET,direct_local,DIRECT"
   - "RULE-SET,lan,DIRECT"
   - "RULE-SET,lan_no_resolve,DIRECT,no-resolve"
@@ -222,6 +221,7 @@ rules:
   - "RULE-SET,youtube,YouTube"
   - "RULE-SET,netflix,Netflix"
   - "RULE-SET,disney,Disney+"
+  - "RULE-SET,playstation,PlayStation"
   - "RULE-SET,bytedance,DIRECT"
   - "RULE-SET,china,DIRECT"
   - "RULE-SET,china_ips,DIRECT,no-resolve"
@@ -289,6 +289,19 @@ proxy-groups:
   - name: "F1 TV"
     type: select
     icon: "https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png"
+    proxies:
+      - DIRECT
+      - REJECT
+  - name: "PlayStation"
+    type: select
+    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png"
+    proxies:
+      - DIRECT
+      - REJECT
+  - name: "PT 站"
+    # Intended default is DIRECT. Placeholder members stay DIRECT and REJECT.
+    type: select
+    icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png"
     proxies:
       - DIRECT
       - REJECT

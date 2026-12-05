@@ -22,15 +22,17 @@ https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/
 
 Do not commit node addresses, node names, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolvers, or a full private config.
 
-示例策略组只用 `DIRECT` 和 `REJECT` 占位。规则指向的策略组名需要客户端自己已经有，包括 `Grok Bot`。ByteDance 走 `DIRECT`，不新增策略组。
+示例策略组只用 `DIRECT` 和 `REJECT` 占位。规则指向的策略组名需要客户端自己已经有，包括 `Grok Bot`、`PlayStation` 和 `PT 站`。`PT 站` 的预期默认是 `DIRECT`，公开片段里的成员仍是 `DIRECT` 和 `REJECT`。ByteDance 走 `DIRECT`，不新增策略组。
 
-Example groups use `DIRECT` and `REJECT` only. The client still needs every policy name the rules use, including `Grok Bot`. ByteDance stays `DIRECT`.
+Example groups use `DIRECT` and `REJECT` only. The client still needs every policy name the rules use, including `Grok Bot`, `PlayStation`, and `PT 站`. The intended default for `PT 站` is `DIRECT`. Public snippet members stay `DIRECT` and `REJECT`. ByteDance stays `DIRECT`.
 
 ## 如何订阅 / How to subscribe
 
 共享片段：`examples/clash.snippet.yaml`。
 
-与摘录一致的内联规则（个人规则展开后的 46 条）：`examples/inline-rules.txt`。
+与摘录一致的内联规则（展开后的 45 条）：`examples/inline-rules.txt`。
+
+The same expanded rules, 45 lines: `examples/inline-rules.txt`.
 
 每个 provider 都是完整名单。Netflix、China、Global 没有短文件。Apple 用 Clash classical YAML（`dist/rules/apple.yaml`）；`apple.txt` 是同一份规则的文本形式。
 
@@ -63,7 +65,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | 路径 | 作用 |
 | --- | --- |
 | `sources/catalog.yaml` | 唯一清单：上游、个人规则、共享规则顺序、策略组名 |
-| `sources/fixtures/shared-rules.txt` | 共享规则展开后的 46 条，用来核对 |
+| `sources/fixtures/shared-rules.txt` | 共享规则展开后的 45 条，用来核对 |
 | `dist/rules/*.yaml` | 订阅用的完整 classical YAML |
 | `dist/rules/*.txt` | 被替换名单的完整 classical 文本，不是短名单 |
 | `dist/rules/personal/` | 个人规则层 |
@@ -73,7 +75,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | `SOURCES.md` | 许可证和出处 |
 | `scripts/refresh.py` | 拉取、转换、生成、核对 |
 
-规则顺序：Cursor → Grok Bot，F1，个人直连和全球加速，局域网，然后 OpenAI / Bard / Claude / Google / Telegram / Apple / Spotify / YouTube / Netflix / Disney+，ByteDance → DIRECT，中国名单和中国 IP → DIRECT，微信 → DIRECT，`GEOIP,CN,DIRECT`，全球加速，最后 `MATCH,黑白名单`。没有单独的 Hulu 或 HBO 规则。Hulu 域名留在 Disney 名单里，因此走到 Disney+。HBO / Max 域名已经在 Global 名单里，因此走到全球加速，而不是黑白名单。
+规则顺序：Cursor → Grok Bot，F1（`formula1.com`、`f1.com`、`f1tv.com`），PT 站（`hdsky`、`hddolby`、`chdbits`），个人直连和全球加速，局域网，然后 OpenAI / Bard / Claude / Google / Telegram / Apple / Spotify / YouTube / Netflix / Disney+ / PlayStation，ByteDance → DIRECT，中国名单和中国 IP → DIRECT，微信 → DIRECT，`GEOIP,CN,DIRECT`，全球加速，最后 `MATCH,黑白名单`。PlayStation 用 v2fly 的 `playstation` 分类，不包含更宽的 `sony` 分类，并且排在中国名单和全球加速之前，所以这些域名走 PlayStation，而不是全球加速或中国直连。`PT 站` 的预期默认是 `DIRECT`。没有单独的 Hulu 或 HBO 规则。Hulu 域名留在 Disney 名单里，因此走到 Disney+。HBO / Max 域名已经在 Global 名单里，因此走到全球加速，而不是黑白名单。
 
 ## 哪些名单换了源 / What changed upstream
 
@@ -93,6 +95,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | YouTube | v2fly `youtube` 域名（MIT，分类提交仍是 2026-02-10）加上 ipverse 上 YouTube AS43515 / AS36040 的聚合前缀（CC0，文件提交 2026-12-01 和 2026-12-02） | 域名加 IP，见清单 | 183。没有找到更新的兼容域名名单 |
 | Netflix | v2fly `netflix` 域名（MIT，2026-10-26）加上 ipverse 上 Netflix AS2906 / AS40027 / AS55095 的聚合前缀（CC0，按日更新） | 域名加 IP，见清单 | 1157（其中大部分是 IP）；中间曾短暂只剩 28 条域名 |
 | Disney+ | v2fly `disney`（2026-10-26），包含 `data/hulu` | 见清单 | 174。Hulu 不再单独发布 |
+| PlayStation | v2fly `playstation`（MIT，2026-10-15）。只有 `playstation`、`playstation.com`、`playstation.net`、`playstationnetwork.com`、`sonyentertainmentnetwork.com` | 5 | 个人短名单只有 `playstation.com`，策略是全球加速。不使用 v2fly `sony` |
 | Hulu / HBO | 不单独发布 | — | Hulu 留在 Disney 名单里；HBO / Max 留在 Global 名单里 |
 | WeChat | v2fly `tencent` 全量（2026-12-04），没有单独的 wechat 文件 | 706 | 31 |
 
@@ -123,10 +126,12 @@ python3 scripts/refresh.py check
 ## 切换前需要确认 / Confirm before use
 
 1. 先合并到 `main`，raw 地址才会更新。
-2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
+2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`PlayStation`、`PT 站`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。`PT 站` 的预期默认是 `DIRECT`；公开片段仍只用 `DIRECT` 和 `REJECT` 占位。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
 3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。
 4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。
 6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。文档里还有 `vertexsmb.com`、以及 Private Cloud Compute 用到的个别 Cloudflare / Fastly 主机。
 7. YouTube 域名分类的最后提交仍是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
 8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。
+9. PlayStation 是 v2fly `data/playstation`，会自动刷新。名单是裸后缀 `playstation`，加上 `playstation.com`、`playstation.net`、`playstationnetwork.com`、`sonyentertainmentnetwork.com`。不包含 v2fly `sony`（Sony Pictures、ISP、各地区 `sony.com`）。原先的个人名单 `global_playstation` 不再发布。这条规则在中国名单和全球加速之前，因此 PlayStation 流量走 PlayStation 组。
+10. F1 TV 个人名单在 `formula1.com` 和 `f1.com` 之外增加 `f1tv.com`。不加非第一方域名。`hdsky`、`hddolby`、`chdbits` 仍是原来的两条个人 RULE-SET，策略改为 `PT 站`。

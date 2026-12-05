@@ -35,6 +35,7 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/disney.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 10:01:51
 - `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-03 06:51:55
 - `dist/rules/netflix.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-11-11 02:26:07
+- `dist/rules/playstation.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-15 07:44:37
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
 - `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-06-02 13:47:48
 - `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-04 13:22:19
@@ -43,6 +44,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
 
 Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`, so `hulu.com` and the other Hulu names in `dist/rules/disney.yaml` use the Disney+ group. HBO and Max are not a separate provider either. `hbo.com`, `hbomax.com`, `max.com`, and the `hbogo*` names already present in `dist/rules/global.yaml` use 全球加速. They are not sent to `MATCH` / 黑白名单.
+
+PlayStation is v2fly `data/playstation` only. That file is the bare `playstation` suffix plus `playstation.com`, `playstation.net`, `playstationnetwork.com`, and `sonyentertainmentnetwork.com`. The broader `data/sony` category is not included, so Sony Pictures, Sony ISP, and regional `sony.com` names stay out of the PlayStation group.
 
 YouTube domains are still v2fly `data/youtube` (last commit 2026-02-10). No newer compatible domain list replaced it. The IP prefixes added beside those domains are YouTube AS43515 and AS36040 from ipverse/as-ip-blocks (CC0-1.0; file commits 2026-12-01 and 2026-12-02). Checked and not used: blackmatrix7 `YouTube.yaml` (UPDATED 2025-06-06), teslaproduuction/ClashDomainsList `youtube.txt` (MIT, commit 2026-03-05, 190 lines, still before the cutoff), and nihestver/ru-geo-lists (MIT wrapper, data taken from runetfreedom/russia-v2ray-rules-dat, GPL-3.0).
 

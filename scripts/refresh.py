@@ -405,6 +405,10 @@ def render_snippet(
     )
     for group in catalog["proxy_groups"]:
         lines.append(f"  - name: {dq(str(group['name']))}")
+        comment = str(group.get("comment") or "").strip()
+        if comment:
+            for part in comment.splitlines():
+                lines.append(f"    # {part}")
         lines.append(f"    type: {group['type']}")
         if "url" in group:
             lines.append(f"    url: {dq(str(group['url']))}")
@@ -478,7 +482,7 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
     shared_lines = expand_shared(catalog, personal, upstream)
     if shared_lines != fixture:
         fail("shared rule expansion does not match sources/fixtures/shared-rules.txt")
-    if len(shared_lines) != 44:
+    if len(shared_lines) != 45:
         fail(f"unexpected shared rule count {len(shared_lines)}")
     if not any(line.endswith(",Grok Bot") for line in shared_lines):
         fail("shared rules lost Cursor / Grok Bot")
@@ -739,6 +743,7 @@ def validate(
         "youtube",
         "netflix",
         "disney",
+        "playstation",
         "bytedance",
         "china",
         "china_ips",
@@ -802,6 +807,44 @@ def validate(
     for host in ("hbo.com", "hbomax.com", "max.com"):
         if host not in global_blob:
             fail(f"global list no longer contains {host}")
+    playstation_blob = files["dist/rules/playstation.yaml"].decode("utf-8")
+    for rule in (
+        "DOMAIN-SUFFIX,playstation",
+        "DOMAIN-SUFFIX,playstation.com",
+        "DOMAIN-SUFFIX,playstation.net",
+        "DOMAIN-SUFFIX,playstationnetwork.com",
+        "DOMAIN-SUFFIX,sonyentertainmentnetwork.com",
+    ):
+        if rule not in playstation_blob:
+            fail(f"playstation list missing {rule}")
+    for banned in ("sony.com", "sonypictures", "nuro.jp", "so-net.ne.jp"):
+        if banned in playstation_blob:
+            fail(f"playstation list includes the broad sony category ({banned})")
+    if playstation_blob.count("\n  - ") > 30:
+        fail("playstation list is too large to be the v2fly playstation category")
+    if "dist/rules/personal/global_playstation.yaml" in files:
+        fail("personal global_playstation provider is still published")
+    if "+.f1tv.com" not in files["dist/rules/personal/f1_tv.yaml"].decode("utf-8"):
+        fail("f1_tv list missing f1tv.com")
+    if "RULE-SET,pt_hdsky,PT 站" not in text or "RULE-SET,pt_other,PT 站" not in text:
+        fail("PT rules do not use the PT 站 group")
+    if "RULE-SET,playstation,PlayStation" not in text:
+        fail("PlayStation rule-set missing")
+    if "global_playstation" in text:
+        fail("shared example still publishes global_playstation")
+    if "Intended default is DIRECT" not in text:
+        fail("shared example does not document the PT 站 default")
+    rule_positions = example_rule_lines(catalog, personal, upstream)
+
+    def rule_at(prefix: str) -> int:
+        for index, line in enumerate(rule_positions):
+            if line.startswith(prefix):
+                return index
+        fail(f"missing rule starting with {prefix}")
+        return -1
+    playstation_at = rule_at("RULE-SET,playstation,")
+    if playstation_at > rule_at("RULE-SET,china,") or playstation_at > rule_at("RULE-SET,global,"):
+        fail("PlayStation rule is not before the China and global catch-alls")
     for banned_hbo in (
         "dist/rules/hulu.yaml",
         "dist/rules/hulu.txt",
@@ -954,6 +997,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
 
 Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`, so `hulu.com` and the other Hulu names in `dist/rules/disney.yaml` use the Disney+ group. HBO and Max are not a separate provider either. `hbo.com`, `hbomax.com`, `max.com`, and the `hbogo*` names already present in `dist/rules/global.yaml` use 全球加速. They are not sent to `MATCH` / 黑白名单.
+
+PlayStation is v2fly `data/playstation` only. That file is the bare `playstation` suffix plus `playstation.com`, `playstation.net`, `playstationnetwork.com`, and `sonyentertainmentnetwork.com`. The broader `data/sony` category is not included, so Sony Pictures, Sony ISP, and regional `sony.com` names stay out of the PlayStation group.
 
 YouTube domains are still v2fly `data/youtube` (last commit 2026-02-10). No newer compatible domain list replaced it. The IP prefixes added beside those domains are YouTube AS43515 and AS36040 from ipverse/as-ip-blocks (CC0-1.0; file commits 2026-12-01 and 2026-12-02). Checked and not used: blackmatrix7 `YouTube.yaml` (UPDATED 2025-06-06), teslaproduuction/ClashDomainsList `youtube.txt` (MIT, commit 2026-03-05, 190 lines, still before the cutoff), and nihestver/ru-geo-lists (MIT wrapper, data taken from runetfreedom/russia-v2ray-rules-dat, GPL-3.0).
 
