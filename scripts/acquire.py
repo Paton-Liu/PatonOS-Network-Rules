@@ -147,8 +147,46 @@ def _rule_from_v2fly(kind: str, value: str) -> str | None:
     if kind == "keyword":
         return f"DOMAIN-KEYWORD,{value}"
     if kind == "regexp":
-        return f"DOMAIN-REGEX,{value}"
+        return None  # handled by portable_regexp so Stash is not given DOMAIN-REGEX
     return None
+
+
+def portable_regexp(pattern: str) -> list[str]:
+    """Replace a v2fly regexp with rules Stash and FlClash both honor.
+
+    Unknown patterns raise. Coverage is not dropped silently.
+    """
+    exact = {
+        r"(^|\.)apiproxy-device-prod-nlb-.+\.amazonaws\.com$": [
+            "DOMAIN-KEYWORD,apiproxy-device-prod-nlb-",
+        ],
+        r"(^|\.)apiproxy-website-nlb-prod-.+\.amazonaws\.com$": [
+            "DOMAIN-KEYWORD,apiproxy-website-nlb-prod-",
+        ],
+        r"(^|\.)dualstack\.apiproxy-.+\.amazonaws\.com$": [
+            "DOMAIN-KEYWORD,dualstack.apiproxy-",
+        ],
+        r"(^|\.)dualstack\.ichnaea-web-.+\.amazonaws\.com$": [
+            "DOMAIN-KEYWORD,dualstack.ichnaea-web-",
+        ],
+        r"^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$": [
+            "DOMAIN-KEYWORD,sn-2x3",
+            "DOMAIN-KEYWORD,sn-ni5",
+            "DOMAIN-KEYWORD,sn-j5o",
+        ],
+        r"^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.xn--ngstr-lra8j\.com$": [
+            "DOMAIN-KEYWORD,sn-2x3",
+            "DOMAIN-KEYWORD,sn-ni5",
+            "DOMAIN-KEYWORD,sn-j5o",
+        ],
+    }
+    if pattern in exact:
+        return exact[pattern]
+    matched = re.fullmatch(r"\^hses\[1-7\]\?\\\.akamaized\\\.net\$", pattern)
+    if matched:
+        names = ["hses"] + [f"hses{n}" for n in range(1, 8)]
+        return [f"DOMAIN,{name}.akamaized.net" for name in names]
+    raise RuntimeError(f"unmapped regexp; refusing to drop it: {pattern}")
 
 
 def expand_v2fly(
@@ -178,6 +216,11 @@ def expand_v2fly(
                 if value in skip_includes:
                     continue
                 walk(value)
+                continue
+            if kind == "regexp":
+                for rule in portable_regexp(value):
+                    if rule not in rules:
+                        rules.append(rule)
                 continue
             rule = _rule_from_v2fly(kind, value)
             if rule and rule not in rules:
@@ -350,6 +393,34 @@ def telegram_rules() -> tuple[list[str], str, str]:
     return rules, commit, note
 
 
+def ipverse_netflix_rules(asns: list[int]) -> tuple[list[str], str]:
+    """Aggregated prefixes for Netflix ASNs from ipverse/as-ip-blocks (CC0-1.0)."""
+    rules: list[str] = []
+    dates: list[str] = []
+    for asn in asns:
+        header = ""
+        for family, kind in (("ipv4-aggregated.txt", "IP-CIDR"), ("ipv6-aggregated.txt", "IP-CIDR6")):
+            url = f"https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/{asn}/{family}"
+            text = download_text(url)
+            if family.startswith("ipv4"):
+                header = "\n".join(line for line in text.splitlines() if line.startswith("#"))
+                if "netflix" not in header.lower():
+                    raise RuntimeError(f"AS{asn} ipverse file is not labeled Netflix: {header!r}")
+                dates.append(github_commit_time("ipverse/as-ip-blocks", f"as/{asn}/ipv4-aggregated.txt"))
+            for line in text.splitlines():
+                cidr = line.strip()
+                if not cidr or cidr.startswith("#"):
+                    continue
+                if not re.fullmatch(r"[0-9a-fA-F:.]+/\d+", cidr):
+                    raise RuntimeError(f"bad prefix in AS{asn}: {cidr}")
+                rule = f"{kind},{cidr},no-resolve"
+                if rule not in rules:
+                    rules.append(rule)
+    if len(rules) < 10:
+        raise RuntimeError("Netflix IP set looks too small")
+    return rules, max(dates)
+
+
 def gemini_rules() -> tuple[list[str], str]:
     rules, _files = expand_v2fly("google-gemini")
     deepmind = github_commit_time(V2FLY_REPO, "data/google-deepmind")
@@ -413,9 +484,23 @@ def build_rules(item: dict) -> tuple[list[str] | None, dict]:
             drop = set(other)
             rules = [rule for rule in rules if rule not in drop]
         updated = github_commit_time(V2FLY_REPO, f"data/{item['v2fly_category']}")
+        note = "Included files: " + ", ".join(files) + ". Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD."
+        asns = item.get("ipverse_asns") or []
+        if asns:
+            ip_rules, ip_updated = ipverse_netflix_rules([int(asn) for asn in asns])
+            for rule in ip_rules:
+                if rule not in rules:
+                    rules.append(rule)
+            if ip_updated > updated:
+                updated = ip_updated
+            note += (
+                " IP prefixes are the aggregated announcements of Netflix AS"
+                + ", ".join(str(asn) for asn in asns)
+                + f" from ipverse/as-ip-blocks (CC0-1.0), file date {ip_updated}."
+            )
         return rules, {
             "updated": updated,
-            "note": "Included files: " + ", ".join(files),
-            "author": "v2fly/domain-list-community",
+            "note": note,
+            "author": "v2fly/domain-list-community" + ("; ipverse/as-ip-blocks" if asns else ""),
         }
     raise RuntimeError(f"unknown acquire mode {acquire}")

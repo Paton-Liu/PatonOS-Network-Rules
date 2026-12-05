@@ -91,7 +91,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | Apple | Apple Support 101555（页面发布日 2026-08-07） | 138 | 20 |
 | Spotify | v2fly `spotify`（2026-10-26） | 28 | 30 |
 | YouTube | v2fly `youtube`（2026-02-10） | 178 | 183 |
-| Netflix | v2fly `netflix`（2026-10-26） | 28 | 1157（其中大部分是 IP） |
+| Netflix | v2fly `netflix` 域名（MIT，2026-10-26）加上 ipverse 上 Netflix AS2906 / AS40027 / AS55095 的聚合前缀（CC0，按日更新） | 域名加 IP，见清单 | 1157（其中大部分是 IP）；中间曾短暂只剩 28 条域名 |
 | Hulu | v2fly `hulu`（文件最后提交 2022-10-05） | 48 | 59 |
 | HBO | v2fly `hbo`（2026-08-26） | 65 | 48 |
 | Disney+ | v2fly `disney`（2026-10-26） | 229 | 174 |
@@ -126,8 +126,8 @@ python3 scripts/refresh.py check
 1. 先合并到 `main`，raw 地址才会更新。
 2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`全球加速`、`Speedtest`、`苹果服务`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Hulu、HBO、Disney+。Bard 和 Claude 仍指向名为 OpenAI 的组，这是原来的策略。
 3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。
-4. Netflix 现在是域名和少量正则，不再包含原先 1000 多条 IP。
+4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。
 6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。文档里还有 `vertexsmb.com`、以及 Private Cloud Compute 用到的个别 Cloudflare / Fastly 主机。
 7. Hulu 的 v2fly 文件最后一次提交是 2022-10-05。YouTube 是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
-8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 不再出现在被替换的名单里。
+8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。

@@ -787,8 +787,14 @@ def validate(
     counts = {row["id"]: row["payload_count"] for row in rows if row["role"] == "upstream-snapshot"}
     if counts.get("china", 0) < 1000 or counts.get("global", 0) < 10000:
         fail("china or global snapshot is not the full classical list")
-    if counts.get("netflix", 0) < 20:
-        fail("netflix snapshot looks empty")
+    if counts.get("netflix", 0) < 40:
+        fail("netflix snapshot is still the short domain-only list")
+    netflix_blob = files["dist/rules/netflix.yaml"].decode("utf-8")
+    if "IP-CIDR," not in netflix_blob or "DOMAIN-SUFFIX,netflix.com" not in netflix_blob:
+        fail("netflix snapshot is missing domains or IP prefixes")
+    for relative, data in files.items():
+        if relative.startswith("dist/rules/") and b"DOMAIN-REGEX" in data:
+            fail(f"{relative} still contains DOMAIN-REGEX")
     for item in catalog["upstream"]:
         if item.get("replaced") and any(old in item["url"] for old in ("blackmatrix7", "ConnersHua", "RuleGo")):
             fail(f"{item['id']} still points at a retired upstream")
@@ -921,7 +927,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 
 - Project: <https://github.com/v2fly/domain-list-community>
 - License: MIT. Copyright (c) 2018-2019 V2Ray. The MIT permission notice is repeated in each converted file header.
-- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`, `regexp` to `DOMAIN-REGEX`). Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
+- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`). `regexp` lines are rewritten to `DOMAIN`, `DOMAIN-SUFFIX`, or `DOMAIN-KEYWORD` because Stash may not honor `DOMAIN-REGEX`. Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
+- Netflix domains come from `data/netflix`. Netflix IP prefixes are not in that file. They are the aggregated announcements of AS2906, AS40027, and AS55095 from [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (CC0-1.0, updated daily). ISP-hosted Open Connect nodes that are not announced by those ASNs are not in this IP set.
 
 {v2fly}
 
@@ -1017,7 +1024,7 @@ def materialize_upstream(item: dict, reuse_existing: bool) -> bytes:
         f"LICENSE: {item['license']}",
         f"UPDATED: {meta['updated']}",
     ]
-    if item.get("license") == "MIT":
+    if "MIT" in str(item.get("license") or ""):
         comments.append(acquire.MIT_NOTICE)
     if note:
         comments.append("NOTE: " + " ".join(note.split()))

@@ -1126,24 +1126,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 33778,
+      "bytes": 33769,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 948,
+      "header_total": 949,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
-      "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8",
-      "payload_count": 948,
+      "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
+      "payload_count": 949,
       "payload_kinds": {
         "DOMAIN": 238,
-        "DOMAIN-REGEX": 2,
+        "DOMAIN-KEYWORD": 3,
         "DOMAIN-SUFFIX": 708
       },
       "policy": "Google",
@@ -1152,7 +1152,7 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "17fdbbe4c38fb590a2c32c35b2e704a34536e0fbf27f6d20263e43b077e515b4",
+      "sha256": "69bbdeff4b5318f7e65a690976f9087030a412f5d118a83b8548fc59d21f7101",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-03 06:51:55",
@@ -1163,7 +1163,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27271,
+      "bytes": 27191,
       "clients": [
         "stash",
         "flclash"
@@ -1174,17 +1174,17 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 948,
+      "payload_count": 949,
       "payload_kinds": {
         "DOMAIN": 238,
-        "DOMAIN-REGEX": 2,
+        "DOMAIN-KEYWORD": 3,
         "DOMAIN-SUFFIX": 708
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "ea1d0a2063d9d0c1cd83b3ef506dead7d6f9704c320aec4b66ec9a1e7833cb6d",
+      "sha256": "a4d951f34c9ca5c7719db7d6be6322378a1c5663f03433cf3da3006261b910ed",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-03 06:51:55",
@@ -1457,37 +1457,39 @@
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/youtube"
     },
     {
-      "author": "v2fly/domain-list-community",
+      "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 1959,
+      "bytes": 5615,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 28,
+      "header_total": 107,
       "header_total_matches_payload": true,
       "id": "netflix",
       "intended_client": "Stash and FlClash",
-      "license": "MIT",
+      "license": "MIT AND CC0-1.0",
       "no_resolve": false,
-      "note": "Included files: netflix",
-      "payload_count": 28,
+      "note": "Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Included files: netflix. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of Netflix AS2906, 40027, 55095 from ipverse/as-ip-blocks (CC0-1.0), file date 2026-11-11 02:26:07.",
+      "payload_count": 107,
       "payload_kinds": {
-        "DOMAIN-REGEX": 4,
-        "DOMAIN-SUFFIX": 24
+        "DOMAIN-KEYWORD": 4,
+        "DOMAIN-SUFFIX": 24,
+        "IP-CIDR": 39,
+        "IP-CIDR6": 40
       },
       "policy": "Netflix",
-      "project": "v2fly/domain-list-community",
+      "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "provider_name": "netflix",
       "published_path": "dist/rules/netflix.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/netflix.yaml",
       "role": "upstream-snapshot",
-      "sha256": "991c82c3040006f7e3c87b04f67e02843f059cb541801fa2b6f1021d50b7f1d3",
+      "sha256": "440c75540d0dee1fc4343402577c32983c5957006c7abcc4ca9b54a2fe300048",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-10-26 07:14:24",
+      "updated": "2026-11-11 02:26:07",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "netflix",
@@ -1495,7 +1497,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 1166,
+      "bytes": 3999,
       "clients": [
         "stash",
         "flclash"
@@ -1505,20 +1507,22 @@
       "format": "text",
       "id": "netflix",
       "intended_client": "Stash and FlClash text alternate",
-      "license": "MIT",
-      "payload_count": 28,
+      "license": "MIT AND CC0-1.0",
+      "payload_count": 107,
       "payload_kinds": {
-        "DOMAIN-REGEX": 4,
-        "DOMAIN-SUFFIX": 24
+        "DOMAIN-KEYWORD": 4,
+        "DOMAIN-SUFFIX": 24,
+        "IP-CIDR": 39,
+        "IP-CIDR6": 40
       },
-      "project": "v2fly/domain-list-community",
+      "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "published_path": "dist/rules/netflix.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/netflix.txt",
       "role": "classical-text",
-      "sha256": "d1bf55488ca2e7e60ea66922060947b0994b0caca4e84530ad5a72786979f535",
+      "sha256": "3ff7091fc25a75e48b4f98ae877a541337ee8ca7b92aae8203c3876079a73b1a",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-10-26 07:14:24",
+      "updated": "2026-11-11 02:26:07",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/netflix"
     },
     {
@@ -1652,24 +1656,23 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 9231,
+      "bytes": 9517,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 229,
+      "header_total": 236,
       "header_total_matches_payload": true,
       "id": "disney",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
-      "note": "Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus",
-      "payload_count": 229,
+      "note": "Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
+      "payload_count": 236,
       "payload_kinds": {
-        "DOMAIN": 6,
-        "DOMAIN-REGEX": 1,
+        "DOMAIN": 14,
         "DOMAIN-SUFFIX": 222
       },
       "policy": "Disney+",
@@ -1678,7 +1681,7 @@
       "published_path": "dist/rules/disney.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/disney.yaml",
       "role": "upstream-snapshot",
-      "sha256": "36c93187b793cdfbabdec6e5a38656b9bbbbb27f29cbee34eefa3f29d12acf7c",
+      "sha256": "4dbedcd1fa8689648abaa58cdd41d6d53d8d303d08ce5a3e149f349e99569729",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-10-26 10:01:51",
@@ -1689,7 +1692,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 7171,
+      "bytes": 7344,
       "clients": [
         "stash",
         "flclash"
@@ -1700,17 +1703,16 @@
       "id": "disney",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 229,
+      "payload_count": 236,
       "payload_kinds": {
-        "DOMAIN": 6,
-        "DOMAIN-REGEX": 1,
+        "DOMAIN": 14,
         "DOMAIN-SUFFIX": 222
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/disney.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/disney.txt",
       "role": "classical-text",
-      "sha256": "5d82c90d3cccaed053e502cc22d85da6a247a740fe6488a2c19ba6966a9b03a7",
+      "sha256": "ebdcf9daa00c86aa7da8da925b0a9ff017b0bf3b7586892cd315a2407cadf983",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-10-26 10:01:51",

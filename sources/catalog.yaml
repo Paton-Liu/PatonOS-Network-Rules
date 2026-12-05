@@ -275,10 +275,12 @@ upstream:
     policy: Netflix
     acquire: v2fly
     v2fly_category: netflix
+    ipverse_asns: [2906, 40027, 55095]
     replaced: true
     url: https://github.com/v2fly/domain-list-community/blob/master/data/netflix
-    project: v2fly/domain-list-community
-    license: MIT
+    project: v2fly/domain-list-community and ipverse/as-ip-blocks
+    license: MIT AND CC0-1.0
+    note: Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095.
   - id: hulu
     provider_name: hulu
     file: hulu.yaml

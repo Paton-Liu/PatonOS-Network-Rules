@@ -5,8 +5,8 @@
 # LICENSE: MIT
 # UPDATED: 2026-10-26 10:01:51
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
-# NOTE: Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus
-# TOTAL: 229
+# NOTE: Included files: disney, abc, bamtech, espn, hotstar, hulu, marvel, nationalgeographic, starplus. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
+# TOTAL: 236
 payload:
   - "DOMAIN-SUFFIX,abc-studios.com"
   - "DOMAIN-SUFFIX,abc.com"
@@ -31,7 +31,14 @@ payload:
   - "DOMAIN-SUFFIX,hotstar-labs.com"
   - "DOMAIN-SUFFIX,hotstarext.com"
   - "DOMAIN-SUFFIX,hsprepack.akamaized.net"
-  - "DOMAIN-REGEX,^hses[1-7]?\\.akamaized\\.net$"
+  - "DOMAIN,hses.akamaized.net"
+  - "DOMAIN,hses1.akamaized.net"
+  - "DOMAIN,hses2.akamaized.net"
+  - "DOMAIN,hses3.akamaized.net"
+  - "DOMAIN,hses4.akamaized.net"
+  - "DOMAIN,hses5.akamaized.net"
+  - "DOMAIN,hses6.akamaized.net"
+  - "DOMAIN,hses7.akamaized.net"
   - "DOMAIN-SUFFIX,112263.com"
   - "DOMAIN-SUFFIX,callhulu.com"
   - "DOMAIN-SUFFIX,findyourlimits.com"

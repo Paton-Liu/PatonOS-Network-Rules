@@ -27,7 +27,8 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 
 - Project: <https://github.com/v2fly/domain-list-community>
 - License: MIT. Copyright (c) 2018-2019 V2Ray. The MIT permission notice is repeated in each converted file header.
-- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`, `regexp` to `DOMAIN-REGEX`). Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
+- Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`). `regexp` lines are rewritten to `DOMAIN`, `DOMAIN-SUFFIX`, or `DOMAIN-KEYWORD` because Stash may not honor `DOMAIN-REGEX`. Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
+- Netflix domains come from `data/netflix`. Netflix IP prefixes are not in that file. They are the aggregated announcements of AS2906, AS40027, and AS55095 from [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (CC0-1.0, updated daily). ISP-hosted Open Connect nodes that are not announced by those ASNs are not in this IP set.
 
 - `dist/rules/bardai.yaml` — v2fly/domain-list-community (MIT), updated 2026-11-23 14:41:52
 - `dist/rules/claude.yaml` — Anthropic Claude Code docs and v2fly/domain-list-community (MIT), updated 2026-11-07 05:36:11
@@ -35,7 +36,7 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-03 06:51:55
 - `dist/rules/hbo.yaml` — v2fly/domain-list-community (MIT), updated 2026-08-26 06:32:35
 - `dist/rules/hulu.yaml` — v2fly/domain-list-community (MIT), updated 2022-10-05 01:53:45
-- `dist/rules/netflix.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
+- `dist/rules/netflix.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-11-11 02:26:07
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
 - `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-06-02 13:47:48
 - `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-04 13:22:19
