@@ -216,7 +216,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 305,
+      "bytes": 307,
       "clients": [
         "stash",
         "flclash"
@@ -231,12 +231,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 1
       },
-      "policy": "PT 站",
+      "policy": "PT Sites",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_hdsky.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.yaml",
       "role": "personal-overlay",
-      "sha256": "f9f9683b8517b524f7132f6a6a5fddb4b896d6bc3622d2e278caf6199e7979e3",
+      "sha256": "9e9e080f1dcd18572eb734a0a5734764be0d804649565d4d7e33d536d3d3adec",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -244,7 +244,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 290,
+      "bytes": 292,
       "clients": [
         "stash",
         "flclash"
@@ -259,12 +259,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 1
       },
-      "policy": "PT 站",
+      "policy": "PT Sites",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_hdsky.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.txt",
       "role": "personal-overlay",
-      "sha256": "91471ae786d085ceb59285aa31a8943b317f3701dc610c8dfd29564d68826fbe",
+      "sha256": "1afea6474d73c344553d134d61fa8954f0be66319902ddda9ba5e96b024b9162",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -328,7 +328,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 336,
+      "bytes": 338,
       "clients": [
         "stash",
         "flclash"
@@ -343,12 +343,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 2
       },
-      "policy": "PT 站",
+      "policy": "PT Sites",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_other.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.yaml",
       "role": "personal-overlay",
-      "sha256": "a48983324f78813c4ccb1a0fe5bcac3b274de60c1091da8d640fcd39aacec9fc",
+      "sha256": "4a887d29a5af74c590f830eb9add5dbe1b69bb422353cbdff3f501db7f36ed0a",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -356,7 +356,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 315,
+      "bytes": 317,
       "clients": [
         "stash",
         "flclash"
@@ -371,12 +371,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 2
       },
-      "policy": "PT 站",
+      "policy": "PT Sites",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_other.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.txt",
       "role": "personal-overlay",
-      "sha256": "271fd986c5e7ec8e6e22b764a3e19e0ca2424f0f70488efaf474354b4472081f",
+      "sha256": "01718e9beecc7ba28eced81faff6380f13cd691a8bb5595c64982bb70d8b3ad2",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -1063,7 +1063,7 @@
         "IP-CIDR": 1,
         "IP-CIDR6": 3
       },
-      "policy": "苹果服务",
+      "policy": "Apple Services",
       "project": "Apple Support 101555",
       "provider_name": "apple",
       "published_path": "dist/rules/apple.yaml",

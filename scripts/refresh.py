@@ -871,8 +871,8 @@ def validate(
         "RULE-SET,lan,DIRECT",
         "RULE-SET,lan_no_resolve,DIRECT,no-resolve",
         "RULE-SET,direct_teslamate,DIRECT",
-        "RULE-SET,pt_hdsky,PT 站",
-        "RULE-SET,pt_other,PT 站",
+        "RULE-SET,pt_hdsky,PT Sites",
+        "RULE-SET,pt_other,PT Sites",
         "RULE-SET,grok_bot,Grok Bot",
         "RULE-SET,openai,OpenAI",
         "RULE-SET,bardai,OpenAI",
@@ -880,7 +880,7 @@ def validate(
         "RULE-SET,f1_tv,F1 TV",
         "RULE-SET,speedtest,Speedtest",
         "RULE-SET,telegram,Telegram",
-        "RULE-SET,apple,苹果服务",
+        "RULE-SET,apple,Apple Services",
         "RULE-SET,youtube,YouTube",
         "RULE-SET,netflix,Netflix",
         "RULE-SET,disney,Disney+",
@@ -959,14 +959,14 @@ def validate(
             fail(f"removed personal overlay still published: {removed}")
     if "+.f1tv.com" not in files["dist/rules/personal/f1_tv.yaml"].decode("utf-8"):
         fail("f1_tv list missing f1tv.com")
-    if "RULE-SET,pt_hdsky,PT 站" not in text or "RULE-SET,pt_other,PT 站" not in text:
-        fail("PT rules do not use the PT 站 group")
+    if "RULE-SET,pt_hdsky,PT Sites" not in text or "RULE-SET,pt_other,PT Sites" not in text:
+        fail("PT rules do not use the PT Sites group")
     if "RULE-SET,playstation,PlayStation" not in text:
         fail("PlayStation rule-set missing")
     if "global_playstation" in text:
         fail("shared example still publishes global_playstation")
     if "Intended default is DIRECT" not in text:
-        fail("shared example does not document the PT 站 default")
+        fail("shared example does not document the PT Sites default")
     rule_positions = example_rule_lines(catalog, personal, upstream)
 
     def rule_at(prefix: str) -> int:
