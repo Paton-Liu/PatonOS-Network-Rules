@@ -99,25 +99,12 @@ personal:
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,hdsky
-  - id: global_browser
-    behavior: domain
-    policy: "全球加速"
-    clients: [stash, flclash]
-    rules:
-      - DOMAIN-SUFFIX,diabrowser.com
-      - DOMAIN-SUFFIX,arc.net
   - id: direct_teslamate
     behavior: classical
     policy: DIRECT
     clients: [stash, flclash]
     rules:
       - DOMAIN-KEYWORD,teslamate
-  - id: global_themoviedb
-    behavior: classical
-    policy: "全球加速"
-    clients: [stash, flclash]
-    rules:
-      - DOMAIN-KEYWORD,themoviedb
   - id: pt_other
     behavior: classical
     policy: "PT 站"
@@ -411,32 +398,30 @@ upstream:
     note: Full Global_Classical list. The short Global.yaml twin is not published. HBO and Max names already in this file use 全球加速; there is no separate HBO provider.
 
 rule_order:
-  - personal: grok_bot
-  - personal: f1_tv
-  - personal: pt_hdsky
-  - personal: global_browser
-  - personal: direct_teslamate
-  - personal: global_themoviedb
-  - personal: pt_other
-  - personal: speedtest
   - personal: direct_local
   - personal: lan
   - personal: lan_no_resolve
+  - personal: direct_teslamate
+  - personal: pt_hdsky
+  - personal: pt_other
+  - personal: grok_bot
   - upstream: openai
   - upstream: bardai
   - upstream: claude
-  - upstream: google
+  - personal: f1_tv
+  - personal: speedtest
   - upstream: telegram
   - upstream: apple
-  - upstream: spotify
   - upstream: youtube
   - upstream: netflix
   - upstream: disney
+  - upstream: spotify
   - upstream: playstation
+  - upstream: google
   - upstream: bytedance
+  - upstream: wechat
   - upstream: china
   - upstream: china_ips
-  - upstream: wechat
   - literal: GEOIP,CN,DIRECT
   - upstream: global
   - literal: "MATCH,黑白名单"

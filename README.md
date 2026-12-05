@@ -30,9 +30,9 @@ Example groups use `DIRECT` and `REJECT` only. The client still needs every poli
 
 共享片段：`examples/clash.snippet.yaml`。
 
-与摘录一致的内联规则（展开后的 45 条）：`examples/inline-rules.txt`。
+与摘录一致的内联规则（展开后的 42 条）：`examples/inline-rules.txt`。
 
-The same expanded rules, 45 lines: `examples/inline-rules.txt`.
+The same expanded rules, 42 lines: `examples/inline-rules.txt`.
 
 每个 provider 都是完整名单。Netflix、China、Global 没有短文件。Apple 用 Clash classical YAML（`dist/rules/apple.yaml`）；`apple.txt` 是同一份规则的文本形式。
 
@@ -65,7 +65,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | 路径 | 作用 |
 | --- | --- |
 | `sources/catalog.yaml` | 唯一清单：上游、个人规则、共享规则顺序、策略组名 |
-| `sources/fixtures/shared-rules.txt` | 共享规则展开后的 45 条，用来核对 |
+| `sources/fixtures/shared-rules.txt` | 共享规则展开后的 42 条，用来核对 |
 | `dist/rules/*.yaml` | 订阅用的完整 classical YAML |
 | `dist/rules/*.txt` | 被替换名单的完整 classical 文本，不是短名单 |
 | `dist/rules/personal/` | 个人规则层 |
@@ -75,7 +75,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | `SOURCES.md` | 许可证和出处 |
 | `scripts/refresh.py` | 拉取、转换、生成、核对 |
 
-规则顺序：Cursor → Grok Bot，F1（`formula1.com`、`f1.com`、`f1tv.com`），PT 站（`hdsky`、`hddolby`、`chdbits`），个人直连和全球加速，局域网，然后 OpenAI / Bard / Claude / Google / Telegram / Apple / Spotify / YouTube / Netflix / Disney+ / PlayStation，ByteDance → DIRECT，中国名单和中国 IP → DIRECT，微信 → DIRECT，`GEOIP,CN,DIRECT`，全球加速，最后 `MATCH,黑白名单`。PlayStation 用 v2fly 的 `playstation` 分类，不包含更宽的 `sony` 分类，并且排在中国名单和全球加速之前，所以这些域名走 PlayStation，而不是全球加速或中国直连。`PT 站` 的预期默认是 `DIRECT`。没有单独的 Hulu 或 HBO 规则。Hulu 域名留在 Disney 名单里，因此走到 Disney+。HBO / Max 域名已经在 Global 名单里，因此走到全球加速，而不是黑白名单。
+规则顺序（Clash 自上而下）：个人 `.local`、局域网、`lan_no_resolve`、TeslaMate 都走 DIRECT；`pt_hdsky` 和 `pt_other` 走 PT 站；Grok Bot，然后 OpenAI / Bard / Claude 走 OpenAI；F1 TV（`formula1.com`、`f1.com`、`f1tv.com`）；Speedtest；Telegram；苹果服务；YouTube，然后 Netflix、Disney+、Spotify、PlayStation，再然后 Google（YouTube 在 Google 之前）；ByteDance → DIRECT；微信 → DIRECT（在中国名单之前）；中国名单和中国 IP → DIRECT；`GEOIP,CN,DIRECT`；`global` → 全球加速；最后 `MATCH,黑白名单`。Dia/Arc（`global_browser`）和 TMDB（`global_themoviedb`）已从个人层删除，这些域名落到后面的兜底，通常是 `global` → 全球加速，否则是 `MATCH` → 黑白名单。`全球加速` 策略组保留，`global` 仍使用它。PlayStation 用 v2fly 的 `playstation` 分类，不包含更宽的 `sony` 分类，并且排在中国名单和全球加速之前，所以这些域名走 PlayStation，而不是全球加速或中国直连。`PT 站` 的预期默认是 `DIRECT`。没有单独的 Hulu 或 HBO 规则。Hulu 域名留在 Disney 名单里，因此走到 Disney+。HBO / Max 域名已经在 Global 名单里，因此走到全球加速，而不是黑白名单。
 
 ## 哪些名单换了源 / What changed upstream
 

@@ -504,8 +504,12 @@ def build(catalog: dict, blobs: dict[str, bytes], binary: str) -> tuple[dict[str
     shared_lines = expand_shared(catalog, personal, upstream)
     if shared_lines != fixture:
         fail("shared rule expansion does not match sources/fixtures/shared-rules.txt")
-    if len(shared_lines) != 45:
+    if len(shared_lines) != 42:
         fail(f"unexpected shared rule count {len(shared_lines)}")
+    removed_overlay = ("diabrowser.com", "arc.net", "themoviedb", "global_browser", "global_themoviedb")
+    for token in removed_overlay:
+        if any(token in line for line in shared_lines):
+            fail(f"shared rules still contain removed overlay {token}")
     if not any(line.endswith(",Grok Bot") for line in shared_lines):
         fail("shared rules lost Cursor / Grok Bot")
     if "RULE-SET,bytedance,DIRECT" not in shared_lines:
@@ -822,18 +826,18 @@ def validate(
         "openai",
         "bardai",
         "claude",
-        "google",
         "telegram",
         "apple",
-        "spotify",
         "youtube",
         "netflix",
         "disney",
+        "spotify",
         "playstation",
+        "google",
         "bytedance",
+        "wechat",
         "china",
         "china_ips",
-        "wechat",
         "global",
     ]:
         fail(f"shared provider order changed: {upstream_ids}")
@@ -848,8 +852,8 @@ def validate(
             fail(f"shared example missing group {name}")
     if "Grok Bot" not in text or "grok_bot:" not in text or "bytedance:" not in text:
         fail("shared example lost Grok Bot or ByteDance")
-    if text.count("\n    path: ") != 27:
-        fail("shared example path count is not 27")
+    if text.count("\n    path: ") != 25:
+        fail("shared example path count is not 25")
     if any(token in text for token in ("hulu:", "hbo:", "RULE-SET,hulu", "RULE-SET,hbo", '"Hulu"', '"HBO"')):
         fail("shared example still references a Hulu or HBO provider or group")
     if "type: http" not in text or "interval: 172800" not in text:
@@ -862,9 +866,43 @@ def validate(
     if re.search(r"(?i)^\s*server\s*:", text, re.M):
         fail("shared example contains a server field")
     rules = example_rule_lines(catalog, personal, upstream)
+    expected_rules = [
+        "RULE-SET,direct_local,DIRECT",
+        "RULE-SET,lan,DIRECT",
+        "RULE-SET,lan_no_resolve,DIRECT,no-resolve",
+        "RULE-SET,direct_teslamate,DIRECT",
+        "RULE-SET,pt_hdsky,PT 站",
+        "RULE-SET,pt_other,PT 站",
+        "RULE-SET,grok_bot,Grok Bot",
+        "RULE-SET,openai,OpenAI",
+        "RULE-SET,bardai,OpenAI",
+        "RULE-SET,claude,OpenAI",
+        "RULE-SET,f1_tv,F1 TV",
+        "RULE-SET,speedtest,Speedtest",
+        "RULE-SET,telegram,Telegram",
+        "RULE-SET,apple,苹果服务",
+        "RULE-SET,youtube,YouTube",
+        "RULE-SET,netflix,Netflix",
+        "RULE-SET,disney,Disney+",
+        "RULE-SET,spotify,Spotify",
+        "RULE-SET,playstation,PlayStation",
+        "RULE-SET,google,Google",
+        "RULE-SET,bytedance,DIRECT",
+        "RULE-SET,wechat,DIRECT",
+        "RULE-SET,china,DIRECT",
+        "RULE-SET,china_ips,DIRECT,no-resolve",
+        "GEOIP,CN,DIRECT",
+        "RULE-SET,global,全球加速",
+        "MATCH,黑白名单",
+    ]
+    if rules != expected_rules:
+        fail(f"shared example rule order changed: {rules}")
     for rule in rules:
         if f"  - {dq(rule)}" not in text:
             fail(f"shared example missing rule {rule}")
+    for token in ("global_browser", "global_themoviedb", "diabrowser.com", "arc.net", "themoviedb"):
+        if token in text:
+            fail(f"shared example still references removed overlay {token}")
     for banned in (
         "dist/rules/netflix_classical.yaml",
         "dist/rules/china_classical.yaml",
@@ -910,6 +948,15 @@ def validate(
         fail("playstation list is too large to be the v2fly playstation category")
     if "dist/rules/personal/global_playstation.yaml" in files:
         fail("personal global_playstation provider is still published")
+    for removed in (
+        "dist/rules/personal/global_browser.yaml",
+        "dist/rules/personal/global_browser.txt",
+        "dist/rules/mrs/personal/global_browser.mrs",
+        "dist/rules/personal/global_themoviedb.yaml",
+        "dist/rules/personal/global_themoviedb.txt",
+    ):
+        if removed in files:
+            fail(f"removed personal overlay still published: {removed}")
     if "+.f1tv.com" not in files["dist/rules/personal/f1_tv.yaml"].decode("utf-8"):
         fail("f1_tv list missing f1tv.com")
     if "RULE-SET,pt_hdsky,PT 站" not in text or "RULE-SET,pt_other,PT 站" not in text:
