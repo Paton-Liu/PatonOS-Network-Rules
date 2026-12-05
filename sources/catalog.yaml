@@ -52,7 +52,7 @@ proxy_groups:
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
     - name: "PT 站"
       type: select
-      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
+      icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/pt-sites.png
       comment: "Intended default is DIRECT. Placeholder members stay DIRECT and REJECT."
     - name: Netflix
       type: select
