@@ -1392,37 +1392,39 @@
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/spotify"
     },
     {
-      "author": "v2fly/domain-list-community",
+      "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 6728,
+      "bytes": 12212,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 178,
+      "header_total": 297,
       "header_total_matches_payload": true,
       "id": "youtube",
       "intended_client": "Stash and FlClash",
-      "license": "MIT",
+      "license": "MIT AND CC0-1.0",
       "no_resolve": false,
-      "note": "Included files: youtube",
-      "payload_count": 178,
+      "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.",
+      "payload_count": 297,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 177
+        "DOMAIN-SUFFIX": 177,
+        "IP-CIDR": 75,
+        "IP-CIDR6": 44
       },
       "policy": "YouTube",
-      "project": "v2fly/domain-list-community",
+      "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "provider_name": "youtube",
       "published_path": "dist/rules/youtube.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.yaml",
       "role": "upstream-snapshot",
-      "sha256": "0ff7dd215d721e82964207df303a249dd7d8b82f30532fbe85d746e276f754b9",
-      "stale": true,
-      "stale_reason": "2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2026-02-10 13:03:18",
+      "sha256": "6b5eccb81b28aa4a2b0162c54361ed6a306d5191a5f2e43483ef1fb427cc1926",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-12-02 02:29:49",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "youtube",
@@ -1430,7 +1432,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 5048,
+      "bytes": 9342,
       "clients": [
         "stash",
         "flclash"
@@ -1440,20 +1442,22 @@
       "format": "text",
       "id": "youtube",
       "intended_client": "Stash and FlClash text alternate",
-      "license": "MIT",
-      "payload_count": 178,
+      "license": "MIT AND CC0-1.0",
+      "payload_count": 297,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 177
+        "DOMAIN-SUFFIX": 177,
+        "IP-CIDR": 75,
+        "IP-CIDR6": 44
       },
-      "project": "v2fly/domain-list-community",
+      "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "published_path": "dist/rules/youtube.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.txt",
       "role": "classical-text",
-      "sha256": "6dfaa212ebb5bcbf9b5e9ebc19f1d8294084e24a24392ada0812495e9abce885",
-      "stale": true,
-      "stale_reason": "2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2026-02-10 13:03:18",
+      "sha256": "2096fa82346af65d689fd363f894f4bd6a0b84ebbf473b803ac996565317a01b",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-12-02 02:29:49",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/youtube"
     },
     {

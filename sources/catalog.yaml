@@ -256,10 +256,16 @@ upstream:
     policy: YouTube
     acquire: v2fly
     v2fly_category: youtube
+    ipverse_asns: [43515, 36040]
+    ipverse_label: youtube
     replaced: true
     url: https://github.com/v2fly/domain-list-community/blob/master/data/youtube
-    project: v2fly/domain-list-community
-    license: MIT
+    project: v2fly/domain-list-community and ipverse/as-ip-blocks
+    license: MIT AND CC0-1.0
+    note: >
+      Domains remain v2fly data/youtube because that category's last commit is
+      still 2026-02-10 and no newer GPL-2.0-compatible domain list was found.
+      IP prefixes are aggregated announcements of YouTube AS43515 and AS36040.
   - id: netflix
     provider_name: netflix
     file: netflix.yaml
@@ -270,6 +276,7 @@ upstream:
     acquire: v2fly
     v2fly_category: netflix
     ipverse_asns: [2906, 40027, 55095]
+    ipverse_label: netflix
     replaced: true
     url: https://github.com/v2fly/domain-list-community/blob/master/data/netflix
     project: v2fly/domain-list-community and ipverse/as-ip-blocks

@@ -38,11 +38,15 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
 - `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-06-02 13:47:48
 - `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-04 13:22:19
-- `dist/rules/youtube.yaml` — v2fly/domain-list-community (MIT), updated 2026-02-10 13:03:18
+- `dist/rules/youtube.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-12-02 02:29:49
 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
 
 Hulu is not a separate provider. The Disney category includes v2fly `data/hulu`, so `hulu.com` and the other Hulu names in `dist/rules/disney.yaml` use the Disney+ group. HBO and Max are not a separate provider either. `hbo.com`, `hbomax.com`, `max.com`, and the `hbogo*` names already present in `dist/rules/global.yaml` use 全球加速. They are not sent to `MATCH` / 黑白名单.
+
+YouTube domains are still v2fly `data/youtube` (last commit 2026-02-10). No newer compatible domain list replaced it. The IP prefixes added beside those domains are YouTube AS43515 and AS36040 from ipverse/as-ip-blocks (CC0-1.0; file commits 2026-12-01 and 2026-12-02). Checked and not used: blackmatrix7 `YouTube.yaml` (UPDATED 2025-06-06), teslaproduuction/ClashDomainsList `youtube.txt` (MIT, commit 2026-03-05, 190 lines, still before the cutoff), and nihestver/ru-geo-lists (MIT wrapper, data taken from runetfreedom/russia-v2ray-rules-dat, GPL-3.0).
+
+Telegram stays on v2fly `data/telegram` (commit 2026-06-02) plus https://core.telegram.org/resources/cidr.txt. Re-checked on 2026-12-05: that CIDR file's Last-Modified is still Fri, 01 Oct 2021 16:51:55 GMT, and the v2fly category has no commit after 2026-06-02. blackmatrix7 `Telegram.yaml` is older (UPDATED 2025-09-10; git commit 2025-12-21). teslaproduuction `telegram.txt` / `telegramIP.txt` are MIT but dated 2026-03-22 and 2026-04-08. ipverse has Telegram ASN files, but a per-file commit newer than 2026-06-08 could not be verified (AS211157's last commit is 2025-08-03). Those were not used to relabel this list.
 
 ## Official documents
 

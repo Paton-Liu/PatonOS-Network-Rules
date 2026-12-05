@@ -393,8 +393,12 @@ def telegram_rules() -> tuple[list[str], str, str]:
     return rules, commit, note
 
 
-def ipverse_netflix_rules(asns: list[int]) -> tuple[list[str], str]:
-    """Aggregated prefixes for Netflix ASNs from ipverse/as-ip-blocks (CC0-1.0)."""
+def ipverse_prefix_rules(asns: list[int], label: str) -> tuple[list[str], str]:
+    """Aggregated prefixes from ipverse/as-ip-blocks (CC0-1.0).
+
+    The label must appear in the file header so a wrong ASN is not accepted.
+    The returned date is the newest ipv4 file commit among those ASNs.
+    """
     rules: list[str] = []
     dates: list[str] = []
     for asn in asns:
@@ -404,8 +408,8 @@ def ipverse_netflix_rules(asns: list[int]) -> tuple[list[str], str]:
             text = download_text(url)
             if family.startswith("ipv4"):
                 header = "\n".join(line for line in text.splitlines() if line.startswith("#"))
-                if "netflix" not in header.lower():
-                    raise RuntimeError(f"AS{asn} ipverse file is not labeled Netflix: {header!r}")
+                if label.lower() not in header.lower():
+                    raise RuntimeError(f"AS{asn} ipverse file is not labeled {label}: {header!r}")
                 dates.append(github_commit_time("ipverse/as-ip-blocks", f"as/{asn}/ipv4-aggregated.txt"))
             for line in text.splitlines():
                 cidr = line.strip()
@@ -417,7 +421,7 @@ def ipverse_netflix_rules(asns: list[int]) -> tuple[list[str], str]:
                 if rule not in rules:
                     rules.append(rule)
     if len(rules) < 10:
-        raise RuntimeError("Netflix IP set looks too small")
+        raise RuntimeError(f"{label} IP set looks too small")
     return rules, max(dates)
 
 
@@ -487,16 +491,20 @@ def build_rules(item: dict) -> tuple[list[str] | None, dict]:
         note = "Included files: " + ", ".join(files) + ". Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD."
         asns = item.get("ipverse_asns") or []
         if asns:
-            ip_rules, ip_updated = ipverse_netflix_rules([int(asn) for asn in asns])
+            ip_rules, ip_updated = ipverse_prefix_rules(
+                [int(asn) for asn in asns],
+                str(item.get("ipverse_label") or "netflix"),
+            )
             for rule in ip_rules:
                 if rule not in rules:
                     rules.append(rule)
             if ip_updated > updated:
                 updated = ip_updated
+            label = str(item.get("ipverse_label") or "netflix")
             note += (
-                " IP prefixes are the aggregated announcements of Netflix AS"
+                f" IP prefixes are the aggregated announcements of {label} AS"
                 + ", ".join(str(asn) for asn in asns)
-                + f" from ipverse/as-ip-blocks (CC0-1.0), file date {ip_updated}."
+                + f" from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date {ip_updated}."
             )
         return rules, {
             "updated": updated,

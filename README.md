@@ -90,13 +90,13 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 | Telegram | v2fly `telegram` 域名（2026-06-02）加 Telegram 官方 `cidr.txt` | 35 | 46 |
 | Apple | Apple Support 101555（页面发布日 2026-08-07） | 138 | 20 |
 | Spotify | v2fly `spotify`（2026-10-26） | 28 | 30 |
-| YouTube | v2fly `youtube`（2026-02-10） | 178 | 183 |
+| YouTube | v2fly `youtube` 域名（MIT，分类提交仍是 2026-02-10）加上 ipverse 上 YouTube AS43515 / AS36040 的聚合前缀（CC0，文件提交 2026-12-01 和 2026-12-02） | 域名加 IP，见清单 | 183。没有找到更新的兼容域名名单 |
 | Netflix | v2fly `netflix` 域名（MIT，2026-10-26）加上 ipverse 上 Netflix AS2906 / AS40027 / AS55095 的聚合前缀（CC0，按日更新） | 域名加 IP，见清单 | 1157（其中大部分是 IP）；中间曾短暂只剩 28 条域名 |
 | Disney+ | v2fly `disney`（2026-10-26），包含 `data/hulu` | 见清单 | 174。Hulu 不再单独发布 |
 | Hulu / HBO | 不单独发布 | — | Hulu 留在 Disney 名单里；HBO / Max 留在 Global 名单里 |
 | WeChat | v2fly `tencent` 全量（2026-12-04），没有单独的 wechat 文件 | 706 | 31 |
 
-YouTube 和 Telegram 域名的上游日期仍早于 180 天阈值（2026-06-08），刷新时会警告。Hulu 和 HBO 不再作为独立名单发布。
+Telegram 仍用 v2fly 域名（2026-06-02）和官方 `cidr.txt`（Last-Modified 仍是 2021-10-01），刷新时会警告。没有找到更新且许可证兼容的完整替代。Hulu 和 HBO 不再作为独立名单发布。YouTube 的域名分类没有更新的替代；IP 前缀来自 2026-12 的 ipverse 文件。
 
 GPL-3.0 的 Loyalsoldier / MetaCubeX 和 AGPL-3.0 的 SukkaW 没有采用，避免和本仓库的 GPL-2.0 冲突。v2fly 是 MIT，通知保留在文件头里。
 
@@ -128,5 +128,5 @@ python3 scripts/refresh.py check
 4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。
 6. Apple 使用支持文档里的主机和 `17.0.0.0/8` 等地址段，不是旧的 `apple.com` 大后缀。文档里还有 `vertexsmb.com`、以及 Private Cloud Compute 用到的个别 Cloudflare / Fastly 主机。
-7. YouTube 是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
+7. YouTube 域名分类的最后提交仍是 2026-02-10。Telegram 域名是 2026-06-02；官方 IP 列表的 Last-Modified 是 2021-10-01，2026-12-05 拉取时内容仍是这一份。
 8. `GEOIP,CN` 仍是内联规则，依赖客户端自己的 GeoIP 数据。`PROCESS-NAME` 和 `DOMAIN-REGEX` 不在共享规则里。Google 视频节点名里的 `sn-2x3`、`sn-ni5`、`sn-j5o` 用 `DOMAIN-KEYWORD` 表示。Disney 的 `hses` / `hses1`–`hses7.akamaized.net` 写成精确 `DOMAIN`。

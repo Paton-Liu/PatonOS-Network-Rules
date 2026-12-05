@@ -55,8 +55,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/apple.txt` | text | classical | Stash and FlClash text alternate | no | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
 | `dist/rules/spotify.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
 | `dist/rules/spotify.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
-| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-02-10 13:03:18 | yes — 2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
-| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-02-10 13:03:18 | yes — 2026-02-10 13:03:18 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
+| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-02 02:29:49 | no |
+| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-02 02:29:49 | no |
 | `dist/rules/netflix.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-11-11 02:26:07 | no |
 | `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-11-11 02:26:07 | no |
 | `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
