@@ -6,7 +6,7 @@
 
 Scripts, the shared example, and the personal overlay are released under GPL-2.0-only. See `LICENSE`. Personal rules are generated from `sources/catalog.yaml` and are not written into upstream snapshots.
 
-Stash and FlClash subscribe to the same Clash classical files. `examples/clash.snippet.yaml` is that shared snippet. MRS under `dist/rules/mrs/personal/` is an optional Mihomo add-on for personal domain and ipcidr sets. It is not required.
+Stash and FlClash subscribe to the same Clash classical files. `examples/Paton-VPN.yaml` is that shared snippet. Stash names a URL import from the remote filename and keeps the part before the first dot, so this file imports as Paton-VPN. `examples/clash.snippet.yaml` is generated as the same bytes so the previous raw URL still works. MRS under `dist/rules/mrs/personal/` is an optional Mihomo add-on for personal domain and ipcidr sets. It is not required.
 
 ## blackmatrix7/ios_rule_script
 
@@ -66,4 +66,4 @@ Apple Support 101555 is handled the same way. `dist/rules/apple.yaml` leaves out
 
 Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolver IPs, and proxy-provider definitions.
 
-`examples/clash.snippet.yaml` is still not a complete private config. Its proxy groups reference a remote proxy provider by the name `自建 VPS 节点` only. `节点选择` and `最低延迟` use that provider and do not list DIRECT, REJECT, or individual node names. Other select groups list DIRECT, `节点选择`, and `最低延迟` (DIRECT first) and use the same provider. `黑白名单` also lists REJECT. `PT Sites` does not. Nodes, the provider definition, and credentials stay out of this repository.
+`examples/Paton-VPN.yaml` is still not a complete private config. `examples/clash.snippet.yaml` is those same bytes. Its proxy groups reference a remote proxy provider by the name `自建 VPS 节点` only. `节点选择` and `最低延迟` use that provider and do not list DIRECT, REJECT, or individual node names. Other select groups list DIRECT, `节点选择`, and `最低延迟` (DIRECT first) and use the same provider. `黑白名单` also lists REJECT. `PT Sites` does not. Nodes, the provider definition, and credentials stay out of this repository.

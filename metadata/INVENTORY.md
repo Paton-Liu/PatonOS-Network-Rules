@@ -63,7 +63,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/global.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml | 2026-10-28 05:42:04 | no |
 
 Subscribe to files with Example = yes. Text twins are the same full rules in classical text.
-MRS files are an optional Mihomo add-on and are not referenced by `examples/clash.snippet.yaml`.
+MRS files are an optional Mihomo add-on and are not referenced by `examples/Paton-VPN.yaml`.
+`examples/clash.snippet.yaml` is a generated copy of `examples/Paton-VPN.yaml` with the same bytes, so older import URLs still resolve.
 Apple's wired file is `dist/rules/apple.yaml`. `apple.txt` is the same classical rules.
 There is no short Netflix, China, or Global file.
 Hulu is included in the Disney list. HBO and Max names in the Global list use 全球加速.
