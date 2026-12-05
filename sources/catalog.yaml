@@ -1,7 +1,8 @@
 # Canonical source for PatonOS-Network-Rules.
 # One shared Clash ruleset for Stash and FlClash. Personal overlays stay in
 # this file and are not mixed into upstream snapshots.
-# Do not put node names, credentials, DNS resolver IPs, or certificates here.
+# Do not put node names, credentials, DNS resolver IPs, certificates, or a
+# proxy-providers block here. proxy_provider is a name reference only.
 
 snapshot_date: "2026-12-05"
 stale_after_days: 180
@@ -16,62 +17,122 @@ fake_ip_filter:
     Optional Stash DNS add-on, not a second client config. Cursor domain
     suffixes only. Resolver IPs are not published.
 
+# Name only. The provider definition, subscription URL, and token stay in the
+# private Stash override. Do not add a proxy-providers block for this name.
+proxy_provider: &proxy_provider "自建 VPS 节点"
+
 proxy_groups:
     - name: "节点选择"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Static.png
+      use:
+        - *proxy_provider
     - name: "最低延迟"
       type: url-test
       url: http://cp.cloudflare.com/generate_204
       interval: 14400
       tolerance: 30
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
+      use:
+        - *proxy_provider
     - name: Speedtest
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png
+      proxies: &select_proxies
+        - DIRECT
+        - 节点选择
+        - 最低延迟
+      use:
+        - *proxy_provider
     - name: "Apple Services"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "Grok Bot"
       type: select
       icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/SpaceXAI/xAI/Grok/Grok.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: OpenAI
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: Google
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: Netflix
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Netflix.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "Disney+"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/DisneyPlus.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "F1 TV"
       type: select
       icon: https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/main/icons/Media/F1TV/F1TV.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: YouTube
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "PT Sites"
       type: select
       icon: https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/assets/icons/pt-sites.png
-      comment: "Intended default is DIRECT. Placeholder members stay DIRECT and REJECT."
+      comment: "Intended default is DIRECT. DIRECT stays first. This group does not include REJECT."
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: Spotify
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: Telegram
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: PlayStation
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/PSN.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "全球加速"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+      proxies: *select_proxies
+      use:
+        - *proxy_provider
     - name: "黑白名单"
       type: select
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
+      proxies:
+        - DIRECT
+        - 节点选择
+        - 最低延迟
+        - REJECT
+      use:
+        - *proxy_provider
 # Contiguous slices of the 2026-11-22 personal rules. Each slice has one policy
 # so a RULE-SET can sit in the same position as the original lines.
 personal:
