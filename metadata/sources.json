@@ -135,7 +135,7 @@
     },
     {
       "behavior": "domain",
-      "bytes": 307,
+      "bytes": 324,
       "clients": [
         "stash",
         "flclash"
@@ -146,16 +146,16 @@
       "intended_client": "stash, flclash",
       "license": "GPL-2.0",
       "no_resolve": false,
-      "payload_count": 2,
+      "payload_count": 3,
       "payload_kinds": {
-        "DOMAIN-SUFFIX": 2
+        "DOMAIN-SUFFIX": 3
       },
       "policy": "F1 TV",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/f1_tv.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/f1_tv.yaml",
       "role": "personal-overlay",
-      "sha256": "4c0c3d8c2ef7fd29b07991de32ca4c64136b2729c20e9b763b9909fe574b4867",
+      "sha256": "013a2f3eaef99cb98c81ceaa67eb89a4d70e4835d09ce03f2bbc6970a2ce5f9d",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -163,7 +163,7 @@
     },
     {
       "behavior": "domain",
-      "bytes": 286,
+      "bytes": 297,
       "clients": [
         "stash",
         "flclash"
@@ -174,16 +174,16 @@
       "intended_client": "stash, flclash",
       "license": "GPL-2.0",
       "no_resolve": false,
-      "payload_count": 2,
+      "payload_count": 3,
       "payload_kinds": {
-        "DOMAIN-SUFFIX": 2
+        "DOMAIN-SUFFIX": 3
       },
       "policy": "F1 TV",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/f1_tv.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/f1_tv.txt",
       "role": "personal-overlay",
-      "sha256": "2602684d2d24a2b7774fd3872871c185ff57ace7bc733179168f88f6846d78ae",
+      "sha256": "ff2c520f468ac6869c1eb37d65b9167e470a6293da20c1f4614529a8ff626dcd",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -191,7 +191,7 @@
     },
     {
       "behavior": "domain",
-      "bytes": 64,
+      "bytes": 75,
       "clients": [
         "stash",
         "flclash"
@@ -203,12 +203,12 @@
       "license": "GPL-2.0",
       "mihomo_version": "v1.19.34",
       "note": "MRS is an extra Mihomo artifact. YAML and text remain the subscribed forms.",
-      "payload_count": 2,
+      "payload_count": 3,
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/mrs/personal/f1_tv.mrs",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/mrs/personal/f1_tv.mrs",
       "role": "personal-mrs",
-      "sha256": "33a36b84dc47fe5b739fb29606e958255bebb20bce85c90eda117697364d8977",
+      "sha256": "e3ebc191883e791b78e719f33d927d6e5d1de63880331d12e33ae9b45ea90709",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -231,12 +231,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 1
       },
-      "policy": "DIRECT",
+      "policy": "PT 站",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_hdsky.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.yaml",
       "role": "personal-overlay",
-      "sha256": "8ea51dcfb82be6171ae72c0858bc2681bd1530a32c9c82d7a724c9d0b940fcb7",
+      "sha256": "f9f9683b8517b524f7132f6a6a5fddb4b896d6bc3622d2e278caf6199e7979e3",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -259,12 +259,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 1
       },
-      "policy": "DIRECT",
+      "policy": "PT 站",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_hdsky.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_hdsky.txt",
       "role": "personal-overlay",
-      "sha256": "30844ae13e3187e59f61dfadf01dcd93ce2c38315f2d7afaf9b114811b5f0779",
+      "sha256": "91471ae786d085ceb59285aa31a8943b317f3701dc610c8dfd29564d68826fbe",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -480,12 +480,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 2
       },
-      "policy": "DIRECT",
+      "policy": "PT 站",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_other.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.yaml",
       "role": "personal-overlay",
-      "sha256": "5feeab14ac84e1105507708d359add4c6581ce00e79be6405dfd53eee2c6cef5",
+      "sha256": "a48983324f78813c4ccb1a0fe5bcac3b274de60c1091da8d640fcd39aacec9fc",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -508,12 +508,12 @@
       "payload_kinds": {
         "DOMAIN-KEYWORD": 2
       },
-      "policy": "DIRECT",
+      "policy": "PT 站",
       "project": "PatonOS-Network-Rules",
       "published_path": "dist/rules/personal/pt_other.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/pt_other.txt",
       "role": "personal-overlay",
-      "sha256": "e4626908abe40b0e857a8c70986f2ca41180897c6abd6b6633eff365026b958f",
+      "sha256": "271fd986c5e7ec8e6e22b764a3e19e0ca2424f0f70488efaf474354b4472081f",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -595,87 +595,6 @@
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/mrs/personal/speedtest.mrs",
       "role": "personal-mrs",
       "sha256": "1caf1dc4a1afa126b097f29c15083bf276e436e188e65a870eb3cfa1e569ae31",
-      "stale": false,
-      "stale_reason": "",
-      "updated": null,
-      "upstream_url": null
-    },
-    {
-      "behavior": "domain",
-      "bytes": 315,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "example_wired": true,
-      "format": "yaml",
-      "id": "global_playstation",
-      "intended_client": "stash, flclash",
-      "license": "GPL-2.0",
-      "no_resolve": false,
-      "payload_count": 1,
-      "payload_kinds": {
-        "DOMAIN-SUFFIX": 1
-      },
-      "policy": "全球加速",
-      "project": "PatonOS-Network-Rules",
-      "published_path": "dist/rules/personal/global_playstation.yaml",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/global_playstation.yaml",
-      "role": "personal-overlay",
-      "sha256": "a6211b39e40005f976885d48678b322ed9005f35ec9e8e44c5d2aeba524c3ef9",
-      "stale": false,
-      "stale_reason": "",
-      "updated": null,
-      "upstream_url": null
-    },
-    {
-      "behavior": "domain",
-      "bytes": 300,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "example_wired": false,
-      "format": "text",
-      "id": "global_playstation",
-      "intended_client": "stash, flclash",
-      "license": "GPL-2.0",
-      "no_resolve": false,
-      "payload_count": 1,
-      "payload_kinds": {
-        "DOMAIN-SUFFIX": 1
-      },
-      "policy": "全球加速",
-      "project": "PatonOS-Network-Rules",
-      "published_path": "dist/rules/personal/global_playstation.txt",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/personal/global_playstation.txt",
-      "role": "personal-overlay",
-      "sha256": "ec50ebd67d17060d6e05f276d667dd664079dacf505e63762554b7382558bede",
-      "stale": false,
-      "stale_reason": "",
-      "updated": null,
-      "upstream_url": null
-    },
-    {
-      "behavior": "domain",
-      "bytes": 61,
-      "clients": [
-        "stash",
-        "flclash"
-      ],
-      "example_wired": false,
-      "format": "mrs",
-      "id": "global_playstation",
-      "intended_client": "Optional Mihomo add-on; the shared example does not use MRS",
-      "license": "GPL-2.0",
-      "mihomo_version": "v1.19.34",
-      "note": "MRS is an extra Mihomo artifact. YAML and text remain the subscribed forms.",
-      "payload_count": 1,
-      "project": "PatonOS-Network-Rules",
-      "published_path": "dist/rules/mrs/personal/global_playstation.mrs",
-      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/mrs/personal/global_playstation.mrs",
-      "role": "personal-mrs",
-      "sha256": "da39c7f55d11133461d688e9c7e3c8d7eb32d5d6b119032f169b60c813dd4f8f",
       "stale": false,
       "stale_reason": "",
       "updated": null,
@@ -1593,6 +1512,69 @@
       "stale_reason": "",
       "updated": "2026-10-26 10:01:51",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/disney"
+    },
+    {
+      "author": "v2fly/domain-list-community",
+      "behavior": "classical",
+      "bytes": 1136,
+      "clients": [
+        "stash",
+        "flclash"
+      ],
+      "example_wired": true,
+      "format": "yaml",
+      "header_total": 5,
+      "header_total_matches_payload": true,
+      "id": "playstation",
+      "intended_client": "Stash and FlClash",
+      "license": "MIT",
+      "no_resolve": false,
+      "note": "v2fly data/playstation only. The broader sony category is not included. v2fly data/playstation only. The broader sony category is not included. Included files: playstation. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
+      "payload_count": 5,
+      "payload_kinds": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "policy": "PlayStation",
+      "project": "v2fly/domain-list-community",
+      "provider_name": "playstation",
+      "published_path": "dist/rules/playstation.yaml",
+      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/playstation.yaml",
+      "role": "upstream-snapshot",
+      "sha256": "efdb1fa2ae4dd0cdfdff0ca01cf5af41cefd6ced6790d1837e4f79ebbc98b2c8",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-10-15 07:44:37",
+      "upstream_commit": null,
+      "upstream_commit_date": null,
+      "upstream_name": "playstation",
+      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/playstation"
+    },
+    {
+      "behavior": "classical",
+      "bytes": 347,
+      "clients": [
+        "stash",
+        "flclash"
+      ],
+      "derived_from": "dist/rules/playstation.yaml",
+      "example_wired": false,
+      "format": "text",
+      "id": "playstation",
+      "intended_client": "Stash and FlClash text alternate",
+      "license": "MIT",
+      "payload_count": 5,
+      "payload_kinds": {
+        "DOMAIN-SUFFIX": 5
+      },
+      "project": "v2fly/domain-list-community",
+      "published_path": "dist/rules/playstation.txt",
+      "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/playstation.txt",
+      "role": "classical-text",
+      "sha256": "70cccbaee070f2b8587df803bae6ef3442e8598c4891bdbf57656e2fa074b61c",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-10-15 07:44:37",
+      "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/playstation"
     },
     {
       "author": "blackmatrix7",

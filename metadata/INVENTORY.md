@@ -29,9 +29,6 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/personal/speedtest.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/speedtest.txt` | text | domain | stash, flclash | no | — | — | no |
 | `dist/rules/mrs/personal/speedtest.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
-| `dist/rules/personal/global_playstation.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
-| `dist/rules/personal/global_playstation.txt` | text | domain | stash, flclash | no | — | — | no |
-| `dist/rules/mrs/personal/global_playstation.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/personal/direct_local.yaml` | yaml | domain | stash, flclash | yes | — | — | no |
 | `dist/rules/personal/direct_local.txt` | text | domain | stash, flclash | no | — | — | no |
 | `dist/rules/mrs/personal/direct_local.mrs` | mrs | domain | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
@@ -61,6 +58,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-11-11 02:26:07 | no |
 | `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
 | `dist/rules/disney.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |
+| `dist/rules/playstation.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/playstation | 2026-10-15 07:44:37 | no |
+| `dist/rules/playstation.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/playstation | 2026-10-15 07:44:37 | no |
 | `dist/rules/bytedance.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml | 2026-10-04 04:29:43 | no |
 | `dist/rules/china.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml | 2026-06-22 02:36:19 | no |
 | `dist/rules/china_ips.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml | 2026-10-28 05:42:38 | no |

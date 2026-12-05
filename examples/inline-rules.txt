@@ -5,15 +5,15 @@ DOMAIN-SUFFIX,cursorvm.com,Grok Bot
 DOMAIN-SUFFIX,cursor.com,Grok Bot
 DOMAIN-SUFFIX,formula1.com,F1 TV
 DOMAIN-SUFFIX,f1.com,F1 TV
-DOMAIN-KEYWORD,hdsky,DIRECT
+DOMAIN-SUFFIX,f1tv.com,F1 TV
+DOMAIN-KEYWORD,hdsky,PT 站
 DOMAIN-SUFFIX,diabrowser.com,全球加速
 DOMAIN-SUFFIX,arc.net,全球加速
 DOMAIN-KEYWORD,teslamate,DIRECT
 DOMAIN-KEYWORD,themoviedb,全球加速
-DOMAIN-KEYWORD,hddolby,DIRECT
-DOMAIN-KEYWORD,chdbits,DIRECT
+DOMAIN-KEYWORD,hddolby,PT 站
+DOMAIN-KEYWORD,chdbits,PT 站
 DOMAIN-SUFFIX,speedtest.net,Speedtest
-DOMAIN-SUFFIX,playstation.com,全球加速
 DOMAIN-SUFFIX,local,DIRECT
 IP-CIDR,127.0.0.0/8,DIRECT
 IP-CIDR,100.64.0.0/10,DIRECT
@@ -35,6 +35,7 @@ RULE-SET,spotify,Spotify
 RULE-SET,youtube,YouTube
 RULE-SET,netflix,Netflix
 RULE-SET,disney,Disney+
+RULE-SET,playstation,PlayStation
 RULE-SET,bytedance,DIRECT
 RULE-SET,china,DIRECT
 RULE-SET,china_ips,DIRECT,no-resolve
