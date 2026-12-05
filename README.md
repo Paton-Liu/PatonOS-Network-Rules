@@ -18,13 +18,13 @@ https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/
 
 ## 无节点、无凭据 / No nodes, no credentials
 
-不要提交，也不要期待这里出现：节点地址、节点名、UUID、密码、密钥、订阅令牌、MitM 证书、Stash Override、Tailscale 节点、私有 DNS 解析器，或一份完整私人配置。
+不要提交，也不要期待这里出现：节点地址、单个节点名、UUID、密码、密钥、订阅令牌、MitM 证书、Stash Override、Tailscale 节点、私有 DNS 解析器、`proxy-providers`，或一份完整私人配置。
 
-Do not commit node addresses, node names, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolvers, or a full private config.
+Do not commit node addresses, individual node names, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolvers, a `proxy-providers` block, or a full private config.
 
-示例策略组只用 `DIRECT` 和 `REJECT` 占位。规则指向的策略组名需要客户端自己已经有，包括 `Grok Bot`、`PlayStation` 和 `PT Sites`。`PT Sites` 的预期默认是 `DIRECT`，公开片段里的成员仍是 `DIRECT` 和 `REJECT`。ByteDance 走 `DIRECT`，不新增策略组。
+策略组只引用名为 `自建 VPS 节点` 的远程代理 provider，不写它的订阅地址或令牌。`节点选择` 和 `最低延迟` 只用这个 provider，不列 `DIRECT`、`REJECT` 或单个节点。其余 select 组的 `proxies` 是 `DIRECT`、`节点选择`、`最低延迟`（`DIRECT` 在前），并 `use` 这个 provider，这样可以选其中的单个节点。`PT Sites` 的预期默认仍是 `DIRECT`，不包含 `REJECT`。`黑白名单` 在这三项后面加 `REJECT`。规则指向的策略组名需要客户端自己已经有，包括 `Grok Bot`、`PlayStation` 和 `PT Sites`。ByteDance 走 `DIRECT`，不新增策略组。
 
-Example groups use `DIRECT` and `REJECT` only. The client still needs every policy name the rules use, including `Grok Bot`, `PlayStation`, and `PT Sites`. The intended default for `PT Sites` is `DIRECT`. Public snippet members stay `DIRECT` and `REJECT`. ByteDance stays `DIRECT`.
+Proxy groups reference a remote proxy provider named `自建 VPS 节点` and do not include its subscription URL or token. `节点选择` and `最低延迟` use that provider only, with no `DIRECT`, `REJECT`, or individual nodes. Every other select group lists `DIRECT`, `节点选择`, and `最低延迟` in `proxies` (`DIRECT` first) and also uses the provider, so one of its nodes can be chosen. The intended default for `PT Sites` is still `DIRECT`, and that group does not include `REJECT`. `黑白名单` adds `REJECT` after those three. The client still needs every policy name the rules use, including `Grok Bot`, `PlayStation`, and `PT Sites`. ByteDance stays `DIRECT`.
 
 ## 如何订阅 / How to subscribe
 
@@ -34,9 +34,9 @@ Example groups use `DIRECT` and `REJECT` only. The client still needs every poli
 
 The same expanded rules, 42 lines: `examples/inline-rules.txt`.
 
-每个 provider 都是完整名单。Netflix、China、Global 没有短文件。Apple 用 Clash classical YAML（`dist/rules/apple.yaml`）；`apple.txt` 是同一份规则的文本形式。
+每个 rule-provider 都是完整名单。Netflix、China、Global 没有短文件。Apple 用 Clash classical YAML（`dist/rules/apple.yaml`）；`apple.txt` 是同一份规则的文本形式。名为 `自建 VPS 节点` 的代理 provider 不在这个仓库里；把它当作 Stash 基础配置导入时，私人 Override 里要有这个同名 provider。
 
-Every provider is the full list. There is no short Netflix, China, or Global file. Apple is Clash classical YAML, with the same rules repeated as text.
+Every rule-provider is the full list. There is no short Netflix, China, or Global file. Apple is Clash classical YAML, with the same rules repeated as text. The proxy provider named `自建 VPS 节点` is not in this repository. A Stash base profile imported from this snippet still needs that provider, with this exact name, in the private override.
 
 复制 `rule-providers` 和 `rules`，或只替换远程 URL。不要用这个片段覆盖私人配置。`path`、`type: http`、`interval: 172800` 都写了。不需要鉴权头。策略组名没有括号。
 
@@ -64,7 +64,7 @@ Find N6 上如果还有只给自己用的 `代理` 组，留在私人配置里�
 
 | 路径 | 作用 |
 | --- | --- |
-| `sources/catalog.yaml` | 唯一清单：上游、个人规则、共享规则顺序、策略组名 |
+| `sources/catalog.yaml` | 唯一清单：上游、个人规则、共享规则顺序、策略组名和成员 |
 | `sources/fixtures/shared-rules.txt` | 共享规则展开后的 42 条，用来核对 |
 | `dist/rules/*.yaml` | 订阅用的完整 classical YAML |
 | `dist/rules/*.txt` | 被替换名单的完整 classical 文本，不是短名单 |
@@ -126,7 +126,7 @@ python3 scripts/refresh.py check
 ## 切换前需要确认 / Confirm before use
 
 1. 先合并到 `main`，raw 地址才会更新。
-2. 客户端要有这些策略组：`Grok Bot`、`F1 TV`、`PlayStation`、`PT Sites`、`全球加速`、`Speedtest`、`Apple Services`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。`PT Sites` 的预期默认是 `DIRECT`；公开片段仍只用 `DIRECT` 和 `REJECT` 占位。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
+2. 客户端要有这些策略组：`节点选择`、`最低延迟`、`Grok Bot`、`F1 TV`、`PlayStation`、`PT Sites`、`全球加速`、`Speedtest`、`Apple Services`、`黑白名单`，以及 OpenAI、Google、Telegram、Spotify、YouTube、Netflix、Disney+。这些组引用名为 `自建 VPS 节点` 的 provider；订阅地址和令牌只在私人 Override 里。`PT Sites` 的预期默认是 `DIRECT`，成员是 `DIRECT`、`节点选择`、`最低延迟`，再加上该 provider，不含 `REJECT`。不需要名为 Hulu 或 HBO 的组。Bard 和 Claude 仍指向名为 OpenAI 的组。
 3. OpenAI / Claude 的官方页面还列了支付、客服、错误上报、代码托管等第三方域名。那些没有放进规则，避免无关流量被分到对应策略组。Apple、Spotify、Disney+ 同样去掉高误伤的第三方主机，写在 `sources/catalog.yaml` 的 `omit_rules` 里，刷新不会把它们加回来。Spotify 与 Disney+ 的专用 CDN 主机仍留在对应组。The same exclusion covers Apple, Spotify, and Disney+: high-collateral third-party hosts stay in `omit_rules`, and dedicated streaming CDN hostnames stay in the Spotify and Disney+ groups.
 4. Netflix 的 IP 是 Netflix 自己宣告的 AS2906、AS40027、AS55095 聚合前缀，不是 2025-06-06 那份含运营商机房小段的旧名单。正则已改成 `DOMAIN-KEYWORD`。
 5. WeChat 文件实际是 v2fly 的整个 Tencent 分类（含 QQ、微信支付、腾讯云等），策略仍是 DIRECT。

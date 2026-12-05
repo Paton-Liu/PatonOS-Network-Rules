@@ -374,7 +374,7 @@ def render_snippet(
         f"# {GENERATED_BANNER}",
         "# Shared Clash snippet for Stash (Mac) and FlClash/Mihomo (Find N6).",
         "# Not a complete private config. Copy rule-providers and rules, or replace",
-        "# remote rule URLs. Proxy members below are placeholders.",
+        "# remote rule URLs. Proxy groups name a private provider; they do not define it.",
         "# No nodes, credentials, DNS resolver IPs, or certificates belong in this repo.",
         "#",
         "# Every rule-provider below is the full list. There is no short twin.",
@@ -418,10 +418,15 @@ def render_snippet(
     lines.extend(
         [
             "",
-            "# Placeholder groups use the live names and types, including Grok Bot.",
-            "# DIRECT and REJECT stand in for private node members. Do not copy this",
-            "# block over a working config. The Find N6 group 代理 is not part of",
-            "# this shared snippet; rules do not reference it.",
+            "# Groups keep the live names, types, and icons, including Grok Bot.",
+            "# 节点选择 and 最低延迟 use only the remote proxy provider",
+            "# \"自建 VPS 节点\". Other select groups list DIRECT, 节点选择, and",
+            "# 最低延迟, with DIRECT first, and use that same provider.",
+            "# 黑白名单 also lists REJECT. PT Sites does not.",
+            "# The provider block, subscription URL, and token stay in the private",
+            "# Stash override. This file does not define proxy-providers.",
+            "# Do not copy this block over a working config. The Find N6 group 代理",
+            "# is not part of this shared snippet; rules do not reference it.",
             "proxy-groups:",
         ]
     )
@@ -440,9 +445,18 @@ def render_snippet(
             lines.append(f"    tolerance: {group['tolerance']}")
         if "icon" in group:
             lines.append(f"    icon: {dq(str(group['icon']))}")
-        lines.append("    proxies:")
-        lines.append("      - DIRECT")
-        lines.append("      - REJECT")
+        proxies = group.get("proxies") or []
+        use = group.get("use") or []
+        if proxies:
+            lines.append("    proxies:")
+            for member in proxies:
+                lines.append(f"      - {dq(str(member))}")
+        if use:
+            lines.append("    use:")
+            for member in use:
+                lines.append(f"      - {dq(str(member))}")
+        if not proxies and not use:
+            fail(f"proxy group {group['name']} has no proxies or use")
     lines.append("")
     lines.append("# Optional Stash DNS add-on. Not required by the shared rules.")
     lines.append("# Merge these domains into the private dns.fake-ip-filter list.")
@@ -860,9 +874,7 @@ def validate(
         fail("shared example lost http interval")
     if "format: mrs" in text:
         fail("shared example must not require MRS")
-    members = [line for line in extract_proxy_members(text).splitlines() if line]
-    if not members or any(member not in {"DIRECT", "REJECT"} for member in members):
-        fail("shared example has a proxy member other than DIRECT or REJECT")
+    assert_proxy_group_members(catalog, text)
     if re.search(r"(?i)^\s*server\s*:", text, re.M):
         fail("shared example contains a server field")
     rules = example_rule_lines(catalog, personal, upstream)
@@ -1016,19 +1028,106 @@ def validate(
         fail("not every upstream snapshot is marked wired")
 
 
-def extract_proxy_members(text: str) -> str:
-    parts: list[str] = []
-    capture = False
-    for line in text.splitlines():
-        if line.strip() == "proxies:":
-            capture = True
+PROXY_PROVIDER_NAME = "自建 VPS 节点"
+STANDARD_PROXIES = ["DIRECT", "节点选择", "最低延迟"]
+FALLBACK_PROXIES = ["DIRECT", "节点选择", "最低延迟", "REJECT"]
+PROXY_GROUP_NAMES = [
+    "节点选择",
+    "最低延迟",
+    "Speedtest",
+    "Apple Services",
+    "Grok Bot",
+    "OpenAI",
+    "Google",
+    "Netflix",
+    "Disney+",
+    "F1 TV",
+    "YouTube",
+    "PT Sites",
+    "Spotify",
+    "Telegram",
+    "PlayStation",
+    "全球加速",
+    "黑白名单",
+]
+PROVIDER_ONLY_GROUPS = {"节点选择", "最低延迟"}
+ALLOWED_PROXY_MEMBERS = {"DIRECT", "REJECT", "节点选择", "最低延迟"}
+
+
+def assert_proxy_group_members(catalog: dict, text: str) -> None:
+    provider = str(catalog.get("proxy_provider") or "")
+    if provider != PROXY_PROVIDER_NAME:
+        fail(f"proxy_provider must be exactly {PROXY_PROVIDER_NAME}")
+    groups = catalog["proxy_groups"]
+    names = [str(group["name"]) for group in groups]
+    if names != PROXY_GROUP_NAMES:
+        fail(f"proxy group names changed: {names}")
+    for group in groups:
+        name = str(group["name"])
+        if "icon" not in group:
+            fail(f"{name} lost its icon")
+        use = [str(item) for item in (group.get("use") or [])]
+        if use != [provider]:
+            fail(f"{name} must use only {provider}")
+        if provider in (group.get("proxies") or []):
+            fail(f"{name} lists the provider as a proxy instead of using it")
+        listed = [str(item) for item in (group.get("proxies") or [])]
+        if name in PROVIDER_ONLY_GROUPS:
+            if "proxies" in group:
+                fail(f"{name} must use the provider only, with no proxies list")
+            if name == "最低延迟":
+                for field in ("url", "interval", "tolerance"):
+                    if field not in group:
+                        fail(f"最低延迟 lost {field}")
             continue
-        if capture:
-            if line.startswith("      - "):
-                parts.append(line.strip()[2:])
-            else:
-                capture = False
-    return "\n".join(parts)
+        expected = FALLBACK_PROXIES if name == "黑白名单" else STANDARD_PROXIES
+        if listed != expected:
+            fail(f"{name} proxies changed: {listed}")
+        if listed[0] != "DIRECT":
+            fail(f"{name} must keep DIRECT first")
+        if name == "PT Sites" and "REJECT" in listed:
+            fail("PT Sites must not include REJECT")
+        if name != "黑白名单" and "REJECT" in listed:
+            fail(f"{name} must not include REJECT")
+    pt_comment = str(next(group.get("comment") or "" for group in groups if group["name"] == "PT Sites"))
+    if "Intended default is DIRECT" not in pt_comment:
+        fail("PT Sites comment lost the DIRECT default")
+
+    if re.search(r"(?m)^proxy-providers\s*:", text):
+        fail("shared example must not define proxy-providers")
+    for banned in ("type: vmess", "type: vless", "type: trojan", "type: ss", "type: hysteria", "type: tuic"):
+        if banned in text:
+            fail(f"shared example contains a proxy node ({banned})")
+    parsed = yaml.safe_load(text)
+    if not isinstance(parsed, dict):
+        fail("shared example is not a mapping")
+    if "proxy-providers" in parsed:
+        fail("shared example must not define proxy-providers")
+    rendered = parsed.get("proxy-groups")
+    if not isinstance(rendered, list) or [item.get("name") for item in rendered] != names:
+        fail("shared example proxy-groups do not match the catalog")
+    for group, item in zip(groups, rendered):
+        name = str(group["name"])
+        if item.get("type") != group["type"] or item.get("icon") != group.get("icon"):
+            fail(f"{name} type or icon drifted")
+        for field in ("url", "interval", "tolerance"):
+            if field in group and item.get(field) != group[field]:
+                fail(f"{name} lost {field}")
+            if field not in group and field in item:
+                fail(f"{name} gained unexpected {field}")
+        if name in PROVIDER_ONLY_GROUPS:
+            if "proxies" in item:
+                fail(f"{name} rendered a proxies list")
+        elif item.get("proxies") != [str(member) for member in group["proxies"]]:
+            fail(f"{name} rendered proxies drifted")
+        if item.get("use") != [provider]:
+            fail(f"{name} rendered use drifted")
+        for member in item.get("proxies") or []:
+            if member not in ALLOWED_PROXY_MEMBERS:
+                fail(f"unexpected proxy member {member}")
+        for member in item.get("use") or []:
+            if member != provider:
+                fail(f"unexpected provider reference {member}")
 
 
 def render_inventory(catalog: dict, rows: list[dict]) -> str:
@@ -1151,7 +1250,9 @@ Apple Support 101555 is handled the same way. `dist/rules/apple.yaml` leaves out
 
 ## Not in this repository
 
-Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.
+Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolver IPs, and proxy-provider definitions.
+
+`examples/clash.snippet.yaml` is still not a complete private config. Its proxy groups reference a remote proxy provider by the name `自建 VPS 节点` only. `节点选择` and `最低延迟` use that provider and do not list DIRECT, REJECT, or individual node names. Other select groups list DIRECT, `节点选择`, and `最低延迟` (DIRECT first) and use the same provider. `黑白名单` also lists REJECT. `PT Sites` does not. Nodes, the provider definition, and credentials stay out of this repository.
 """
 
 

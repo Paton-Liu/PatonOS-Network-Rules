@@ -64,4 +64,6 @@ Apple Support 101555 is handled the same way. `dist/rules/apple.yaml` leaves out
 
 ## Not in this repository
 
-Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, and private DNS resolver IPs.
+Quantumult X output, the old ConnersHua/RuleGo Apple list, the short Netflix / China / Global twins, proxy node names, node addresses, UUIDs, passwords, keys, subscription tokens, MitM certificates, Stash Override files, Tailscale node details, private DNS resolver IPs, and proxy-provider definitions.
+
+`examples/clash.snippet.yaml` is still not a complete private config. Its proxy groups reference a remote proxy provider by the name `自建 VPS 节点` only. `节点选择` and `最低延迟` use that provider and do not list DIRECT, REJECT, or individual node names. Other select groups list DIRECT, `节点选择`, and `最低延迟` (DIRECT first) and use the same provider. `黑白名单` also lists REJECT. `PT Sites` does not. Nodes, the provider definition, and credentials stay out of this repository.
