@@ -1176,26 +1176,26 @@
     {
       "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 12302,
+      "bytes": 12212,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 299,
+      "header_total": 297,
       "header_total_matches_payload": true,
       "id": "youtube",
       "intended_client": "Stash and FlClash",
       "license": "MIT AND CC0-1.0",
       "no_resolve": false,
       "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.",
-      "payload_count": 299,
+      "payload_count": 297,
       "payload_kinds": {
         "DOMAIN": 1,
         "DOMAIN-SUFFIX": 177,
         "IP-CIDR": 75,
-        "IP-CIDR6": 46
+        "IP-CIDR6": 44
       },
       "policy": "YouTube",
       "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
@@ -1203,7 +1203,7 @@
       "published_path": "dist/rules/youtube.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.yaml",
       "role": "upstream-snapshot",
-      "sha256": "ccc477205299f8d74933e62f121beb3210635efe84bec170eada49042144b824",
+      "sha256": "6b5eccb81b28aa4a2b0162c54361ed6a306d5191a5f2e43483ef1fb427cc1926",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-02 02:29:49",
@@ -1214,7 +1214,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 9420,
+      "bytes": 9342,
       "clients": [
         "stash",
         "flclash"
@@ -1225,18 +1225,18 @@
       "id": "youtube",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT AND CC0-1.0",
-      "payload_count": 299,
+      "payload_count": 297,
       "payload_kinds": {
         "DOMAIN": 1,
         "DOMAIN-SUFFIX": 177,
         "IP-CIDR": 75,
-        "IP-CIDR6": 46
+        "IP-CIDR6": 44
       },
       "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "published_path": "dist/rules/youtube.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.txt",
       "role": "classical-text",
-      "sha256": "b6a449c18aa3e347299c3d1382fc7c5bc866b14eb07c219ea7d4f3d29f37135d",
+      "sha256": "2096fa82346af65d689fd363f894f4bd6a0b84ebbf473b803ac996565317a01b",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-02 02:29:49",
