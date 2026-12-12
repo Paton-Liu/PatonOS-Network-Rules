@@ -6,7 +6,7 @@
 # UPDATED: 2026-12-03 06:51:55
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
 # NOTE: Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
-# TOTAL: 949
+# TOTAL: 956
 payload:
   - "DOMAIN-SUFFIX,android"
   - "DOMAIN-SUFFIX,android.com"
@@ -134,8 +134,11 @@ payload:
   - "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com"
   - "DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com"
   - "DOMAIN,ai.google.dev"
+  - "DOMAIN,alkalicore-pa.clients.google.com"
   - "DOMAIN,alkalicore-pa.clients6.google.com"
+  - "DOMAIN,alkalimakersuite-pa.clients.google.com"
   - "DOMAIN,alkalimakersuite-pa.clients6.google.com"
+  - "DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com"
   - "DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com"
   - "DOMAIN-SUFFIX,generativeai.google"
   - "DOMAIN-SUFFIX,makersuite.google.com"
@@ -167,13 +170,17 @@ payload:
   - "DOMAIN-SUFFIX,flow.google"
   - "DOMAIN-SUFFIX,flow.google.com"
   - "DOMAIN-SUFFIX,aisandbox-pa.googleapis.com"
+  - "DOMAIN,aicode.clients.google.com"
+  - "DOMAIN,aicode.clients6.google.com"
   - "DOMAIN-SUFFIX,aicode.googleapis.com"
   - "DOMAIN-SUFFIX,aida.googleapis.com"
   - "DOMAIN-SUFFIX,opal.google"
   - "DOMAIN-SUFFIX,opal.google.com"
   - "DOMAIN,antigravity-pa.googleapis.com"
   - "DOMAIN,antigravity.googleapis.com"
+  - "DOMAIN,antigravity.static.usercontent.goog"
   - "DOMAIN-SUFFIX,antigravity.google"
+  - "DOMAIN-SUFFIX,antigravity.google.com"
   - "DOMAIN-SUFFIX,antigravity-unleash.goog"
   - "DOMAIN-SUFFIX,stitch.withgoogle.com"
   - "DOMAIN-SUFFIX,gemma.ai"

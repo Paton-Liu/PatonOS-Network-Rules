@@ -778,24 +778,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 2951,
+      "bytes": 3283,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 50,
+      "header_total": 57,
       "header_total_matches_payload": true,
       "id": "bardai",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "v2fly google-gemini includes google-deepmind. The Workspace firewall page mixes shared Google hosts and is not used.",
-      "payload_count": 50,
+      "payload_count": 57,
       "payload_kinds": {
-        "DOMAIN": 16,
-        "DOMAIN-SUFFIX": 34
+        "DOMAIN": 22,
+        "DOMAIN-SUFFIX": 35
       },
       "policy": "OpenAI",
       "project": "v2fly/domain-list-community",
@@ -803,10 +803,10 @@
       "published_path": "dist/rules/bardai.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.yaml",
       "role": "upstream-snapshot",
-      "sha256": "ea34a8f934497e2f65b2821b17bb1e8602d99b3fb895dc080155dcc2f617e012",
+      "sha256": "5c74c45eb7380efbd136347e1d18c28fc73f3decfb486700d924a99d93895fdc",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-11-23 14:41:52",
+      "updated": "2026-12-12 03:29:29",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "bardai",
@@ -814,7 +814,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 1940,
+      "bytes": 2230,
       "clients": [
         "stash",
         "flclash"
@@ -825,19 +825,19 @@
       "id": "bardai",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 50,
+      "payload_count": 57,
       "payload_kinds": {
-        "DOMAIN": 16,
-        "DOMAIN-SUFFIX": 34
+        "DOMAIN": 22,
+        "DOMAIN-SUFFIX": 35
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/bardai.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.txt",
       "role": "classical-text",
-      "sha256": "6fa12346c6786ddcd67be88f6269a5d5ed0c65b1a970ab9753e1eb660db3cff3",
+      "sha256": "2720d30ff867099a3ea9c1b90c694a6d126e9bcfaf4a135b0e894b8808468854",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-11-23 14:41:52",
+      "updated": "2026-12-12 03:29:29",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini"
     },
     {
@@ -908,25 +908,25 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 33769,
+      "bytes": 34101,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 949,
+      "header_total": 956,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 949,
+      "payload_count": 956,
       "payload_kinds": {
-        "DOMAIN": 238,
+        "DOMAIN": 244,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 708
+        "DOMAIN-SUFFIX": 709
       },
       "policy": "Google",
       "project": "v2fly/domain-list-community",
@@ -934,7 +934,7 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "69bbdeff4b5318f7e65a690976f9087030a412f5d118a83b8548fc59d21f7101",
+      "sha256": "caa31aaaba071c2aa58cce1c40587581d536f3db021c6bb7360edc7f4577a367",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-03 06:51:55",
@@ -945,7 +945,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27191,
+      "bytes": 27481,
       "clients": [
         "stash",
         "flclash"
@@ -956,17 +956,17 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 949,
+      "payload_count": 956,
       "payload_kinds": {
-        "DOMAIN": 238,
+        "DOMAIN": 244,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 708
+        "DOMAIN-SUFFIX": 709
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "a4d951f34c9ca5c7719db7d6be6322378a1c5663f03433cf3da3006261b910ed",
+      "sha256": "b363baf40df838d4287394a772324b3c8088700f775c95afb5cdbb603c835b9e",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-03 06:51:55",
@@ -1245,7 +1245,7 @@
     {
       "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 5615,
+      "bytes": 5627,
       "clients": [
         "stash",
         "flclash"
@@ -1258,7 +1258,7 @@
       "intended_client": "Stash and FlClash",
       "license": "MIT AND CC0-1.0",
       "no_resolve": false,
-      "note": "Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Included files: netflix. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of Netflix AS2906, 40027, 55095 from ipverse/as-ip-blocks (CC0-1.0), file date 2026-11-11 02:26:07.",
+      "note": "Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Included files: netflix. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of netflix AS2906, 40027, 55095 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-11 02:30:47.",
       "payload_count": 107,
       "payload_kinds": {
         "DOMAIN-KEYWORD": 4,
@@ -1272,10 +1272,10 @@
       "published_path": "dist/rules/netflix.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/netflix.yaml",
       "role": "upstream-snapshot",
-      "sha256": "440c75540d0dee1fc4343402577c32983c5957006c7abcc4ca9b54a2fe300048",
+      "sha256": "27955228c918e607511ca17e5e9501c54830ebf0590925daa599c0618fe15b20",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-11-11 02:26:07",
+      "updated": "2026-12-11 02:30:47",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "netflix",
@@ -1305,10 +1305,10 @@
       "published_path": "dist/rules/netflix.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/netflix.txt",
       "role": "classical-text",
-      "sha256": "3ff7091fc25a75e48b4f98ae877a541337ee8ca7b92aae8203c3876079a73b1a",
+      "sha256": "9bd046d1e75d769efdc9c3ed31670897cd71fce37517a102cc792170c3926545",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-11-11 02:26:07",
+      "updated": "2026-12-11 02:30:47",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/netflix"
     },
     {
