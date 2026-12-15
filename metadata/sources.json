@@ -778,24 +778,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 3283,
+      "bytes": 3308,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 57,
+      "header_total": 58,
       "header_total_matches_payload": true,
       "id": "bardai",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "v2fly google-gemini includes google-deepmind. The Workspace firewall page mixes shared Google hosts and is not used.",
-      "payload_count": 57,
+      "payload_count": 58,
       "payload_kinds": {
         "DOMAIN": 22,
-        "DOMAIN-SUFFIX": 35
+        "DOMAIN-SUFFIX": 36
       },
       "policy": "OpenAI",
       "project": "v2fly/domain-list-community",
@@ -803,10 +803,10 @@
       "published_path": "dist/rules/bardai.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.yaml",
       "role": "upstream-snapshot",
-      "sha256": "5c74c45eb7380efbd136347e1d18c28fc73f3decfb486700d924a99d93895fdc",
+      "sha256": "e4138568314c122682095b664bb61614f5c1181b12d403a1c8576024887d77fd",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-12 03:29:29",
+      "updated": "2026-12-14 11:34:15",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "bardai",
@@ -814,7 +814,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 2230,
+      "bytes": 2249,
       "clients": [
         "stash",
         "flclash"
@@ -825,19 +825,19 @@
       "id": "bardai",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 57,
+      "payload_count": 58,
       "payload_kinds": {
         "DOMAIN": 22,
-        "DOMAIN-SUFFIX": 35
+        "DOMAIN-SUFFIX": 36
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/bardai.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.txt",
       "role": "classical-text",
-      "sha256": "2720d30ff867099a3ea9c1b90c694a6d126e9bcfaf4a135b0e894b8808468854",
+      "sha256": "30903d2a605f620ab50b9e2202bca3076d9d305c43b58c6804d0ffefa05f819b",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-12 03:29:29",
+      "updated": "2026-12-14 11:34:15",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini"
     },
     {
@@ -908,25 +908,25 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 34101,
+      "bytes": 34164,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 956,
+      "header_total": 958,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 956,
+      "payload_count": 958,
       "payload_kinds": {
         "DOMAIN": 244,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 709
+        "DOMAIN-SUFFIX": 711
       },
       "policy": "Google",
       "project": "v2fly/domain-list-community",
@@ -934,10 +934,10 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "caa31aaaba071c2aa58cce1c40587581d536f3db021c6bb7360edc7f4577a367",
+      "sha256": "61645362c20d2ddfa3642cbfe1827029d9ba6d225a03ead7692c940f0f8b55f6",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-03 06:51:55",
+      "updated": "2026-12-15 00:45:12",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "google",
@@ -945,7 +945,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27481,
+      "bytes": 27532,
       "clients": [
         "stash",
         "flclash"
@@ -956,20 +956,20 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 956,
+      "payload_count": 958,
       "payload_kinds": {
         "DOMAIN": 244,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 709
+        "DOMAIN-SUFFIX": 711
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "b363baf40df838d4287394a772324b3c8088700f775c95afb5cdbb603c835b9e",
+      "sha256": "93134ca8e887f194ca8af751b68dcbb0fde5119a91182c12444bb5db94f228d1",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-03 06:51:55",
+      "updated": "2026-12-15 00:45:12",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google"
     },
     {
@@ -1176,26 +1176,26 @@
     {
       "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 12212,
+      "bytes": 12344,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 297,
+      "header_total": 300,
       "header_total_matches_payload": true,
       "id": "youtube",
       "intended_client": "Stash and FlClash",
       "license": "MIT AND CC0-1.0",
       "no_resolve": false,
       "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.",
-      "payload_count": 297,
+      "payload_count": 300,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 177,
+        "DOMAIN-SUFFIX": 178,
         "IP-CIDR": 75,
-        "IP-CIDR6": 44
+        "IP-CIDR6": 46
       },
       "policy": "YouTube",
       "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
@@ -1203,10 +1203,10 @@
       "published_path": "dist/rules/youtube.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.yaml",
       "role": "upstream-snapshot",
-      "sha256": "6b5eccb81b28aa4a2b0162c54361ed6a306d5191a5f2e43483ef1fb427cc1926",
+      "sha256": "4683c22c65c7dd793ed625978a0615374dd0fee75c23f06ad1f7c89ab91f13c0",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-02 02:29:49",
+      "updated": "2026-12-15 00:45:12",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "youtube",
@@ -1214,7 +1214,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 9342,
+      "bytes": 9456,
       "clients": [
         "stash",
         "flclash"
@@ -1225,21 +1225,21 @@
       "id": "youtube",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT AND CC0-1.0",
-      "payload_count": 297,
+      "payload_count": 300,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 177,
+        "DOMAIN-SUFFIX": 178,
         "IP-CIDR": 75,
-        "IP-CIDR6": 44
+        "IP-CIDR6": 46
       },
       "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "published_path": "dist/rules/youtube.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.txt",
       "role": "classical-text",
-      "sha256": "2096fa82346af65d689fd363f894f4bd6a0b84ebbf473b803ac996565317a01b",
+      "sha256": "314a168dc55f8b8235be1b9da1cf539b5d05a6e48ae20aa1963944dddce30837",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-02 02:29:49",
+      "updated": "2026-12-15 00:45:12",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/youtube"
     },
     {

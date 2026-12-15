@@ -35,20 +35,20 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/mrs/personal/lan_no_resolve.mrs` | mrs | ipcidr | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/openai.yaml` | yaml | classical | Stash and FlClash | yes | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
 | `dist/rules/openai.txt` | text | classical | Stash and FlClash text alternate | no | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
-| `dist/rules/bardai.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-12 03:29:29 | no |
-| `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-12 03:29:29 | no |
+| `dist/rules/bardai.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-14 11:34:15 | no |
+| `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-14 11:34:15 | no |
 | `dist/rules/claude.yaml` | yaml | classical | Stash and FlClash | yes | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
 | `dist/rules/claude.txt` | text | classical | Stash and FlClash text alternate | no | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
-| `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-03 06:51:55 | no |
-| `dist/rules/google.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-03 06:51:55 | no |
+| `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-15 00:45:12 | no |
+| `dist/rules/google.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-15 00:45:12 | no |
 | `dist/rules/telegram.yaml` | yaml | classical | Stash and FlClash | yes | https://core.telegram.org/resources/cidr.txt | 2026-06-02 13:47:48 | yes — 2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
 | `dist/rules/telegram.txt` | text | classical | Stash and FlClash text alternate | no | https://core.telegram.org/resources/cidr.txt | 2026-06-02 13:47:48 | yes — 2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is |
 | `dist/rules/apple.yaml` | yaml | classical | Stash and FlClash | yes | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
 | `dist/rules/apple.txt` | text | classical | Stash and FlClash text alternate | no | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
 | `dist/rules/spotify.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
 | `dist/rules/spotify.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
-| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-02 02:29:49 | no |
-| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-02 02:29:49 | no |
+| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-15 00:45:12 | no |
+| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-15 00:45:12 | no |
 | `dist/rules/netflix.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-12-11 02:30:47 | no |
 | `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-12-11 02:30:47 | no |
 | `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |

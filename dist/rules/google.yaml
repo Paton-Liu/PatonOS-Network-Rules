@@ -3,10 +3,10 @@
 # AUTHOR: v2fly/domain-list-community
 # SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/google
 # LICENSE: MIT
-# UPDATED: 2026-12-03 06:51:55
+# UPDATED: 2026-12-15 00:45:12
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
 # NOTE: Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
-# TOTAL: 956
+# TOTAL: 958
 payload:
   - "DOMAIN-SUFFIX,android"
   - "DOMAIN-SUFFIX,android.com"
@@ -184,6 +184,7 @@ payload:
   - "DOMAIN-SUFFIX,antigravity-unleash.goog"
   - "DOMAIN-SUFFIX,stitch.withgoogle.com"
   - "DOMAIN-SUFFIX,gemma.ai"
+  - "DOMAIN-SUFFIX,g.ai"
   - "DOMAIN-SUFFIX,googleplay.com"
   - "DOMAIN-SUFFIX,play-fe.googleapis.com"
   - "DOMAIN-SUFFIX,play-games.googleusercontent.com"
@@ -829,6 +830,7 @@ payload:
   - "DOMAIN-SUFFIX,doubleclick.cn"
   - "DOMAIN-SUFFIX,doubleclick.com"
   - "DOMAIN-SUFFIX,doubleclick.net"
+  - "DOMAIN-SUFFIX,doubleclick.ne.jp"
   - "DOMAIN-SUFFIX,fcmatch.google.com"
   - "DOMAIN-SUFFIX,google-analytics-cn.com"
   - "DOMAIN-SUFFIX,google-analytics.com"
