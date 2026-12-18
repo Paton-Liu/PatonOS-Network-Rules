@@ -1341,11 +1341,20 @@ def materialize_upstream(item: dict, reuse_existing: bool) -> bytes:
     rules, meta = acquire.build_rules(item)
     if not rules:
         fail(f"{item['id']} produced no rules")
-    existing = ROOT / "dist" / "rules" / item["file"]
-    if reuse_existing and existing.exists():
-        previous = payload_items(existing.read_text(encoding="utf-8"))
-        if previous == rules:
-            return existing.read_bytes()
+    relative = f"dist/rules/{item['file']}"
+    existing = ROOT / relative
+    prior = existing.read_bytes() if reuse_existing and existing.exists() else None
+    prior_text = prior.decode("utf-8") if prior is not None else ""
+    previous = payload_items(prior_text) if prior is not None else []
+    if meta.get("history_errors"):
+        detail = "; ".join(meta["history_errors"])
+        if prior is None or not previous or parse_date(header_value(prior_text, "UPDATED")) is None:
+            fail(f"{item['id']}: no dated committed snapshot to retain ({detail})")
+        outcome = "payload unchanged" if previous == rules else "changed payload withheld"
+        warn(f"{item['id']}: {outcome}; committed snapshot kept ({detail}).", file=relative)
+        return prior
+    if prior is not None and previous == rules:
+        return prior
     notes = [str(item.get("note") or "").strip(), str(meta.get("note") or "").strip()]
     note = " ".join(part for part in notes if part)
     comments = [
@@ -1375,7 +1384,10 @@ def warn_on_upstream_drift(catalog: dict, blobs: dict[str, bytes]) -> None:
                         file=f"dist/rules/{item['file']}",
                     )
                 continue
-            rules, _meta = acquire.build_rules(item)
+            rules, meta = acquire.build_rules(item)
+            if meta.get("history_errors"):
+                detail = "; ".join(meta["history_errors"])
+                warn(f"{item['id']}: could not verify upstream date ({detail}).", file=f"dist/rules/{item['file']}")
             current = payload_items(blobs[item["id"]].decode("utf-8", errors="replace"))
             if rules != current:
                 warn(

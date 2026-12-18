@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime
 
@@ -101,6 +102,10 @@ def download_text(url: str) -> str:
     return download(url).decode("utf-8", errors="replace")
 
 
+class CommitHistoryUnavailable(RuntimeError):
+    """GitHub returned a server error after retrying a commit date lookup."""
+
+
 def github_commit_time(repo: str, path: str) -> str:
     url = f"https://api.github.com/repos/{repo}/commits?path={path}&sha=master&per_page=1"
     last: Exception | None = None
@@ -119,7 +124,10 @@ def github_commit_time(repo: str, path: str) -> str:
         except Exception as exc:  # noqa: BLE001
             last = exc
             time.sleep(2**attempt)
-    raise RuntimeError(f"commit lookup failed for {path}: {last}")
+    message = f"commit lookup failed for {repo}/{path}: {last}"
+    if isinstance(last, urllib.error.HTTPError) and 500 <= last.code < 600:
+        raise CommitHistoryUnavailable(message) from last
+    raise RuntimeError(message) from last
 
 
 def _split_v2fly(line: str) -> tuple[str, str, list[str]] | None:
@@ -395,14 +403,16 @@ def telegram_rules() -> tuple[list[str], str, str]:
     return rules, commit, note
 
 
-def ipverse_prefix_rules(asns: list[int], label: str) -> tuple[list[str], str]:
+def ipverse_prefix_rules(
+    asns: list[int], label: str
+) -> tuple[list[str], str | None, list[str]]:
     """Aggregated prefixes from ipverse/as-ip-blocks (CC0-1.0).
 
     The label must appear in the file header so a wrong ASN is not accepted.
-    The returned date is the newest ipv4 file commit among those ASNs.
+    The newest IPv4 commit date is usable only if every date was verified.
+    Server errors on the history endpoint are separate from payload errors.
     """
     rules: list[str] = []
-    dates: list[str] = []
     for asn in asns:
         header = ""
         for family, kind in (("ipv4-aggregated.txt", "IP-CIDR"), ("ipv6-aggregated.txt", "IP-CIDR6")):
@@ -412,7 +422,6 @@ def ipverse_prefix_rules(asns: list[int], label: str) -> tuple[list[str], str]:
                 header = "\n".join(line for line in text.splitlines() if line.startswith("#"))
                 if label.lower() not in header.lower():
                     raise RuntimeError(f"AS{asn} ipverse file is not labeled {label}: {header!r}")
-                dates.append(github_commit_time("ipverse/as-ip-blocks", f"as/{asn}/ipv4-aggregated.txt"))
             for line in text.splitlines():
                 cidr = line.strip()
                 if not cidr or cidr.startswith("#"):
@@ -424,7 +433,14 @@ def ipverse_prefix_rules(asns: list[int], label: str) -> tuple[list[str], str]:
                     rules.append(rule)
     if len(rules) < 10:
         raise RuntimeError(f"{label} IP set looks too small")
-    return rules, max(dates)
+    dates: list[str] = []
+    history_errors: list[str] = []
+    for asn in asns:
+        try:
+            dates.append(github_commit_time("ipverse/as-ip-blocks", f"as/{asn}/ipv4-aggregated.txt"))
+        except CommitHistoryUnavailable as exc:
+            history_errors.append(str(exc))
+    return rules, None if history_errors else max(dates), history_errors
 
 
 def gemini_rules() -> tuple[list[str], str]:
@@ -557,24 +573,27 @@ def _build_rules_unfiltered(item: dict) -> tuple[list[str] | None, dict]:
         updated = github_commit_time(V2FLY_REPO, f"data/{item['v2fly_category']}")
         note = "Included files: " + ", ".join(files) + ". Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD."
         asns = item.get("ipverse_asns") or []
+        history_errors: list[str] = []
         if asns:
-            ip_rules, ip_updated = ipverse_prefix_rules(
+            ip_rules, ip_updated, history_errors = ipverse_prefix_rules(
                 [int(asn) for asn in asns],
                 str(item.get("ipverse_label") or "netflix"),
             )
             for rule in ip_rules:
                 if rule not in rules:
                     rules.append(rule)
-            if ip_updated > updated:
+            if ip_updated is not None and ip_updated > updated:
                 updated = ip_updated
             label = str(item.get("ipverse_label") or "netflix")
             note += (
                 f" IP prefixes are the aggregated announcements of {label} AS"
                 + ", ".join(str(asn) for asn in asns)
-                + f" from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date {ip_updated}."
+                + " from ipverse/as-ip-blocks (CC0-1.0)"
+                + (f", newest ipv4 file date {ip_updated}." if ip_updated is not None else ".")
             )
         return rules, {
-            "updated": updated,
+            "updated": updated if not history_errors else None,
+            "history_errors": history_errors,
             "note": note,
             "author": "v2fly/domain-list-community" + ("; ipverse/as-ip-blocks" if asns else ""),
         }
