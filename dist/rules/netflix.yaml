@@ -3,10 +3,10 @@
 # AUTHOR: v2fly/domain-list-community; ipverse/as-ip-blocks
 # SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/netflix
 # LICENSE: MIT AND CC0-1.0
-# UPDATED: 2026-12-11 02:30:47
+# UPDATED: 2026-12-24 02:31:20
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
-# NOTE: Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Included files: netflix. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of netflix AS2906, 40027, 55095 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-11 02:30:47.
-# TOTAL: 107
+# NOTE: Domains from current v2fly netflix. IPs are aggregated BGP prefixes for Netflix AS2906, AS40027, and AS55095. Included files: netflix. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of netflix AS2906, 40027, 55095 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-24 02:31:20.
+# TOTAL: 105
 payload:
   - "DOMAIN-SUFFIX,fast.com"
   - "DOMAIN-SUFFIX,netflix.ca"
@@ -61,12 +61,10 @@ payload:
   - "IP-CIDR6,2a03:5640:8000::/33,no-resolve"
   - "IP-CIDR,45.57.8.0/23,no-resolve"
   - "IP-CIDR,45.57.40.0/23,no-resolve"
-  - "IP-CIDR,45.57.44.0/24,no-resolve"
   - "IP-CIDR,45.57.86.0/23,no-resolve"
   - "IP-CIDR,45.57.90.0/23,no-resolve"
   - "IP-CIDR6,2a00:86c0:2008::/47,no-resolve"
   - "IP-CIDR6,2a00:86c0:2040::/46,no-resolve"
-  - "IP-CIDR6,2a00:86c0:2044::/48,no-resolve"
   - "IP-CIDR6,2a00:86c0:2052::/47,no-resolve"
   - "IP-CIDR6,2a00:86c0:2086::/47,no-resolve"
   - "IP-CIDR6,2a00:86c0:2090::/47,no-resolve"
