@@ -778,24 +778,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 3405,
+      "bytes": 3478,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 61,
+      "header_total": 63,
       "header_total_matches_payload": true,
       "id": "bardai",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "v2fly google-gemini includes google-deepmind. The Workspace firewall page mixes shared Google hosts and is not used.",
-      "payload_count": 61,
+      "payload_count": 63,
       "payload_kinds": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "policy": "OpenAI",
       "project": "v2fly/domain-list-community",
@@ -803,10 +803,10 @@
       "published_path": "dist/rules/bardai.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.yaml",
       "role": "upstream-snapshot",
-      "sha256": "d7493a2ca25235e32f1884099030607a7ee825920ddd73a7fd11b07db6cf558c",
+      "sha256": "4fb833597f079999e57eda8cdcd0ec49178ee016f8a03a5fa1bb19b620710170",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-24 14:36:29",
+      "updated": "2026-12-28 06:18:49",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "bardai",
@@ -814,7 +814,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 2328,
+      "bytes": 2389,
       "clients": [
         "stash",
         "flclash"
@@ -825,19 +825,19 @@
       "id": "bardai",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 61,
+      "payload_count": 63,
       "payload_kinds": {
-        "DOMAIN": 31,
-        "DOMAIN-SUFFIX": 30
+        "DOMAIN": 32,
+        "DOMAIN-SUFFIX": 31
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/bardai.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.txt",
       "role": "classical-text",
-      "sha256": "a71475b3dc959ea9e8962febdf56e2b37ae590990e39d5441c00a2ef339850a1",
+      "sha256": "14dcf3b36a7b603ce65123c201cde5ef9c10f44a6cc590c83074b04ea9359924",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-24 14:36:29",
+      "updated": "2026-12-28 06:18:49",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini"
     },
     {
@@ -908,25 +908,25 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 34261,
+      "bytes": 34334,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 961,
+      "header_total": 963,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 961,
+      "payload_count": 963,
       "payload_kinds": {
-        "DOMAIN": 253,
+        "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 705
+        "DOMAIN-SUFFIX": 706
       },
       "policy": "Google",
       "project": "v2fly/domain-list-community",
@@ -934,7 +934,7 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "c6dd26fab85c08c087b2dcf45377a479fde2488636b17a3da3d47ed9aabc5d6c",
+      "sha256": "7dfff816856eafcb02485d26ddb43c6a5341165f58f57f1b1faba9d1bb8cc973",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-15 00:45:12",
@@ -945,7 +945,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27611,
+      "bytes": 27672,
       "clients": [
         "stash",
         "flclash"
@@ -956,17 +956,17 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 961,
+      "payload_count": 963,
       "payload_kinds": {
-        "DOMAIN": 253,
+        "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 705
+        "DOMAIN-SUFFIX": 706
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "d784942b325b8a0d6d68a5b5b837e4f3e9abd5372b84e729542a658f485b50d4",
+      "sha256": "a095200443dff2867512b1d15bbebbb211209f1811122d06e0b91eebd739a2d1",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-15 00:45:12",
@@ -975,23 +975,23 @@
     {
       "author": "Telegram; v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 2161,
+      "bytes": 2190,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 35,
+      "header_total": 36,
       "header_total_matches_payload": true,
       "id": "telegram",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
-      "note": "Domains from v2fly data/telegram (2026-06-02 13:47:48). IP prefixes from https://core.telegram.org/resources/cidr.txt Last-Modified Fri, 01 Oct 2021 16:51:55 GMT.",
-      "payload_count": 35,
+      "note": "Domains from v2fly data/telegram (2026-12-28 12:38:53). IP prefixes from https://core.telegram.org/resources/cidr.txt Last-Modified Fri, 01 Oct 2021 16:51:55 GMT.",
+      "payload_count": 36,
       "payload_kinds": {
-        "DOMAIN-SUFFIX": 21,
+        "DOMAIN-SUFFIX": 22,
         "IP-CIDR": 9,
         "IP-CIDR6": 5
       },
@@ -1001,10 +1001,10 @@
       "published_path": "dist/rules/telegram.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/telegram.yaml",
       "role": "upstream-snapshot",
-      "sha256": "69d8bc25546c022809919c18f78f784b233f9d4c108f461068a4c2a78368c4f5",
-      "stale": true,
-      "stale_reason": "2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2026-06-02 13:47:48",
+      "sha256": "fa34662d50de38148a96ad1e65e40e005d74e6be873d7bb5761e5611f0b3eba8",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-12-28 12:38:53",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "telegram",
@@ -1012,7 +1012,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 1219,
+      "bytes": 1242,
       "clients": [
         "stash",
         "flclash"
@@ -1023,9 +1023,9 @@
       "id": "telegram",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 35,
+      "payload_count": 36,
       "payload_kinds": {
-        "DOMAIN-SUFFIX": 21,
+        "DOMAIN-SUFFIX": 22,
         "IP-CIDR": 9,
         "IP-CIDR6": 5
       },
@@ -1033,10 +1033,10 @@
       "published_path": "dist/rules/telegram.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/telegram.txt",
       "role": "classical-text",
-      "sha256": "f5b7cc44fb4252affe6bf29d200b25fc86a83e565dafbebf4e27c600746b4f63",
-      "stale": true,
-      "stale_reason": "2026-06-02 13:47:48 is before 2026-06-08 (snapshot 2026-12-05 minus 180 days); published as-is",
-      "updated": "2026-06-02 13:47:48",
+      "sha256": "b920c695d267f46af74db383b1ec6c547805e2855d4b1b3d208795e26c274fc4",
+      "stale": false,
+      "stale_reason": "",
+      "updated": "2026-12-28 12:38:53",
       "upstream_url": "https://core.telegram.org/resources/cidr.txt"
     },
     {
@@ -1176,24 +1176,24 @@
     {
       "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 12254,
+      "bytes": 12730,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 298,
+      "header_total": 313,
       "header_total_matches_payload": true,
       "id": "youtube",
       "intended_client": "Stash and FlClash",
       "license": "MIT AND CC0-1.0",
       "no_resolve": false,
       "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.",
-      "payload_count": 298,
+      "payload_count": 313,
       "payload_kinds": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 178,
+        "DOMAIN": 7,
+        "DOMAIN-SUFFIX": 187,
         "IP-CIDR": 75,
         "IP-CIDR6": 44
       },
@@ -1203,10 +1203,10 @@
       "published_path": "dist/rules/youtube.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.yaml",
       "role": "upstream-snapshot",
-      "sha256": "280e0d764c66e534498b7eb42b56dc97761b552eb6964ae87fe3225ba8364cfc",
+      "sha256": "ad1b4e5b4b31e4c0d4bb1bc0748963145a94fed5317752796c64e5cd710d35ff",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-15 00:45:12",
+      "updated": "2026-12-28 06:16:30",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "youtube",
@@ -1214,7 +1214,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 9378,
+      "bytes": 9764,
       "clients": [
         "stash",
         "flclash"
@@ -1225,10 +1225,10 @@
       "id": "youtube",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT AND CC0-1.0",
-      "payload_count": 298,
+      "payload_count": 313,
       "payload_kinds": {
-        "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 178,
+        "DOMAIN": 7,
+        "DOMAIN-SUFFIX": 187,
         "IP-CIDR": 75,
         "IP-CIDR6": 44
       },
@@ -1236,10 +1236,10 @@
       "published_path": "dist/rules/youtube.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.txt",
       "role": "classical-text",
-      "sha256": "b23c9575b851032c20f9bf9c263e227fa3bb324064534f58d18be9e5c7e090f0",
+      "sha256": "b4974421f1c8dc61c0eace3c707faf61f0f9328193703c8991554c587cbe933b",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-15 00:45:12",
+      "updated": "2026-12-28 06:16:30",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/youtube"
     },
     {
