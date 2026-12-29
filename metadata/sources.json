@@ -778,24 +778,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 3478,
+      "bytes": 3508,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 63,
+      "header_total": 64,
       "header_total_matches_payload": true,
       "id": "bardai",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "v2fly google-gemini includes google-deepmind. The Workspace firewall page mixes shared Google hosts and is not used.",
-      "payload_count": 63,
+      "payload_count": 64,
       "payload_kinds": {
         "DOMAIN": 32,
-        "DOMAIN-SUFFIX": 31
+        "DOMAIN-SUFFIX": 32
       },
       "policy": "OpenAI",
       "project": "v2fly/domain-list-community",
@@ -803,10 +803,10 @@
       "published_path": "dist/rules/bardai.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.yaml",
       "role": "upstream-snapshot",
-      "sha256": "4fb833597f079999e57eda8cdcd0ec49178ee016f8a03a5fa1bb19b620710170",
+      "sha256": "82e09e0b44b79d5ec715204db4d6032cfa08376423f828c9a438978e58dfd40b",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-28 06:18:49",
+      "updated": "2026-12-29 06:22:38",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "bardai",
@@ -814,7 +814,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 2389,
+      "bytes": 2413,
       "clients": [
         "stash",
         "flclash"
@@ -825,19 +825,19 @@
       "id": "bardai",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 63,
+      "payload_count": 64,
       "payload_kinds": {
         "DOMAIN": 32,
-        "DOMAIN-SUFFIX": 31
+        "DOMAIN-SUFFIX": 32
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/bardai.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/bardai.txt",
       "role": "classical-text",
-      "sha256": "14dcf3b36a7b603ce65123c201cde5ef9c10f44a6cc590c83074b04ea9359924",
+      "sha256": "f263bbd221d603f4641fca1e6035aee2c62eff98828ce440295bb363f2c4daef",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-28 06:18:49",
+      "updated": "2026-12-29 06:22:38",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini"
     },
     {
@@ -908,25 +908,25 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 34334,
+      "bytes": 34364,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 963,
+      "header_total": 964,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 963,
+      "payload_count": 964,
       "payload_kinds": {
         "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 706
+        "DOMAIN-SUFFIX": 707
       },
       "policy": "Google",
       "project": "v2fly/domain-list-community",
@@ -934,7 +934,7 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "7dfff816856eafcb02485d26ddb43c6a5341165f58f57f1b1faba9d1bb8cc973",
+      "sha256": "dfab2450a5638254ef68113080b0f2373e1f6b127ac305e96b9102d0595dcc76",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-15 00:45:12",
@@ -945,7 +945,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27672,
+      "bytes": 27696,
       "clients": [
         "stash",
         "flclash"
@@ -956,17 +956,17 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 963,
+      "payload_count": 964,
       "payload_kinds": {
         "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 706
+        "DOMAIN-SUFFIX": 707
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "a095200443dff2867512b1d15bbebbb211209f1811122d06e0b91eebd739a2d1",
+      "sha256": "8d3a07ee5a128efa3e72dad477307459792cebd3d6ccb7e9e8598818e9a5014d",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-15 00:45:12",
@@ -1557,24 +1557,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 25530,
+      "bytes": 25680,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 706,
+      "header_total": 708,
       "header_total_matches_payload": true,
       "id": "wechat",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
-      "note": "v2fly ships WeChat inside the tencent category. This file is that full category. Included files: tencent, qcloud, discuz, dnspod, sogou, tencent-dev, cnb, coding, tencent-games, tencent-tme, kugou, kuwo, ximalaya, yuewen, webnovel",
-      "payload_count": 706,
+      "note": "v2fly ships WeChat inside the tencent category. This file is that full category. Included files: tencent, qcloud, discuz, dnspod, sogou, tencent-dev, cnb, coding, tencent-games, tencent-tme, kugou, kuwo, ximalaya, yuewen, webnovel. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
+      "payload_count": 708,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 705
+        "DOMAIN-SUFFIX": 707
       },
       "policy": "DIRECT",
       "project": "v2fly/domain-list-community",
@@ -1582,7 +1582,7 @@
       "published_path": "dist/rules/wechat.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.yaml",
       "role": "upstream-snapshot",
-      "sha256": "9e2d6b7a99dbbfba592a396eb7c3db20c9d4d6f6952ef67f000f4df4f7c55b89",
+      "sha256": "863800f9e977ecefcd4ce47d8c9f1201ba54bfd66842549d1b7c9ccb27ed806c",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-04 13:22:19",
@@ -1593,7 +1593,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 20474,
+      "bytes": 20539,
       "clients": [
         "stash",
         "flclash"
@@ -1604,16 +1604,16 @@
       "id": "wechat",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 706,
+      "payload_count": 708,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 705
+        "DOMAIN-SUFFIX": 707
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/wechat.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.txt",
       "role": "classical-text",
-      "sha256": "a0b392aae6f9ac44f920018e50d3524de381bc8abfbcc456c6d1cd00900840ae",
+      "sha256": "a0dd40da7d5fe49b5e7a5b80a01a44d9f114f5c62db403e523f9995bc4ad3567",
       "stale": false,
       "stale_reason": "",
       "updated": "2026-12-04 13:22:19",

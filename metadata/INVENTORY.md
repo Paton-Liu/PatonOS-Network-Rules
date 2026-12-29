@@ -35,8 +35,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/mrs/personal/lan_no_resolve.mrs` | mrs | ipcidr | Optional Mihomo add-on; the shared example does not use MRS | no | — | — | no |
 | `dist/rules/openai.yaml` | yaml | classical | Stash and FlClash | yes | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
 | `dist/rules/openai.txt` | text | classical | Stash and FlClash text alternate | no | https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps | 2026-12-05 | no |
-| `dist/rules/bardai.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-28 06:18:49 | no |
-| `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-28 06:18:49 | no |
+| `dist/rules/bardai.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-29 06:22:38 | no |
+| `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-29 06:22:38 | no |
 | `dist/rules/claude.yaml` | yaml | classical | Stash and FlClash | yes | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
 | `dist/rules/claude.txt` | text | classical | Stash and FlClash text alternate | no | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
 | `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-15 00:45:12 | no |

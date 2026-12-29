@@ -30,7 +30,7 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - Converted to Clash classical rules (`domain` / bare host to `DOMAIN-SUFFIX`, `full` to `DOMAIN`, `keyword` to `DOMAIN-KEYWORD`). `regexp` lines are rewritten to `DOMAIN`, `DOMAIN-SUFFIX`, or `DOMAIN-KEYWORD` because Stash may not honor `DOMAIN-REGEX`. Included categories are expanded. The Google list omits the YouTube include so the YouTube provider still matches.
 - Netflix domains come from `data/netflix`. Netflix IP prefixes are not in that file. They are the aggregated announcements of AS2906, AS40027, and AS55095 from [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (CC0-1.0, updated daily). ISP-hosted Open Connect nodes that are not announced by those ASNs are not in this IP set.
 
-- `dist/rules/bardai.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-28 06:18:49
+- `dist/rules/bardai.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-29 06:22:38
 - `dist/rules/claude.yaml` — Anthropic Claude Code docs and v2fly/domain-list-community (MIT), updated 2026-11-07 05:36:11
 - `dist/rules/disney.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 10:01:51
 - `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-15 00:45:12
