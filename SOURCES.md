@@ -33,7 +33,7 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/bardai.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-29 06:22:38
 - `dist/rules/claude.yaml` — Anthropic Claude Code docs and v2fly/domain-list-community (MIT), updated 2026-11-07 05:36:11
 - `dist/rules/disney.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 10:01:51
-- `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-15 00:45:12
+- `dist/rules/google.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-30 13:38:43
 - `dist/rules/netflix.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-12-24 02:31:20
 - `dist/rules/playstation.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-15 07:44:37
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24

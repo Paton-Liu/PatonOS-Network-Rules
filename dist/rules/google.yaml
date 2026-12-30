@@ -3,10 +3,10 @@
 # AUTHOR: v2fly/domain-list-community
 # SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/google
 # LICENSE: MIT
-# UPDATED: 2026-12-15 00:45:12
+# UPDATED: 2026-12-30 13:38:43
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
 # NOTE: Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
-# TOTAL: 964
+# TOTAL: 966
 payload:
   - "DOMAIN-SUFFIX,android"
   - "DOMAIN-SUFFIX,android.com"
@@ -653,6 +653,7 @@ payload:
   - "DOMAIN-SUFFIX,googlefiber.com"
   - "DOMAIN-SUFFIX,googlefiber.net"
   - "DOMAIN-SUFFIX,googlefinland.com"
+  - "DOMAIN-SUFFIX,googlegroups.com"
   - "DOMAIN-SUFFIX,googlemail.com"
   - "DOMAIN-SUFFIX,googlemaps.com"
   - "DOMAIN-SUFFIX,googlepagecreator.com"
@@ -816,6 +817,7 @@ payload:
   - "DOMAIN-SUFFIX,2mdn.net"
   - "DOMAIN-SUFFIX,admob-cn.com"
   - "DOMAIN-SUFFIX,admob.com"
+  - "DOMAIN-SUFFIX,adsbygoogle.com"
   - "DOMAIN-SUFFIX,adsense.com"
   - "DOMAIN-SUFFIX,adsensecustomsearchads.com"
   - "DOMAIN-SUFFIX,adsenseformobileapps.com"

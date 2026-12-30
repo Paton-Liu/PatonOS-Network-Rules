@@ -39,8 +39,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/bardai.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google-gemini | 2026-12-29 06:22:38 | no |
 | `dist/rules/claude.yaml` | yaml | classical | Stash and FlClash | yes | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
 | `dist/rules/claude.txt` | text | classical | Stash and FlClash text alternate | no | https://code.claude.com/docs/en/network-config.md | 2026-11-07 05:36:11 | no |
-| `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-15 00:45:12 | no |
-| `dist/rules/google.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-15 00:45:12 | no |
+| `dist/rules/google.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-30 13:38:43 | no |
+| `dist/rules/google.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/google | 2026-12-30 13:38:43 | no |
 | `dist/rules/telegram.yaml` | yaml | classical | Stash and FlClash | yes | https://core.telegram.org/resources/cidr.txt | 2026-12-28 12:38:53 | no |
 | `dist/rules/telegram.txt` | text | classical | Stash and FlClash text alternate | no | https://core.telegram.org/resources/cidr.txt | 2026-12-28 12:38:53 | no |
 | `dist/rules/apple.yaml` | yaml | classical | Stash and FlClash | yes | https://support.apple.com/en-us/101555 | 2026-08-07 | no |

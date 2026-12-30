@@ -908,25 +908,25 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 34364,
+      "bytes": 34437,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 964,
+      "header_total": 966,
       "header_total_matches_payload": true,
       "id": "google",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "Included files: google, android, blogspot, dart, fastlane, firebase, flutter, golang, google-deepmind, google-play, google-registry, google-scholar, google-trust-services, googlefcm, kaggle, opensourceinsights, polymer, v8. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 964,
+      "payload_count": 966,
       "payload_kinds": {
         "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 707
+        "DOMAIN-SUFFIX": 709
       },
       "policy": "Google",
       "project": "v2fly/domain-list-community",
@@ -934,10 +934,10 @@
       "published_path": "dist/rules/google.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.yaml",
       "role": "upstream-snapshot",
-      "sha256": "dfab2450a5638254ef68113080b0f2373e1f6b127ac305e96b9102d0595dcc76",
+      "sha256": "00fade93157b2b2793b645e22564b113a54e7786ddd12ad2127385633e4b63b2",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-15 00:45:12",
+      "updated": "2026-12-30 13:38:43",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "google",
@@ -945,7 +945,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 27696,
+      "bytes": 27757,
       "clients": [
         "stash",
         "flclash"
@@ -956,20 +956,20 @@
       "id": "google",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 964,
+      "payload_count": 966,
       "payload_kinds": {
         "DOMAIN": 254,
         "DOMAIN-KEYWORD": 3,
-        "DOMAIN-SUFFIX": 707
+        "DOMAIN-SUFFIX": 709
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/google.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/google.txt",
       "role": "classical-text",
-      "sha256": "8d3a07ee5a128efa3e72dad477307459792cebd3d6ccb7e9e8598818e9a5014d",
+      "sha256": "26022a2c28a6855620f2aeb5b750660884322dbd0b42bb6051de8fa65e0a6a0e",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-15 00:45:12",
+      "updated": "2026-12-30 13:38:43",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/google"
     },
     {
