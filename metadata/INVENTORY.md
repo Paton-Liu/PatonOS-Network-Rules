@@ -58,8 +58,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/bytedance.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ByteDance/ByteDance.yaml | 2026-10-04 04:29:43 | no |
 | `dist/rules/china.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Classical.yaml | 2026-06-22 02:36:19 | no |
 | `dist/rules/china_ips.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaIPs/ChinaIPs_Classical.yaml | 2026-10-28 05:42:38 | no |
-| `dist/rules/wechat.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-04 13:22:19 | no |
-| `dist/rules/wechat.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-04 13:22:19 | no |
+| `dist/rules/wechat.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-31 06:32:24 | no |
+| `dist/rules/wechat.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/tencent | 2026-12-31 06:32:24 | no |
 | `dist/rules/global.yaml` | yaml | classical | Stash and FlClash | yes | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Classical.yaml | 2026-10-28 05:42:04 | no |
 
 Subscribe to files with Example = yes. Text twins are the same full rules in classical text.

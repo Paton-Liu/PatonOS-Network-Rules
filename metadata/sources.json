@@ -1557,24 +1557,24 @@
     {
       "author": "v2fly/domain-list-community",
       "behavior": "classical",
-      "bytes": 25680,
+      "bytes": 25890,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 708,
+      "header_total": 714,
       "header_total_matches_payload": true,
       "id": "wechat",
       "intended_client": "Stash and FlClash",
       "license": "MIT",
       "no_resolve": false,
       "note": "v2fly ships WeChat inside the tencent category. This file is that full category. Included files: tencent, qcloud, discuz, dnspod, sogou, tencent-dev, cnb, coding, tencent-games, tencent-tme, kugou, kuwo, ximalaya, yuewen, webnovel. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.",
-      "payload_count": 708,
+      "payload_count": 714,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 707
+        "DOMAIN-SUFFIX": 713
       },
       "policy": "DIRECT",
       "project": "v2fly/domain-list-community",
@@ -1582,10 +1582,10 @@
       "published_path": "dist/rules/wechat.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.yaml",
       "role": "upstream-snapshot",
-      "sha256": "863800f9e977ecefcd4ce47d8c9f1201ba54bfd66842549d1b7c9ccb27ed806c",
+      "sha256": "f274474eed73b9612a93cc6eede69c7689277e4c8f06ef6e90fa67a33457d3c1",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-04 13:22:19",
+      "updated": "2026-12-31 06:32:24",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "wechat",
@@ -1593,7 +1593,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 20539,
+      "bytes": 20713,
       "clients": [
         "stash",
         "flclash"
@@ -1604,19 +1604,19 @@
       "id": "wechat",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT",
-      "payload_count": 708,
+      "payload_count": 714,
       "payload_kinds": {
         "DOMAIN": 1,
-        "DOMAIN-SUFFIX": 707
+        "DOMAIN-SUFFIX": 713
       },
       "project": "v2fly/domain-list-community",
       "published_path": "dist/rules/wechat.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/wechat.txt",
       "role": "classical-text",
-      "sha256": "a0dd40da7d5fe49b5e7a5b80a01a44d9f114f5c62db403e523f9995bc4ad3567",
+      "sha256": "ef6c9e0f81806afef9e3714c67a28e1de0bccaea5c1570f59590ad8f87f5260d",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-04 13:22:19",
+      "updated": "2026-12-31 06:32:24",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/tencent"
     },
     {

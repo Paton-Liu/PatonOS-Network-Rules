@@ -3,10 +3,10 @@
 # AUTHOR: v2fly/domain-list-community
 # SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/tencent
 # LICENSE: MIT
-# UPDATED: 2026-12-04 13:22:19
+# UPDATED: 2026-12-31 06:32:24
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
 # NOTE: v2fly ships WeChat inside the tencent category. This file is that full category. Included files: tencent, qcloud, discuz, dnspod, sogou, tencent-dev, cnb, coding, tencent-games, tencent-tme, kugou, kuwo, ximalaya, yuewen, webnovel. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD.
-# TOTAL: 708
+# TOTAL: 714
 payload:
   - "DOMAIN-SUFFIX,comsenz.com"
   - "DOMAIN-SUFFIX,discuz.net"
@@ -591,6 +591,7 @@ payload:
   - "DOMAIN-SUFFIX,myapp.com"
   - "DOMAIN-SUFFIX,qlivecdn.com"
   - "DOMAIN-SUFFIX,qlogo.cn"
+  - "DOMAIN-SUFFIX,qmail.com"
   - "DOMAIN-SUFFIX,qpic.cn"
   - "DOMAIN-SUFFIX,qq.cn.com"
   - "DOMAIN-SUFFIX,qq.com"
@@ -599,6 +600,7 @@ payload:
   - "DOMAIN-SUFFIX,qqmail.com"
   - "DOMAIN-SUFFIX,qzone.com"
   - "DOMAIN-SUFFIX,rtx.com.cn"
+  - "DOMAIN-SUFFIX,rtxapp.com"
   - "DOMAIN-SUFFIX,servicewechat.com"
   - "DOMAIN-SUFFIX,tencent.cn"
   - "DOMAIN-SUFFIX,tencent.co.id"
@@ -608,7 +610,10 @@ payload:
   - "DOMAIN-SUFFIX,tencent.net"
   - "DOMAIN-SUFFIX,tencent.net.cn"
   - "DOMAIN-SUFFIX,tencentads.com"
+  - "DOMAIN-SUFFIX,tencentmeeting.cn"
+  - "DOMAIN-SUFFIX,tencentmeeting.com"
   - "DOMAIN-SUFFIX,tencentmiying.com"
+  - "DOMAIN-SUFFIX,tencentsuite.com"
   - "DOMAIN-SUFFIX,tengmed.com"
   - "DOMAIN-SUFFIX,tenpay.com"
   - "DOMAIN-SUFFIX,tenpayglobal.com"
@@ -622,6 +627,7 @@ payload:
   - "DOMAIN-SUFFIX,wxcloudrun.com"
   - "DOMAIN-SUFFIX,wxgateway.com"
   - "DOMAIN-SUFFIX,wxlivecdn.com"
+  - "DOMAIN-SUFFIX,wxworklive.com"
   - "DOMAIN-SUFFIX,mmbizurl.cn"
   - "DOMAIN-SUFFIX,url.cn"
   - "DOMAIN-SUFFIX,wxaurl.cn"

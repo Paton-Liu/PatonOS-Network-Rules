@@ -38,7 +38,7 @@ Lists that were stuck on 2025-06-06, 2025-07-30, 2025-09-10, 2026-05-12, or the 
 - `dist/rules/playstation.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-15 07:44:37
 - `dist/rules/spotify.yaml` — v2fly/domain-list-community (MIT), updated 2026-10-26 07:14:24
 - `dist/rules/telegram.yaml` — Telegram and v2fly/domain-list-community (MIT), updated 2026-12-28 12:38:53
-- `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-04 13:22:19
+- `dist/rules/wechat.yaml` — v2fly/domain-list-community (MIT), updated 2026-12-31 06:32:24
 - `dist/rules/youtube.yaml` — v2fly/domain-list-community and ipverse/as-ip-blocks (MIT AND CC0-1.0), updated 2026-12-28 06:16:30
 
 MIT is compatible with this repository's GPL-2.0 texts. The MIT notice is preserved; those lists are not stripped of their MIT terms.
