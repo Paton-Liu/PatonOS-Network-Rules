@@ -47,8 +47,8 @@ Stash and FlClash share this inventory. A stale warning means the chosen source'
 | `dist/rules/apple.txt` | text | classical | Stash and FlClash text alternate | no | https://support.apple.com/en-us/101555 | 2026-08-07 | no |
 | `dist/rules/spotify.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
 | `dist/rules/spotify.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/spotify | 2026-10-26 07:14:24 | no |
-| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-28 06:16:30 | no |
-| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2026-12-28 06:16:30 | no |
+| `dist/rules/youtube.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2027-01-01 02:33:13 | no |
+| `dist/rules/youtube.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/youtube | 2027-01-01 02:33:13 | no |
 | `dist/rules/netflix.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-12-24 02:31:20 | no |
 | `dist/rules/netflix.txt` | text | classical | Stash and FlClash text alternate | no | https://github.com/v2fly/domain-list-community/blob/master/data/netflix | 2026-12-24 02:31:20 | no |
 | `dist/rules/disney.yaml` | yaml | classical | Stash and FlClash | yes | https://github.com/v2fly/domain-list-community/blob/master/data/disney | 2026-10-26 10:01:51 | no |

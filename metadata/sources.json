@@ -1176,25 +1176,25 @@
     {
       "author": "v2fly/domain-list-community; ipverse/as-ip-blocks",
       "behavior": "classical",
-      "bytes": 12730,
+      "bytes": 12690,
       "clients": [
         "stash",
         "flclash"
       ],
       "example_wired": true,
       "format": "yaml",
-      "header_total": 313,
+      "header_total": 312,
       "header_total_matches_payload": true,
       "id": "youtube",
       "intended_client": "Stash and FlClash",
       "license": "MIT AND CC0-1.0",
       "no_resolve": false,
-      "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.",
-      "payload_count": 313,
+      "note": "Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2027-01-01 02:33:13.",
+      "payload_count": 312,
       "payload_kinds": {
         "DOMAIN": 7,
         "DOMAIN-SUFFIX": 187,
-        "IP-CIDR": 75,
+        "IP-CIDR": 74,
         "IP-CIDR6": 44
       },
       "policy": "YouTube",
@@ -1203,10 +1203,10 @@
       "published_path": "dist/rules/youtube.yaml",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.yaml",
       "role": "upstream-snapshot",
-      "sha256": "ad1b4e5b4b31e4c0d4bb1bc0748963145a94fed5317752796c64e5cd710d35ff",
+      "sha256": "d0345169aad8d93200287d2c4b9c638892675098d6db7b8989f3e5b9b72e17c9",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-28 06:16:30",
+      "updated": "2027-01-01 02:33:13",
       "upstream_commit": null,
       "upstream_commit_date": null,
       "upstream_name": "youtube",
@@ -1214,7 +1214,7 @@
     },
     {
       "behavior": "classical",
-      "bytes": 9764,
+      "bytes": 9730,
       "clients": [
         "stash",
         "flclash"
@@ -1225,21 +1225,21 @@
       "id": "youtube",
       "intended_client": "Stash and FlClash text alternate",
       "license": "MIT AND CC0-1.0",
-      "payload_count": 313,
+      "payload_count": 312,
       "payload_kinds": {
         "DOMAIN": 7,
         "DOMAIN-SUFFIX": 187,
-        "IP-CIDR": 75,
+        "IP-CIDR": 74,
         "IP-CIDR6": 44
       },
       "project": "v2fly/domain-list-community and ipverse/as-ip-blocks",
       "published_path": "dist/rules/youtube.txt",
       "published_url": "https://raw.githubusercontent.com/Paton-Liu/PatonOS-Network-Rules/main/dist/rules/youtube.txt",
       "role": "classical-text",
-      "sha256": "b4974421f1c8dc61c0eace3c707faf61f0f9328193703c8991554c587cbe933b",
+      "sha256": "c81e6b9c52ec395d16326a4c167d0da34dd17159d26bd645021a5f227bb14129",
       "stale": false,
       "stale_reason": "",
-      "updated": "2026-12-28 06:16:30",
+      "updated": "2027-01-01 02:33:13",
       "upstream_url": "https://github.com/v2fly/domain-list-community/blob/master/data/youtube"
     },
     {

@@ -3,10 +3,10 @@
 # AUTHOR: v2fly/domain-list-community; ipverse/as-ip-blocks
 # SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/youtube
 # LICENSE: MIT AND CC0-1.0
-# UPDATED: 2026-12-28 06:16:30
+# UPDATED: 2027-01-01 02:33:13
 # Converted from v2fly/domain-list-community, MIT License. Copyright (c) 2018-2019 V2Ray. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in them without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including this copyright notice and the permission notice. The list is provided as is, without warranty.
-# NOTE: Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2026-12-02 02:29:49.
-# TOTAL: 313
+# NOTE: Domains remain v2fly data/youtube because that category's last commit is still 2026-02-10 and no newer GPL-2.0-compatible domain list was found. IP prefixes are aggregated announcements of YouTube AS43515 and AS36040. Included files: youtube. Regexp lines are rewritten to DOMAIN, DOMAIN-SUFFIX, or DOMAIN-KEYWORD. IP prefixes are the aggregated announcements of youtube AS43515, 36040 from ipverse/as-ip-blocks (CC0-1.0), newest ipv4 file date 2027-01-01 02:33:13.
+# TOTAL: 312
 payload:
   - "DOMAIN-SUFFIX,youtube"
   - "DOMAIN-SUFFIX,ggpht.cn"
@@ -276,7 +276,6 @@ payload:
   - "IP-CIDR,64.15.120.0/23,no-resolve"
   - "IP-CIDR,64.15.122.0/24,no-resolve"
   - "IP-CIDR,64.15.126.0/24,no-resolve"
-  - "IP-CIDR,65.19.244.0/23,no-resolve"
   - "IP-CIDR,69.1.208.0/21,no-resolve"
   - "IP-CIDR,104.237.161.0/24,no-resolve"
   - "IP-CIDR,104.237.163.0/24,no-resolve"
